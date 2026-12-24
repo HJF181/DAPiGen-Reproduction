@@ -1,101 +1,92 @@
-# DAPiGen 文献独立复现、严谨性审计与全原子 MD 验证报告
+# DAPiGen 论文复现与全原子 MD 验证笔记
 
-> **复现目标论文**：DAPiGen — *De novo* Design of Polyimides Leveraging Deep Reinforcement Learning Agent (*Advanced Materials*, 2026, DOI: [`10.1002/adma.202511099`](https://doi.org/10.1002/adma.202511099))  
-> **仓库用途**：向导师如实汇报该论文的完整独立复现结果、源码与实验层面的方法学不严谨之处，以及前期开展全原子分子动力学（LAMMPS + PCFF/AM1-BCC）验证过程中遇到的问题、排雷方案与客观局限。  
-> **详细汇报正文**：请优先阅读 [**`docs/REPORT_FOR_ADVISOR.md`**](docs/REPORT_FOR_ADVISOR.md)（包含全部代码证据、定量对照表与模拟踩坑实录）。
-
----
-
-## 一、核心结论速览（给老师的一页摘要）
-
-我们对 DAPiGen 论文的 **QSPR 性质预测（4 类模型 × 4 个性质 × 5 种子 = 80 次训练）**、**RL_PPO 聚酰亚胺生成（100 epochs）** 进行了完全自包含的独立复现，并对生成排第一的候选分子（`TOP1_PPO`）及 4 个经典实验聚酰亚胺锚点开展了 **全原子分子动力学（MD）验真**。总体结论是：**论文的端到端工程流程可以跑通，但其核心评价体系与实验结论存在多处明显不严谨之处，纸面指标存在显著高估。**
-
-### 1. 论文方法学不严谨之处（均有源码与复现数据实证）
-
-| 序号 | 发现的问题 | 源码 / 复现铁证 | 实际影响 |
-| :---: | :--- | :--- | :--- |
-| **1** | **随机切分导致同分子家族数据泄漏** | 4 个原始数据集含 21.6%–26.8% 同分子式/同实验值重复行（如 `transmittance(400)` 389 行仅 305 组）；原代码用纯随机切分，同一家族同时落入训练与测试集 | 切换至零重叠 `formula+y` 整组划分后，AFP 的 `transmittance(400)` 测试 $R^2$ 从随机划分 **`0.883`** 暴跌至 **`0.337 ± 0.273`**（最低 `-0.121`） |
-| **2** | **显式“挑测试集划分种子”（Seed Cherry-Picking）** | 原仓库 `QSPR/GNN/Seed_Tuning.py` 随机循环试 100 个划分种子挑 `test_R2` 最高的，再在 `Ensembling.py` 硬编码 `splitting_seed = [825, 854, 331, 525]` 并在同一测试集上调参集成 | 真实 5 种子均值大幅低于论文单种子高分，且方差极大（如 CTE 最优 `Descriptors` 5 种子跨度 `0.355 ~ 0.882`；透光率全员 $\le 0.525$） |
-| **3** | **描述符模型存在全数据集特征筛选泄漏** | 原仓库 `QSPR/Descriptors/data_process.py` 在划分训练/测试集**之前**，对全集做 `MinMaxScaler`、按全集 `corr(target)` 去冗余并跑全集 `RidgeCV` 选特征 | 测试集标签信息提前泄入特征工程，进一步虚高描述符模型表现 |
-| **4** | **RL_PPO 后期严重模式坍缩 & 单步贪心刷分** | 100-epoch 复现中有效率升至 `100%`，但 1,000 次采样里的唯一分子数从 Ep.40 的 **`899`** 暴跌至 Ep.80 的 **`56`**、Ep.100 仅剩 **`8` 个（唯一率 `0.8%`）**；且原环境 `env.py` 单步直接 `np.argmax(rewards)` 放大代理高估 | 强化学习并非学会化学规律，而是在少数高估碎片组合上反复刷分（Reward Hacking），且候选单体偏离常规易合成空间 |
-| **5** | **2D 代理预测的“超低 CTE”在 3D MD 中无法落地** | `TOP1_PPO` 的 2D 预测为 `CTE = 5.90 ppm/K, Tg = 409.3 °C`；但 `10 链 × DP=20`（7,020 原子）PCFF+AM1-BCC 全原子 MD 实测**各向同性 CLTE = `48.9 ppm/K`**（与普通基准 PI `46.8–59.1 ppm/K` 同档），MD $T_g = 381.3\ ^\circ\text{C}$ | 仅靠 2D SMILES 预测将“实验薄膜面内取向低膨胀”混淆为单分子固有属性，缺乏 3D 链刚性与成膜取向物理支撑 |
-
-### 2. 前期全原子 MD 模拟遇到的主要问题与现状（如实汇报）
-
-我们在用 LAMMPS + PCFF/AM1-BCC 做 3D 物理验真时，并没有“一跑就准”，而是先后踩中并排查了 **7 个典型工程与物理问题**（详见 [`docs/REPORT_FOR_ADVISOR.md`](docs/REPORT_FOR_ADVISOR.md) 第四节）：
-1. **力场选型偏差**：GAFF2+AM1-BCC 在 Kapton 上平衡密度偏低（`1.304 g/cm³`），改用 PCFF Class II（`1.351–1.354 g/cm³`）。
-2. **人工补丁误锁柔性醚键**：早期见零就补把二苯醚铰链 `cp-cp-o-cp` 锁死，导致 Kapton 模拟 $T_g$ 虚高至 `543.1 °C`（+151 °C），建立物理白名单后消除。
-3. **官方 `pcff.frc` 跨环联苯倒扣山顶 Bug**：官方力场把苯环内顺式参数误赋给外环 `180°` 联苯单键，导致 `PMDA+p-TPDA` 势能高达 `+9,851 kcal/mol`、苯环严重扭曲；通过编写图论拓扑自动切分器根治（并一并拦截苯并噁唑外环角错配、BTDA 酮碳错映射 sp3、弯折链自穿环 3 个隐蔽隐患）。
-4. **快降温过热尾劫持与 850 K 撞顶**：v2 从 975 K 快降温时刚性联苯体系全部卡死在 850 K 拟合上界；升级为 **v3 慢降温（900→250 K + `V/V300 ≤ 1.12` 守卫）** 后消除。
-5. **链直度特征定义倒挂**：传统 `NPR` 形状因子把卷曲线团误判成高棒状度；改用高分子标度指标 **`Rg / sqrt(Lc)`** 后与实验面内 CLTE 单调一致。
-6. **超算跨机迁移与步长稳定性**：`TOP1_PPO`（含并环双酰亚胺 + 氯酚联苯）在 800 K 后通过可移植 `write_data` 迁移至课题组超算，降步长至 `dt = 0.5 fs` 跑完 775→250 K 全部 27 个温阶。
-7. **尚未完全消除的客观物理局限**：即使升至 `DP=20` + AM1-BCC，慢降温下部分刚性体系（如 `ANC_01`、`ANC_02`）的 MD-$T_g$ 仍系统性低于实验值 `65–103 °C`，且三维无定形各向同性盒子无法直接复现强取向薄膜的负/超低面内 CLTE（如 `ANC_02` 实验 `-0.73` vs MD 各向同性 `50.4 ppm/K`），需要结合链刚性描述符做标定。
+> **对应论文**：DAPiGen — *De novo* Design of Polyimides Leveraging Deep Reinforcement Learning Agent (*Advanced Materials*, 2026, DOI: [`10.1002/adma.202511099`](https://doi.org/10.1002/adma.202511099))  
+> **仓库说明**：这是自己复现 DAPiGen 论文时整理的代码、数据和记录，包含 QSPR 性质预测、RL_PPO 分子生成，以及后续用 LAMMPS 做全原子分子动力学（MD）验证的过程。  
+> **详细记录**：
+> - QSPR + RL_PPO 复现与验证笔记：[**`docs/reproduction_notes.md`**](docs/reproduction_notes.md)
+> - 全原子 MD 建模与踩坑记录：[**`docs/md_notes.md`**](docs/md_notes.md)
 
 ---
 
-## 二、核心复现图表一览
+## 一、整体复现情况简述
 
-### 1. 去泄漏 4 模型 × 4 性质 × 5 种子 QSPR 横向基准对比
-![4-Model 5-Seed Leak-Free QSPR Comparison](figures/qspr_4models_5seed_comparison.png)
+把原论文的主要流程（4 类 QSPR 预测模型 + PPO 强化学习生成）整理成独立目录重新跑了一遍，之后把生成得分排第一的聚酰亚胺（`TOP1_PPO`）连同 4 个常见实验聚酰亚胺一起做了全原子 MD 模拟对比。
 
-| Property | Rows / Groups | AFP ($R^2$) | FraGAT ($R^2$) | Descriptors ($R^2$) | polyBERT ($R^2$) | Plan B 选用 |
+整体跑下来，原论文的整套代码思路在补齐环境和脚本后是可以走通的。不过在自己换数据划分方式、多跑几个随机种子，以及做 3D 分子动力学验证时，发现一些结果和原论文里的表现存在一定出入，这里把观察到的现象客观记下来：
+
+1. **数据重复与划分方式的影响**：整理原始 4 个数据集时，发现里面大概有 `21.6%–26.8%` 的行属于分子式和数值相同或非常接近的条目。原代码是按行随机切分的，训练集和测试集里可能会同时出现很接近的分子；如果改成按“分子式+实验值”整组切分（保证不重叠），测试集 $R^2$ 会比随机切分低不少，尤其是透光率 `transmittance(400)`（AFP 从随机切分的 `0.883` 降到整组 5 种子均值 `0.337 ± 0.273`）。
+2. **不同随机种子之间的波动较大**：看原代码时注意到，`Seed_Tuning.py` 会跑 100 个划分种子记录测试集 $R^2$，后面的 `Ensembling.py` 固定选用了 `[825, 854, 331, 525]` 这几个种子。改用 5 个常规固定种子重新评估 4 类模型后，除了 `Tg` 比较稳（`polyBERT` 均值 `0.877 ± 0.015`），`CTE`、`Strength` 和 `Transmittance(400)` 在不同划分间的波动都比较大（比如 `CTE` 最好的描述符模型 5 个种子跨度为 `0.355 ~ 0.882`）。
+3. **描述符预处理顺序**：原仓库的 `data_process.py` 是在划分训练/测试集之前对整张表做归一化、相关性筛选和 `RidgeCV` 特征选择的。复现时把归一化移回了训练集内部，但特征列沿用了原来的结果，这可能会让描述符模型显得稍微乐观一点。
+4. **PPO 训练后期的生成多样性偏低**：按原文奖励公式跑 100 轮 PPO，有效分子比例能升到 `100%`，但后期重复度比较高——第 40 轮 1,000 次采样有 `899` 个不重复分子，到第 80 轮降到 `56` 个，第 100 轮只剩 **`8` 个（0.8%）**，基本集中在同一类结构附近。翻看 `env.py` 发现每步拼出多个候选时会直接取打分最高的一个，加上代理模型本身有一定误差，策略比较容易收束到少数打分偏高的片段上。
+5. **用全原子 MD 试算 `TOP1_PPO` 的结果**：第 100 轮排名第一的 `TOP1_PPO` 经 2D 模型预测 `Tg = 409.3 °C`、`CTE = 5.90 ppm/K`。用 `10 链 × DP=20`（7,020 原子）PCFF+AM1-BCC 跑完无定形降温模拟后，MD 算出的 $T_g = 381.3\ ^\circ\text{C}$、密度 `1.404 g/cm³` 确实偏高，但各向同性 CLTE 为 **`48.9 ppm/K`**，和 Kapton（`46.8 ppm/K`）等常见基准差不多。这里既可能有 2D 模型外推到新结构时的误差，也和无定形三维模拟没有体现实际薄膜面内取向有关。
+
+同时，我自己搭这套全原子 MD 流程也走过不少弯路（比如力场选型、醚键补丁过硬、官方 `pcff.frc` 联苯跨环二面角冲突、快降温高温段拉偏 $T_g$ 拟合、棒状度指标换用 `Rg/sqrt(Lc)`、超算降步长续跑等），目前这套 MD 方法本身也有一些局限（如部分刚性体系模拟 $T_g$ 偏低、各向同性盒子不好直接对应面内 CLTE），都在 [`docs/md_notes.md`](docs/md_notes.md) 里如实写了出来。
+
+---
+
+## 二、主要结果与图表
+
+### 1. 四类 QSPR 模型 5 种子整组切分对比（共 80 次训练）
+![4-Model 5-Seed QSPR Comparison](figures/qspr_4models_5seed_comparison.png)
+
+| 性质 | 样本行数 / 独立组数 | AFP ($R^2$) | FraGAT ($R^2$) | Descriptors ($R^2$) | polyBERT ($R^2$) | RL 阶段选用 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`Tg`** | 936 / 685 | 0.835 ± 0.063 | 0.626 ± 0.066 | 0.872 ± 0.056 | **0.877 ± 0.015** | `polyBERT` (5-seed) |
 | **`CTE`** | 454 / 355 | 0.634 ± 0.178 | 0.568 ± 0.158 | **0.736 ± 0.216** | 0.617 ± 0.227 | `Descriptors` (5-seed) |
 | **`Strength`** | 764 / 564 | 0.634 ± 0.061 | 0.587 ± 0.161 | 0.688 ± 0.053 | **0.698 ± 0.123** | `polyBERT` (5-seed) |
 | **`Transmittance(400)`** | 389 / 305 | 0.337 ± 0.273 | 0.218 ± 0.538 | 0.478 ± 0.197 | **0.525 ± 0.182** | `polyBERT` (5-seed) |
 
-### 2. RL_PPO 100-Epoch 训练演化与模式坍缩
+### 2. RL_PPO 100 轮训练曲线与性质变化
 ![PPO Summary](figures/ppo_summary.png)
 ![PPO Property Evolution](figures/ppo_properties_evolution.png)
 
-### 3. 全原子 MD 验证（4 基准锚点 DP=20 + PPO Top-1 超算实测）
+### 3. 全原子 MD 降温曲线（4 个经典聚酰亚胺 + `TOP1_PPO`）
 ![DP20 4 Anchors V(T)](figures/dp20_bcc_4anchors_vt.png)
 ![TOP1_PPO Cooling Curve](figures/top1_ppo_cooling_vt.png)
 
 ---
 
-## 三、仓库目录结构说明
+## 三、目录结构
 
 ```text
-DAPiGen-Reproduction-Audit/
-├── README.md                                  # 本页：核心结论、关键图表与目录导航
-├── MANIFEST_SHA256.txt                        # 关键数据、结果表与图表的 SHA256 完整性校验清单
+DAPiGen-Reproduction/
+├── README.md                                  # 本页：总体情况、主要图表与目录说明
+├── MANIFEST_SHA256.txt                        # 关键数据、汇总表与图表的 SHA256 校验值
 ├── docs/
-│   ├── REPORT_FOR_ADVISOR.md                  # 【推荐阅读】给老师的完整审计与模拟复盘报告
-│   └── md_troubleshooting_notes/              # 前期 MD 排雷过程的三份阶段性诊断记录
-├── figures/                                   # 8 张核心高清对比与诊断图汇总
-├── 01_qspr_and_rl_repro/                      # 自包含的 DAPiGen QSPR + RL_PPO 复现工程
+│   ├── reproduction_notes.md                  # QSPR、RL_PPO 与 TOP1_PPO 验证的详细复现记录
+│   └── md_notes.md                            # 全原子 MD 建模、调参踩坑与局限说明
+├── figures/                                   # 8 张主要结果对比图
+├── 01_qspr_and_rl_repro/                      # 整理后的 QSPR + RL_PPO 复现代码与输出
 │   └── repro/
-│       ├── data/                              # 原始数据集副本、描述符特征、RL 碎片库与 SA 字典
-│       ├── modules/                           # 23 个无外部隐式依赖的核心模块
-│       ├── *_prediction_code/                 # AFP / FraGAT / Descriptors / polyBERT 独立脚本
-│       ├── RL_PPO_code/                       # Plan B 校验、随机基线与 100-epoch PPO 脚本
-│       ├── compare_4qspr_5seed.py             # 80 次 QSPR 实验横向汇总画图脚本
-│       └── outputs/                           # 全部 JSON/CSV 指标、预测值、训练日志、快照与图表（不含 .pt 大权重）
-└── 02_md_validation/                          # 全原子 MD 验证（LAMMPS + PCFF/AM1-BCC）
-    ├── code/                                  # 建链、PCFF 自动补丁/拓扑切分、Stage 4A/4B 与分析脚本
-    ├── data/                                  # 12 实验锚点表、结果总表与 2D 分子结构图
-    ├── md_runs_dp8_pcff/                      # DP=8 四锚点干净降温数据与 1 份完整 LAMMPS 输入模板
-    ├── md_runs_dp20_and_ff_compare/           # DP=20 四锚点汇总表、ANC_01 DP=20 与三力场对比数据
-    └── hpc_top1_ppo/                          # TOP1_PPO 超算 27 温阶降温数据、Slurm 与 dt=0.5 fs 续跑脚本
+│       ├── data/                              # 原始数据集、特征表、碎片库与 SA 字典
+│       ├── modules/                           # 依赖模块
+│       ├── *_prediction_code/                 # AFP / FraGAT / Descriptors / polyBERT 训练脚本
+│       ├── RL_PPO_code/                       # 随机基线与 100-epoch PPO 脚本
+│       ├── compare_4qspr_5seed.py             # 80 组 QSPR 结果汇总作图脚本
+│       └── outputs/                           # 指标 JSON/CSV、日志、采样快照与图（不含 .pt 权重）
+└── 02_md_validation/                          # 全原子 MD 模拟脚本与数据（LAMMPS + PCFF/AM1-BCC）
+    ├── code/                                  # 建链、PCFF 补丁、降温与分析脚本
+    ├── data/                                  # 锚点清单、MD 汇总表与分子图
+    ├── md_runs_dp8_pcff/                      # DP=8 四锚点降温数据与 LAMMPS 输入模板
+    ├── md_runs_dp20_and_ff_compare/           # DP=20 四锚点结果及力场对比数据
+    └── hpc_top1_ppo/                          # TOP1_PPO 超算 27 温阶降温数据与提交脚本
 ```
 
-> **说明**：为保持仓库轻量易浏览（约 `34 MB`），本仓库刻意不包含 `.pt` 模型权重文件与 LAMMPS 二进制 `.restart` / 大轨迹文件；所有实验指标 JSON、预测明细 CSV、训练快照、降温曲线数据及可一键复现的完整源代码均已完整保留。
+> 为了控制仓库体积（约 `34 MB`），没有上传 `.pt` 模型权重以及 LAMMPS 的二进制 `.restart` / 大轨迹文件；代码、原始数据、训练日志、指标表格、降温曲线 CSV 和图片都保留在对应目录下。
 
 ---
 
-## 四、快速复现命令参考
+## 四、常用脚本运行方式
 
 ```bash
-# 1) QSPR 4 模型 × 4 性质 × 5 种子横向汇总（在 01_qspr_and_rl_repro 目录下）
+# 1) 重新汇总并绘制 4 模型 × 4 性质 × 5 种子对比图
 export PYTHONPATH=$(pwd)/01_qspr_and_rl_repro
 python 01_qspr_and_rl_repro/repro/compare_4qspr_5seed.py
 
-# 2) RL_PPO 随机基线与 100-epoch 正式训练（需先训练/准备 5-seed QSPR 权重与本地 polyBERT 模型）
+# 2) 运行 RL_PPO 随机基线与 100-epoch 训练（需先准备好 5-seed QSPR 权重和本地 polyBERT）
 python 01_qspr_and_rl_repro/repro/RL_PPO_code/run_random_baseline.py --episodes 500 --seed 2024 --device cuda
 python 01_qspr_and_rl_repro/repro/RL_PPO_code/train_ppo_planb.py --epochs 100 --eval-every 10 --eval-episodes 1000 --seed 2024
 
-# 3) 本地复现 MD 降温曲线分析与作图
+# 3) 重新分析 MD 降温曲线并出图
 python 02_md_validation/code/analyze_md_simple.py
 ```
