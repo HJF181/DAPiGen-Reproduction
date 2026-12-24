@@ -1,0 +1,550 @@
+{
+  "split_mode": "group_formula_value",
+  "std_ddof": 1,
+  "models": [
+    "AFP",
+    "FraGAT",
+    "Descriptors",
+    "polyBERT"
+  ],
+  "properties": [
+    "tg",
+    "cte",
+    "strength",
+    "transmittance"
+  ],
+  "rows": [
+    {
+      "property": "tg",
+      "label": "Tg",
+      "model": "AFP",
+      "n_rows": 936,
+      "n_groups": 685,
+      "test_R2": {
+        "mean": 0.8354,
+        "std": 0.0626,
+        "min": 0.752,
+        "max": 0.9086
+      },
+      "test_RMSE": {
+        "mean": 25.1308,
+        "std": 3.4989,
+        "min": 20.201,
+        "max": 29.041
+      },
+      "test_MAE": {
+        "mean": 17.877,
+        "std": 1.9641,
+        "min": 14.795,
+        "max": 19.938
+      },
+      "per_seed_R2": [
+        0.7929,
+        0.8533,
+        0.9086,
+        0.752,
+        0.8704
+      ],
+      "all_zero_overlap": true
+    },
+    {
+      "property": "tg",
+      "label": "Tg",
+      "model": "FraGAT",
+      "n_rows": 936,
+      "n_groups": 685,
+      "test_R2": {
+        "mean": 0.6262,
+        "std": 0.0663,
+        "min": 0.5444,
+        "max": 0.7164
+      },
+      "test_RMSE": {
+        "mean": 38.582,
+        "std": 3.2668,
+        "min": 34.115,
+        "max": 43.069
+      },
+      "test_MAE": {
+        "mean": 31.4354,
+        "std": 2.8884,
+        "min": 27.874,
+        "max": 35.714
+      },
+      "per_seed_R2": [
+        0.5841,
+        0.6283,
+        0.6576,
+        0.5444,
+        0.7164
+      ],
+      "all_zero_overlap": true
+    },
+    {
+      "property": "tg",
+      "label": "Tg",
+      "model": "Descriptors",
+      "n_rows": 936,
+      "n_groups": 685,
+      "test_R2": {
+        "mean": 0.8721,
+        "std": 0.0562,
+        "min": 0.7749,
+        "max": 0.9133
+      },
+      "test_RMSE": {
+        "mean": 22.1862,
+        "std": 3.7523,
+        "min": 18.863,
+        "max": 27.665
+      },
+      "test_MAE": {
+        "mean": 15.9092,
+        "std": 2.8052,
+        "min": 13.892,
+        "max": 20.451
+      },
+      "per_seed_R2": [
+        0.884,
+        0.88,
+        0.9082,
+        0.7749,
+        0.9133
+      ],
+      "all_zero_overlap": true
+    },
+    {
+      "property": "tg",
+      "label": "Tg",
+      "model": "polyBERT",
+      "n_rows": 936,
+      "n_groups": 685,
+      "test_R2": {
+        "mean": 0.8768,
+        "std": 0.0151,
+        "min": 0.8589,
+        "max": 0.8982
+      },
+      "test_RMSE": {
+        "mean": 22.2196,
+        "std": 1.9344,
+        "min": 20.572,
+        "max": 25.554
+      },
+      "test_MAE": {
+        "mean": 16.6298,
+        "std": 2.5109,
+        "min": 14.038,
+        "max": 20.792
+      },
+      "per_seed_R2": [
+        0.8733,
+        0.8691,
+        0.8982,
+        0.8589,
+        0.8846
+      ],
+      "all_zero_overlap": true
+    },
+    {
+      "property": "cte",
+      "label": "CTE",
+      "model": "AFP",
+      "n_rows": 454,
+      "n_groups": 355,
+      "test_R2": {
+        "mean": 0.6339,
+        "std": 0.1775,
+        "min": 0.3274,
+        "max": 0.7693
+      },
+      "test_RMSE": {
+        "mean": 11.3404,
+        "std": 1.5124,
+        "min": 9.746,
+        "max": 13.28
+      },
+      "test_MAE": {
+        "mean": 8.585,
+        "std": 1.5877,
+        "min": 6.979,
+        "max": 10.661
+      },
+      "per_seed_R2": [
+        0.6424,
+        0.7693,
+        0.7312,
+        0.3274,
+        0.6993
+      ],
+      "all_zero_overlap": true
+    },
+    {
+      "property": "cte",
+      "label": "CTE",
+      "model": "FraGAT",
+      "n_rows": 454,
+      "n_groups": 355,
+      "test_R2": {
+        "mean": 0.5682,
+        "std": 0.1579,
+        "min": 0.3394,
+        "max": 0.6937
+      },
+      "test_RMSE": {
+        "mean": 12.3984,
+        "std": 0.4932,
+        "min": 12.078,
+        "max": 13.268
+      },
+      "test_MAE": {
+        "mean": 9.7402,
+        "std": 0.5362,
+        "min": 9.139,
+        "max": 10.498
+      },
+      "per_seed_R2": [
+        0.6937,
+        0.6458,
+        0.6934,
+        0.3394,
+        0.4687
+      ],
+      "all_zero_overlap": true
+    },
+    {
+      "property": "cte",
+      "label": "CTE",
+      "model": "Descriptors",
+      "n_rows": 454,
+      "n_groups": 355,
+      "test_R2": {
+        "mean": 0.7357,
+        "std": 0.2159,
+        "min": 0.3553,
+        "max": 0.8819
+      },
+      "test_RMSE": {
+        "mean": 9.2264,
+        "std": 2.2312,
+        "min": 6.255,
+        "max": 12.081
+      },
+      "test_MAE": {
+        "mean": 6.6024,
+        "std": 1.3683,
+        "min": 4.905,
+        "max": 8.634
+      },
+      "per_seed_R2": [
+        0.8064,
+        0.8491,
+        0.7856,
+        0.3553,
+        0.8819
+      ],
+      "all_zero_overlap": true
+    },
+    {
+      "property": "cte",
+      "label": "CTE",
+      "model": "polyBERT",
+      "n_rows": 454,
+      "n_groups": 355,
+      "test_R2": {
+        "mean": 0.617,
+        "std": 0.2266,
+        "min": 0.2272,
+        "max": 0.7628
+      },
+      "test_RMSE": {
+        "mean": 11.3678,
+        "std": 1.198,
+        "min": 9.883,
+        "max": 13.226
+      },
+      "test_MAE": {
+        "mean": 8.5082,
+        "std": 1.0217,
+        "min": 7.804,
+        "max": 10.259
+      },
+      "per_seed_R2": [
+        0.7465,
+        0.7628,
+        0.7409,
+        0.2272,
+        0.6078
+      ],
+      "all_zero_overlap": true
+    },
+    {
+      "property": "strength",
+      "label": "Strength",
+      "model": "AFP",
+      "n_rows": 764,
+      "n_groups": 564,
+      "test_R2": {
+        "mean": 0.6336,
+        "std": 0.0607,
+        "min": 0.559,
+        "max": 0.6902
+      },
+      "test_RMSE": {
+        "mean": 29.481,
+        "std": 5.7057,
+        "min": 24.222,
+        "max": 37.896
+      },
+      "test_MAE": {
+        "mean": 18.8746,
+        "std": 1.3459,
+        "min": 17.565,
+        "max": 20.828
+      },
+      "per_seed_R2": [
+        0.5807,
+        0.6874,
+        0.6505,
+        0.559,
+        0.6902
+      ],
+      "all_zero_overlap": true
+    },
+    {
+      "property": "strength",
+      "label": "Strength",
+      "model": "FraGAT",
+      "n_rows": 764,
+      "n_groups": 564,
+      "test_R2": {
+        "mean": 0.587,
+        "std": 0.1608,
+        "min": 0.3196,
+        "max": 0.7557
+      },
+      "test_RMSE": {
+        "mean": 30.6362,
+        "std": 5.6814,
+        "min": 22.098,
+        "max": 35.779
+      },
+      "test_MAE": {
+        "mean": 20.8508,
+        "std": 2.9245,
+        "min": 15.952,
+        "max": 23.295
+      },
+      "per_seed_R2": [
+        0.6286,
+        0.3196,
+        0.7557,
+        0.6069,
+        0.6244
+      ],
+      "all_zero_overlap": true
+    },
+    {
+      "property": "strength",
+      "label": "Strength",
+      "model": "Descriptors",
+      "n_rows": 764,
+      "n_groups": 564,
+      "test_R2": {
+        "mean": 0.6878,
+        "std": 0.0533,
+        "min": 0.6297,
+        "max": 0.7529
+      },
+      "test_RMSE": {
+        "mean": 27.184,
+        "std": 5.1403,
+        "min": 23.293,
+        "max": 34.445
+      },
+      "test_MAE": {
+        "mean": 18.159,
+        "std": 1.3994,
+        "min": 17.155,
+        "max": 20.518
+      },
+      "per_seed_R2": [
+        0.6297,
+        0.7107,
+        0.7101,
+        0.6357,
+        0.7529
+      ],
+      "all_zero_overlap": true
+    },
+    {
+      "property": "strength",
+      "label": "Strength",
+      "model": "polyBERT",
+      "n_rows": 764,
+      "n_groups": 564,
+      "test_R2": {
+        "mean": 0.6982,
+        "std": 0.1225,
+        "min": 0.5548,
+        "max": 0.8617
+      },
+      "test_RMSE": {
+        "mean": 25.691,
+        "std": 3.7424,
+        "min": 21.224,
+        "max": 31.265
+      },
+      "test_MAE": {
+        "mean": 17.7764,
+        "std": 1.9947,
+        "min": 14.609,
+        "max": 19.91
+      },
+      "per_seed_R2": [
+        0.783,
+        0.6391,
+        0.6525,
+        0.8617,
+        0.5548
+      ],
+      "all_zero_overlap": true
+    },
+    {
+      "property": "transmittance",
+      "label": "Transmittance(400)",
+      "model": "AFP",
+      "n_rows": 389,
+      "n_groups": 305,
+      "test_R2": {
+        "mean": 0.3368,
+        "std": 0.2731,
+        "min": -0.1212,
+        "max": 0.5895
+      },
+      "test_RMSE": {
+        "mean": 18.3086,
+        "std": 3.3518,
+        "min": 13.748,
+        "max": 22.722
+      },
+      "test_MAE": {
+        "mean": 12.9876,
+        "std": 2.4778,
+        "min": 9.857,
+        "max": 16.477
+      },
+      "per_seed_R2": [
+        0.3755,
+        0.3517,
+        0.4886,
+        -0.1212,
+        0.5895
+      ],
+      "all_zero_overlap": true
+    },
+    {
+      "property": "transmittance",
+      "label": "Transmittance(400)",
+      "model": "FraGAT",
+      "n_rows": 389,
+      "n_groups": 305,
+      "test_R2": {
+        "mean": 0.2178,
+        "std": 0.5375,
+        "min": -0.6306,
+        "max": 0.8007
+      },
+      "test_RMSE": {
+        "mean": 18.3984,
+        "std": 3.2202,
+        "min": 14.185,
+        "max": 22.056
+      },
+      "test_MAE": {
+        "mean": 13.2588,
+        "std": 2.5927,
+        "min": 9.709,
+        "max": 15.375
+      },
+      "per_seed_R2": [
+        0.0886,
+        0.3888,
+        0.8007,
+        -0.6306,
+        0.4415
+      ],
+      "all_zero_overlap": true
+    },
+    {
+      "property": "transmittance",
+      "label": "Transmittance(400)",
+      "model": "Descriptors",
+      "n_rows": 389,
+      "n_groups": 305,
+      "test_R2": {
+        "mean": 0.478,
+        "std": 0.1965,
+        "min": 0.22,
+        "max": 0.7064
+      },
+      "test_RMSE": {
+        "mean": 16.0602,
+        "std": 1.4356,
+        "min": 14.083,
+        "max": 17.218
+      },
+      "test_MAE": {
+        "mean": 10.4504,
+        "std": 1.3954,
+        "min": 8.658,
+        "max": 12.168
+      },
+      "per_seed_R2": [
+        0.4556,
+        0.634,
+        0.7064,
+        0.22,
+        0.3739
+      ],
+      "all_zero_overlap": true
+    },
+    {
+      "property": "transmittance",
+      "label": "Transmittance(400)",
+      "model": "polyBERT",
+      "n_rows": 389,
+      "n_groups": 305,
+      "test_R2": {
+        "mean": 0.525,
+        "std": 0.1822,
+        "min": 0.2697,
+        "max": 0.7115
+      },
+      "test_RMSE": {
+        "mean": 15.4552,
+        "std": 2.6434,
+        "min": 12.408,
+        "max": 18.516
+      },
+      "test_MAE": {
+        "mean": 10.7214,
+        "std": 1.4719,
+        "min": 8.667,
+        "max": 12.36
+      },
+      "per_seed_R2": [
+        0.7115,
+        0.4405,
+        0.6851,
+        0.2697,
+        0.5181
+      ],
+      "all_zero_overlap": true
+    }
+  ],
+  "output_sha256": {
+    "qspr_4models_5seed_table.csv": "bdb2ba201d4b282d67b1e71de1db1d6472851ee9f803823fab62107fb234846b",
+    "qspr_4models_5seed_comparison.png": "a383e08ea2f66d813daa94ec626c59c1a5b947a02695e35aed63013e3abb3bb8"
+  }
+}

@@ -1,0 +1,5 @@
+model,property,n_rows,n_groups,split_seeds,test_R2_mean,test_R2_std,test_R2_min,test_R2_max,test_RMSE_mean,test_RMSE_std,test_MAE_mean,test_MAE_std,all_zero_overlap
+FraGAT,tg,936,685,525;42;123;2023;2024,0.6262,0.0663,0.5444,0.7164,38.582,3.2668,31.4354,2.8884,True
+FraGAT,cte,454,355,854;42;123;2023;2024,0.5682,0.1579,0.3394,0.6937,12.3984,0.4932,9.7402,0.5362,True
+FraGAT,strength,764,564,331;42;123;2023;2024,0.587,0.1608,0.3196,0.7557,30.6362,5.6814,20.8508,2.9245,True
+FraGAT,transmittance,389,305,825;42;123;2023;2024,0.2178,0.5375,-0.6306,0.8007,18.3984,3.2202,13.2588,2.5927,True

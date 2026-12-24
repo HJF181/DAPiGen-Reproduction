@@ -1,0 +1,156 @@
+{
+  "model": "Descriptors",
+  "property": "transmittance",
+  "label": "Transmittance(400)",
+  "group_by": "formula_value",
+  "model_seed": 2023,
+  "split_seeds": [
+    825,
+    42,
+    123,
+    2023,
+    2024
+  ],
+  "std_ddof": 1,
+  "n_rows": 389,
+  "n_groups_total": 305,
+  "input_sha256": "a29f45e7ff3a6a210317180ad38d0a65d385a6c3e66bd65d1b21d22bf3da5b15",
+  "all_zero_overlap": true,
+  "train_R2": {
+    "mean": 0.9493,
+    "std": 0.0456,
+    "min": 0.8717,
+    "max": 0.985
+  },
+  "val_R2": {
+    "mean": 0.6689,
+    "std": 0.1718,
+    "min": 0.3696,
+    "max": 0.8098
+  },
+  "test_R2": {
+    "mean": 0.478,
+    "std": 0.1965,
+    "min": 0.22,
+    "max": 0.7064
+  },
+  "test_RMSE": {
+    "mean": 16.0602,
+    "std": 1.4356,
+    "min": 14.083,
+    "max": 17.218
+  },
+  "test_MAE": {
+    "mean": 10.4504,
+    "std": 1.3954,
+    "min": 8.658,
+    "max": 12.168
+  },
+  "per_seed": [
+    {
+      "split_seed": 825,
+      "train_n": 311,
+      "val_n": 39,
+      "test_n": 39,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 62,
+      "epochs_run": 212,
+      "elapsed_sec": 3.07,
+      "train_R2": 0.8717,
+      "val_R2": 0.7096,
+      "test_R2": 0.4556,
+      "test_RMSE": 17.046,
+      "test_MAE": 11.242,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/Descriptors/transmittance/out_group_formula_value_5seed/seed_825/transmittance_metrics.json",
+      "metrics_sha256": "65610ba3894fbb244c9e324fc4e66b7f4f8eec3a27f2ac7882fdc9867e27c021"
+    },
+    {
+      "split_seed": 42,
+      "train_n": 311,
+      "val_n": 39,
+      "test_n": 39,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 169,
+      "epochs_run": 319,
+      "elapsed_sec": 3.51,
+      "train_R2": 0.9772,
+      "val_R2": 0.7313,
+      "test_R2": 0.634,
+      "test_RMSE": 14.975,
+      "test_MAE": 9.483,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/Descriptors/transmittance/out_group_formula_value_5seed/seed_42/transmittance_metrics.json",
+      "metrics_sha256": "f46abcdc1c6ada14d225c3b91ad5afbd51154f5a52f5d84b355f5a2d2c4a10f0"
+    },
+    {
+      "split_seed": 123,
+      "train_n": 311,
+      "val_n": 39,
+      "test_n": 39,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 415,
+      "epochs_run": 565,
+      "elapsed_sec": 4.41,
+      "train_R2": 0.985,
+      "val_R2": 0.8098,
+      "test_R2": 0.7064,
+      "test_RMSE": 17.218,
+      "test_MAE": 10.701,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/Descriptors/transmittance/out_group_formula_value_5seed/seed_123/transmittance_metrics.json",
+      "metrics_sha256": "823dd2ca7729a57bb52b78c8f6a81961d46bb477f3904e26b50b045057c03491"
+    },
+    {
+      "split_seed": 2023,
+      "train_n": 311,
+      "val_n": 39,
+      "test_n": 39,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 102,
+      "epochs_run": 252,
+      "elapsed_sec": 3.23,
+      "train_R2": 0.9472,
+      "val_R2": 0.7243,
+      "test_R2": 0.22,
+      "test_RMSE": 14.083,
+      "test_MAE": 8.658,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/Descriptors/transmittance/out_group_formula_value_5seed/seed_2023/transmittance_metrics.json",
+      "metrics_sha256": "1dc02fada74c46a4156106ab1404ec4e9f05136b7c68d59225084c8db7457552"
+    },
+    {
+      "split_seed": 2024,
+      "train_n": 311,
+      "val_n": 39,
+      "test_n": 39,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 143,
+      "epochs_run": 293,
+      "elapsed_sec": 3.38,
+      "train_R2": 0.9653,
+      "val_R2": 0.3696,
+      "test_R2": 0.3739,
+      "test_RMSE": 16.979,
+      "test_MAE": 12.168,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/Descriptors/transmittance/out_group_formula_value_5seed/seed_2024/transmittance_metrics.json",
+      "metrics_sha256": "794780b5afba6d815a8db0513bc6e5364d1b97ecd1e4343082501b02244f3171"
+    }
+  ]
+}

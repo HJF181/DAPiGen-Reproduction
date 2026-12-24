@@ -1,0 +1,5 @@
+﻿anchor_id,short_name,exp_tg_C,md_tg_C,exp_clte_ppm,md_clte_ppm,rho_300K_g_cm3,rg_300K_A,chain_straightness
+ANC_01,"Kapton (PMDA+4,4-ODA)",391.5,342.2,42.0,46.8,1.351,17.5,1.311
+ANC_02,PMDA+p-TPDA,405.0,314.2,-0.73,47.2,1.289,26.14,1.789
+ANC_06,s-BPDA+TFMB,359.0,402.3,18.0,55.8,1.362,22.27,1.566
+ANC_12,i-BPDA+TFMB,382.0,285.0,68.0,49.1,1.366,13.4,0.999

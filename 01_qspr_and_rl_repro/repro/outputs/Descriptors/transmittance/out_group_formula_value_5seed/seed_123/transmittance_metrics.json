@@ -1,0 +1,98 @@
+{
+  "model": "Descriptors",
+  "property": "transmittance(400)",
+  "split_mode": "group_formula_value",
+  "input_csv": "/home/hanyi/HJF/DAPiGen-main/repro/data/transmittance(400).csv",
+  "input_sha256": "a29f45e7ff3a6a210317180ad38d0a65d385a6c3e66bd65d1b21d22bf3da5b15",
+  "desc_csv": "/home/hanyi/HJF/DAPiGen-main/repro/data/descriptors/transmittance(400)_descriptors_ridge_origin.csv",
+  "desc_sha256": "ad3a4c87bc8ad769f9da99074c536e3bba15549cf5555523bc5be24dc06e6713",
+  "out_dir": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/Descriptors/transmittance/out_group_formula_value_5seed/seed_123",
+  "device": "NVIDIA GeForce RTX 2070",
+  "n_params": 12545,
+  "params": {
+    "group_by": "formula_value",
+    "split_seed": 123,
+    "model_seed": 2023,
+    "max_epoch": 1000,
+    "patience": 150,
+    "init_lr": 0.002,
+    "lr_reduce_factor": 0.5,
+    "lr_patience": 30,
+    "min_lr": 1e-06,
+    "weight_decay": 0.0,
+    "x_scaler": "MinMaxScaler(-1,1)_train_only",
+    "y_scaler": "zero_oneNormalization_div_100"
+  },
+  "net_params": {
+    "input_dim": 64,
+    "active_function": 0,
+    "num_hidden": 2,
+    "hidden_dim": 64,
+    "dropout": 0.0,
+    "sigmoid": true,
+    "device": "cuda"
+  },
+  "counts": {
+    "raw_rows": 389,
+    "after_canonicalize": 389,
+    "n_descriptors": 64,
+    "aligned_to_raw_transmittance_400": true,
+    "n_groups_total": 305,
+    "n_groups_train": 246,
+    "n_groups_val": 27,
+    "n_groups_test": 32,
+    "group_overlap_train_val": 0,
+    "group_overlap_train_test": 0,
+    "group_overlap_val_test": 0,
+    "train_n": 311,
+    "val_n": 39,
+    "test_n": 39,
+    "scaler_range": 100.0
+  },
+  "epochs_run": 565,
+  "best_epoch": 415,
+  "best_val_loss": 0.0063,
+  "stop_reason": "early_stop_at_epoch_565",
+  "elapsed_sec": 4.41,
+  "metrics": {
+    "train": {
+      "loss": 0.00087,
+      "R2": 0.985,
+      "MAE": 1.932,
+      "RMSE": 2.957,
+      "MAPE": 0.1054,
+      "MaxErr": 17.009
+    },
+    "val": {
+      "loss": 0.0063,
+      "R2": 0.8098,
+      "MAE": 6.345,
+      "RMSE": 7.938,
+      "MAPE": 0.1083,
+      "MaxErr": 21.419
+    },
+    "test": {
+      "loss": 0.02964,
+      "R2": 0.7064,
+      "MAE": 10.701,
+      "RMSE": 17.218,
+      "MAPE": 0.3526,
+      "MaxErr": 53.734
+    },
+    "all": {
+      "loss": 0.0043,
+      "R2": 0.929,
+      "MAE": 3.253,
+      "RMSE": 6.56,
+      "MAPE": 0.1304,
+      "MaxErr": 53.734
+    }
+  },
+  "output_sha256": {
+    "best_transmittance_descriptors.pt": "908d1219ff6c8d6b73bb4e25beb35c985f2989bd23863f6dd7af2c0a9ebfa7f7",
+    "transmittance_scaler.pkl": "f22ec404727b526accf586115898969fe5fa0f38975b63a9cb4e19203cb92812",
+    "transmittance_pred_vs_true.csv": "d1a0829949bb5016b165c13cf1d3397bf3e38a0b37c6bc2faf6f20c1e0c2b48c",
+    "transmittance_history.csv": "5d217587480a368918f349449e4f02caccc312589f1a2e8d857dc81e87ffcb80",
+    "transmittance_parity_and_loss.png": "1bc1b4fc74ce2a81d25f6e6c595a2422311bb55fd6c5059fed3bb72be04b3e79"
+  }
+}

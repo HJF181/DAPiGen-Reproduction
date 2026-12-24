@@ -1,0 +1,173 @@
+{
+  "property": "transmittance",
+  "label": "Transmittance(400)",
+  "group_by": "formula_value",
+  "model_seed": 2023,
+  "split_seeds": [
+    825,
+    42,
+    123,
+    2023,
+    2024
+  ],
+  "std_ddof": 1,
+  "n_rows": 389,
+  "n_groups_total": 305,
+  "input_sha256": "a29f45e7ff3a6a210317180ad38d0a65d385a6c3e66bd65d1b21d22bf3da5b15",
+  "all_zero_overlap": true,
+  "random_test_R2": 0.883,
+  "random_test_RMSE": 7.288,
+  "random_test_MAE": 4.847,
+  "train_R2": {
+    "mean": 0.6374,
+    "std": 0.1314,
+    "min": 0.4827,
+    "max": 0.8232
+  },
+  "val_R2": {
+    "mean": 0.6468,
+    "std": 0.1529,
+    "min": 0.4223,
+    "max": 0.8262
+  },
+  "test_R2": {
+    "mean": 0.3368,
+    "std": 0.2731,
+    "min": -0.1212,
+    "max": 0.5895
+  },
+  "test_RMSE": {
+    "mean": 18.3086,
+    "std": 3.3518,
+    "min": 13.748,
+    "max": 22.722
+  },
+  "test_MAE": {
+    "mean": 12.9876,
+    "std": 2.4778,
+    "min": 9.857,
+    "max": 16.477
+  },
+  "per_seed": [
+    {
+      "split_seed": 825,
+      "train_n": 311,
+      "val_n": 39,
+      "test_n": 39,
+      "n_groups_train": 244,
+      "n_groups_val": 31,
+      "n_groups_test": 30,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 75,
+      "epochs_run": 225,
+      "elapsed_sec": 13.79,
+      "train_R2": 0.4827,
+      "val_R2": 0.663,
+      "test_R2": 0.3755,
+      "test_RMSE": 18.257,
+      "test_MAE": 12.623,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/transmittance/out_group_formula_value_5seed/seed_825/transmittance_metrics.json",
+      "metrics_sha256": "9e3e02c41642024c1dc9ab84b24577f235cd529043149bd9d8620ca8d39a3214"
+    },
+    {
+      "split_seed": 42,
+      "train_n": 311,
+      "val_n": 39,
+      "test_n": 39,
+      "n_groups_train": 243,
+      "n_groups_val": 31,
+      "n_groups_test": 31,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 101,
+      "epochs_run": 251,
+      "elapsed_sec": 14.79,
+      "train_R2": 0.6292,
+      "val_R2": 0.5894,
+      "test_R2": 0.3517,
+      "test_RMSE": 19.931,
+      "test_MAE": 14.097,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/transmittance/out_group_formula_value_5seed/seed_42/transmittance_metrics.json",
+      "metrics_sha256": "806298aec65c21a2750eb481cec0d30f9621fdd67e90e45239806947d7be8151"
+    },
+    {
+      "split_seed": 123,
+      "train_n": 311,
+      "val_n": 39,
+      "test_n": 39,
+      "n_groups_train": 246,
+      "n_groups_val": 27,
+      "n_groups_test": 32,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 86,
+      "epochs_run": 236,
+      "elapsed_sec": 13.91,
+      "train_R2": 0.554,
+      "val_R2": 0.7329,
+      "test_R2": 0.4886,
+      "test_RMSE": 22.722,
+      "test_MAE": 16.477,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/transmittance/out_group_formula_value_5seed/seed_123/transmittance_metrics.json",
+      "metrics_sha256": "75551f58072e8a4aa7967f52911a06ec88312f52e801bc17d40e22d8aff44358"
+    },
+    {
+      "split_seed": 2023,
+      "train_n": 311,
+      "val_n": 39,
+      "test_n": 39,
+      "n_groups_train": 246,
+      "n_groups_val": 31,
+      "n_groups_test": 28,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 131,
+      "epochs_run": 281,
+      "elapsed_sec": 16.28,
+      "train_R2": 0.6977,
+      "val_R2": 0.4223,
+      "test_R2": -0.1212,
+      "test_RMSE": 16.885,
+      "test_MAE": 11.884,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/transmittance/out_group_formula_value_5seed/seed_2023/transmittance_metrics.json",
+      "metrics_sha256": "8de6a817c6db90e40d0f8b3442fb69d8172e16ceffdbe51fecd65ea7a4c8e1fb"
+    },
+    {
+      "split_seed": 2024,
+      "train_n": 311,
+      "val_n": 39,
+      "test_n": 39,
+      "n_groups_train": 243,
+      "n_groups_val": 29,
+      "n_groups_test": 33,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 282,
+      "epochs_run": 432,
+      "elapsed_sec": 23.65,
+      "train_R2": 0.8232,
+      "val_R2": 0.8262,
+      "test_R2": 0.5895,
+      "test_RMSE": 13.748,
+      "test_MAE": 9.857,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/transmittance/out_group_formula_value_5seed/seed_2024/transmittance_metrics.json",
+      "metrics_sha256": "fa562c9e7d5aff57e0ee1f081f2288694a1ef39d161ac3b0002b7ff659067364"
+    }
+  ]
+}

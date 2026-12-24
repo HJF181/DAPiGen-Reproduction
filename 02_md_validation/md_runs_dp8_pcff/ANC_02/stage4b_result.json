@@ -1,0 +1,77 @@
+{
+  "mol_id": "ANC_02",
+  "fit_method": "superheat_guarded_robust_bilinear_v3",
+  "max_v_ratio_guard": 1.12,
+  "md_tg_C": 314.34,
+  "md_tg_K": 587.49,
+  "md_tg_ols_C": 309.66,
+  "md_tg_hyperbolic_C": 313.52,
+  "md_tg_full_untrimmed_C": 310.82,
+  "md_tg_pe_C": 315.68,
+  "md_tg_evdw_C": 301.64,
+  "md_tg_epair_C": 293.74,
+  "md_tg_boot_sd_C": 18.29,
+  "md_tg_ci68_C": [
+    299.61,
+    330.77
+  ],
+  "endpoint_swing_drop_hi_C": 2.48,
+  "endpoint_swing_drop_lo_C": 1.38,
+  "max_endpoint_swing_C": 2.48,
+  "bilinear_r2": 0.99298,
+  "bilinear_weighted_r2": 0.99401,
+  "hyperbolic_weighted_r2": 0.99309,
+  "downweighted_plateaus_K": [],
+  "superheat_trimmed_plateaus_K": [
+    875,
+    900
+  ],
+  "t_fit_max_K": 850.6,
+  "v_ratio_max_raw": 1.1319,
+  "v_ratio_max_fit": 1.1194,
+  "trilinear_audit": {
+    "available": true,
+    "t1_tg_C": 103.78,
+    "t2_superheat_C": 310.31,
+    "slope_glass_1e4": 1.102,
+    "slope_rubber_1e4": 1.104,
+    "slope_superheat_1e4": 2.319,
+    "slope_ratio_3_over_2": 2.1,
+    "delta_bic_3_minus_2": 6.64
+  },
+  "drift_qc_hi650K": {
+    "median_v_drift_z": 0.409,
+    "n_neg_drift_gt025sd": 1,
+    "n_hi_plateaus": 9
+  },
+  "qc_flags": [
+    "SUPERHEAT_TAIL_TRIMMED(2pts>1.12)"
+  ],
+  "clte_md_iso_bilinear_ppm": 47.16,
+  "clte_md_iso_hyperbolic_ppm": 45.11,
+  "clte_md_iso_window_ppm": 45.06,
+  "clte_boot_sd_ppm": 1.89,
+  "alpha_V_glass_1e4_K": 1.4149,
+  "alpha_V_rubber_1e4_K": 2.929,
+  "rho_cooled_300K_g_cm3": 1.2837,
+  "n_plateaus_total": 27,
+  "n_plateaus": 25,
+  "protocol_version": "stage4b_v3",
+  "t_high_K": 900,
+  "t_high_selection": "unified_v3_900K",
+  "melt_seed": null,
+  "cooling_schedule_ps": {
+    "melt": 500,
+    "ramp": 30,
+    "hi_cutoff_K": 500,
+    "hi_eq_samp": [
+      100,
+      200
+    ],
+    "lo_eq_samp": [
+      40,
+      100
+    ]
+  },
+  "stage4b_wall_sec": 22149.5
+}

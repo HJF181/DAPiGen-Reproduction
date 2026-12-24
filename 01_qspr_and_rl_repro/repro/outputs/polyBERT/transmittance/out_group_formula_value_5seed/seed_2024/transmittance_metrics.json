@@ -1,0 +1,94 @@
+{
+  "model": "polyBERT",
+  "property": "transmittance(400)",
+  "split_mode": "group_formula_value",
+  "input_csv": "/home/hanyi/HJF/DAPiGen-main/repro/data/transmittance(400).csv",
+  "input_sha256": "a29f45e7ff3a6a210317180ad38d0a65d385a6c3e66bd65d1b21d22bf3da5b15",
+  "out_dir": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/polyBERT/transmittance/out_group_formula_value_5seed/seed_2024",
+  "device": "NVIDIA GeForce RTX 2070",
+  "n_params": 46849,
+  "params": {
+    "group_by": "formula_value",
+    "split_seed": 2024,
+    "model_seed": 2023,
+    "max_epoch": 1000,
+    "patience": 150,
+    "init_lr": 0.002,
+    "lr_reduce_factor": 0.5,
+    "lr_patience": 30,
+    "min_lr": 1e-06,
+    "weight_decay": 0.0,
+    "y_scaler": "zero_oneNormalization_div_100"
+  },
+  "net_params": {
+    "input_dim": 600,
+    "active_function": 0,
+    "num_hidden": 2,
+    "hidden_dim": 64,
+    "dropout": 0.0,
+    "sigmoid": true,
+    "device": "cuda"
+  },
+  "counts": {
+    "raw_rows": 389,
+    "after_canonicalize": 389,
+    "embedding_dim": 600,
+    "n_groups_total": 305,
+    "n_groups_train": 243,
+    "n_groups_val": 29,
+    "n_groups_test": 33,
+    "group_overlap_train_val": 0,
+    "group_overlap_train_test": 0,
+    "group_overlap_val_test": 0,
+    "train_n": 311,
+    "val_n": 39,
+    "test_n": 39,
+    "scaler_range": 100.0
+  },
+  "epochs_run": 184,
+  "best_epoch": 34,
+  "best_val_loss": 0.0087,
+  "stop_reason": "early_stop_at_epoch_184",
+  "elapsed_sec": 2.53,
+  "metrics": {
+    "train": {
+      "loss": 0.01255,
+      "R2": 0.8071,
+      "MAE": 7.73,
+      "RMSE": 11.203,
+      "MAPE": 0.6997,
+      "MaxErr": 44.385
+    },
+    "val": {
+      "loss": 0.0087,
+      "R2": 0.7716,
+      "MAE": 7.157,
+      "RMSE": 9.329,
+      "MAPE": 0.1416,
+      "MaxErr": 34.3
+    },
+    "test": {
+      "loss": 0.02219,
+      "R2": 0.5181,
+      "MAE": 10.805,
+      "RMSE": 14.895,
+      "MAPE": 0.247,
+      "MaxErr": 36.343
+    },
+    "all": {
+      "loss": 0.01313,
+      "R2": 0.7832,
+      "MAE": 7.981,
+      "RMSE": 11.459,
+      "MAPE": 0.5983,
+      "MaxErr": 44.385
+    }
+  },
+  "output_sha256": {
+    "best_transmittance_polybert.pt": "b434e858e0cd6dd98b995b1f8ddcc4b3ffafb65cc772819b0fe07996be412230",
+    "transmittance_scaler.pkl": "067bafdc02fd367dd8876b5d528ba9e5924dfd21921927531a4f63b1233d4c8f",
+    "transmittance_pred_vs_true.csv": "a5911d863a2d0ffb748358ddc6c60b23a90f1cb7942457a9cdd14f8a3280da0e",
+    "transmittance_history.csv": "022a272730e3c161293e23cee73e7043be94dc382daaf7210de668564f4f05f1",
+    "transmittance_parity_and_loss.png": "63222b1e0209d7002e82a09eaa25722d506088d3c01496c43fd458b852d6a498"
+  }
+}

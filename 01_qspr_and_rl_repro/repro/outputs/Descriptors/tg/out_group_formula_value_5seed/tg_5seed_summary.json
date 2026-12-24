@@ -1,0 +1,156 @@
+{
+  "model": "Descriptors",
+  "property": "tg",
+  "label": "Tg",
+  "group_by": "formula_value",
+  "model_seed": 2023,
+  "split_seeds": [
+    525,
+    42,
+    123,
+    2023,
+    2024
+  ],
+  "std_ddof": 1,
+  "n_rows": 936,
+  "n_groups_total": 685,
+  "input_sha256": "4d3e200f272a06b986d2ee3bf14b52e8e1aa26160f78a87975cf4e48f0f5640e",
+  "all_zero_overlap": true,
+  "train_R2": {
+    "mean": 0.9538,
+    "std": 0.0187,
+    "min": 0.9398,
+    "max": 0.9821
+  },
+  "val_R2": {
+    "mean": 0.8792,
+    "std": 0.0342,
+    "min": 0.8435,
+    "max": 0.9288
+  },
+  "test_R2": {
+    "mean": 0.8721,
+    "std": 0.0562,
+    "min": 0.7749,
+    "max": 0.9133
+  },
+  "test_RMSE": {
+    "mean": 22.1862,
+    "std": 3.7523,
+    "min": 18.863,
+    "max": 27.665
+  },
+  "test_MAE": {
+    "mean": 15.9092,
+    "std": 2.8052,
+    "min": 13.892,
+    "max": 20.451
+  },
+  "per_seed": [
+    {
+      "split_seed": 525,
+      "train_n": 749,
+      "val_n": 94,
+      "test_n": 93,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 489,
+      "epochs_run": 639,
+      "elapsed_sec": 4.91,
+      "train_R2": 0.9821,
+      "val_R2": 0.8505,
+      "test_R2": 0.884,
+      "test_RMSE": 19.681,
+      "test_MAE": 13.924,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/Descriptors/tg/out_group_formula_value_5seed/seed_525/tg_metrics.json",
+      "metrics_sha256": "1f52edf11dcbdda0561d78eca019012d7b46562c63fb854d9b6e0d145a3327df"
+    },
+    {
+      "split_seed": 42,
+      "train_n": 749,
+      "val_n": 94,
+      "test_n": 93,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 98,
+      "epochs_run": 248,
+      "elapsed_sec": 3.3,
+      "train_R2": 0.9423,
+      "val_R2": 0.8848,
+      "test_R2": 0.88,
+      "test_RMSE": 24.473,
+      "test_MAE": 16.8,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/Descriptors/tg/out_group_formula_value_5seed/seed_42/tg_metrics.json",
+      "metrics_sha256": "2617d248cfee89de9dc2b46b5e1a70458d64db07b3a88d0522b6b09421d0c21c"
+    },
+    {
+      "split_seed": 123,
+      "train_n": 749,
+      "val_n": 94,
+      "test_n": 93,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 137,
+      "epochs_run": 287,
+      "elapsed_sec": 3.45,
+      "train_R2": 0.9638,
+      "val_R2": 0.8435,
+      "test_R2": 0.9082,
+      "test_RMSE": 20.249,
+      "test_MAE": 14.479,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/Descriptors/tg/out_group_formula_value_5seed/seed_123/tg_metrics.json",
+      "metrics_sha256": "b50036148adbb2c327cbf15c80936c5da69d38a2deeafae0f03d4243a2a43e43"
+    },
+    {
+      "split_seed": 2023,
+      "train_n": 749,
+      "val_n": 94,
+      "test_n": 93,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 94,
+      "epochs_run": 244,
+      "elapsed_sec": 3.32,
+      "train_R2": 0.9398,
+      "val_R2": 0.8883,
+      "test_R2": 0.7749,
+      "test_RMSE": 27.665,
+      "test_MAE": 20.451,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/Descriptors/tg/out_group_formula_value_5seed/seed_2023/tg_metrics.json",
+      "metrics_sha256": "331651bddd6bfede7f50ed09998601475856b9b4dd8db7ae28456328badcec1e"
+    },
+    {
+      "split_seed": 2024,
+      "train_n": 749,
+      "val_n": 94,
+      "test_n": 93,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 106,
+      "epochs_run": 256,
+      "elapsed_sec": 3.36,
+      "train_R2": 0.9409,
+      "val_R2": 0.9288,
+      "test_R2": 0.9133,
+      "test_RMSE": 18.863,
+      "test_MAE": 13.892,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/Descriptors/tg/out_group_formula_value_5seed/seed_2024/tg_metrics.json",
+      "metrics_sha256": "42e0d71bed5346891b412ba34679f44de480eaa7e7325d0d9c5e3a581d80ab57"
+    }
+  ]
+}

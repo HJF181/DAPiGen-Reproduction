@@ -1,0 +1,5 @@
+model,property,n_rows,n_groups,split_seeds,test_R2_mean,test_R2_std,test_R2_min,test_R2_max,test_RMSE_mean,test_RMSE_std,test_MAE_mean,test_MAE_std,all_zero_overlap
+Descriptors,tg,936,685,525;42;123;2023;2024,0.8721,0.0562,0.7749,0.9133,22.1862,3.7523,15.9092,2.8052,True
+Descriptors,cte,454,355,854;42;123;2023;2024,0.7357,0.2159,0.3553,0.8819,9.2264,2.2312,6.6024,1.3683,True
+Descriptors,strength,764,564,331;42;123;2023;2024,0.6878,0.0533,0.6297,0.7529,27.184,5.1403,18.159,1.3994,True
+Descriptors,transmittance,389,305,825;42;123;2023;2024,0.478,0.1965,0.22,0.7064,16.0602,1.4356,10.4504,1.3954,True

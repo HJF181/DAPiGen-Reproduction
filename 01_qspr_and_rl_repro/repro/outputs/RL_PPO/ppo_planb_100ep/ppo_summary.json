@@ -1,0 +1,1471 @@
+{
+  "scorer": "Plan B Hybrid 5-Seed Ensemble (Tg/Strength/Trans=polyBERT, CTE=Descriptors-66d)",
+  "reward_formula": "c * (1 + S_cte + S_strength + S_tg + S_sa) / 5",
+  "params": {
+    "epochs": 100,
+    "eval_every": 10,
+    "eval_episodes": 1000,
+    "num_workers": 4,
+    "num_gpus": 1,
+    "train_batch_size": 500,
+    "sgd_minibatch_size": 128,
+    "num_sgd_iter": 30,
+    "lr": 5e-05,
+    "length": 60,
+    "step_length": 5,
+    "seed": 2024,
+    "fcnet_hiddens": [
+      256,
+      128,
+      128
+    ],
+    "fcnet_activation": "relu"
+  },
+  "total_sec": 1690.54,
+  "train_log_tail": [
+    {
+      "epoch": 98,
+      "episode_reward_mean": 0.53419,
+      "episode_reward_max": 0.5427,
+      "episode_len_mean": 1.0,
+      "episodes_this_iter": 500,
+      "timesteps_total": 49000,
+      "epoch_sec": 5.35
+    },
+    {
+      "epoch": 99,
+      "episode_reward_mean": 0.53372,
+      "episode_reward_max": 0.5427,
+      "episode_len_mean": 1.0,
+      "episodes_this_iter": 500,
+      "timesteps_total": 49500,
+      "epoch_sec": 5.26
+    },
+    {
+      "epoch": 100,
+      "episode_reward_mean": 0.53399,
+      "episode_reward_max": 0.5427,
+      "episode_len_mean": 1.0,
+      "episodes_this_iter": 500,
+      "timesteps_total": 50000,
+      "epoch_sec": 5.32
+    }
+  ],
+  "evaluations": {
+    "epoch_10": {
+      "n_episodes": 1000,
+      "eval_sec": 53.13,
+      "all_episode_reward_mean": 0.1443,
+      "valid_pi_count": 377,
+      "valid_rate": 0.377,
+      "unique_pi_count": 375,
+      "uniqueness_among_valid": 0.9947,
+      "fail_reasons": {
+        "dianhydride_dead_end": 357,
+        "diamine_dead_end": 86,
+        "brics_no_product": 148,
+        "length_exceeded": 32
+      },
+      "novelty_diversity_on_unique": {
+        "exact_novelty": 1.0,
+        "tanimoto_lt04_novelty": 0.8027,
+        "internal_diversity": 0.8355
+      },
+      "valid_properties": {
+        "reward": {
+          "mean": 0.3829,
+          "std": 0.0712,
+          "median": 0.3966,
+          "max": 0.5032
+        },
+        "transmittance": {
+          "mean": 72.9584,
+          "std": 13.8778,
+          "median": 77.97,
+          "max": 86.42
+        },
+        "cte": {
+          "mean": 32.9517,
+          "std": 13.2768,
+          "median": 32.91,
+          "max": 67.81
+        },
+        "strength": {
+          "mean": 100.8906,
+          "std": 22.1621,
+          "median": 97.24,
+          "max": 256.82
+        },
+        "tg": {
+          "mean": 381.0795,
+          "std": 46.3336,
+          "median": 379.2,
+          "max": 527.75
+        },
+        "SaScore": {
+          "mean": 3.9975,
+          "std": 0.7544,
+          "median": 3.97,
+          "max": 6.8
+        }
+      },
+      "valid_ensemble_stds": {
+        "transmittance_std_mean": 2.197,
+        "cte_std_mean": 3.935,
+        "strength_std_mean": 10.449,
+        "tg_std_mean": 13.678
+      },
+      "top5_unique_molecules": [
+        {
+          "PI": "Cc1ccc2c(C)cc(N3C(=O)c4ccc(-c5ccc6c(c5)C(=O)N(C)C6=O)c(F)c4C3=O)c(C)c2c1",
+          "reward": 0.5032,
+          "transmittance": 75.52,
+          "cte": 15.14,
+          "strength": 127.82,
+          "tg": 384.19,
+          "SaScore": 2.81,
+          "stds": {
+            "trans": 2.05,
+            "cte": 2.282,
+            "str": 16.422,
+            "tg": 7.697
+          }
+        },
+        {
+          "PI": "CCN1C(=O)C2CCC3C(=O)N(C)C(=O)C3C2C1=O",
+          "reward": 0.4927,
+          "transmittance": 86.42,
+          "cte": 26.95,
+          "strength": 86.39,
+          "tg": 401.33,
+          "SaScore": 3.63,
+          "stds": {
+            "trans": 0.721,
+            "cte": 3.119,
+            "str": 8.596,
+            "tg": 13.051
+          }
+        },
+        {
+          "PI": "Cc1ccc2ccc(N3C(=O)C4=CCCC(c5ccc6c(c5)C(=O)N(C)C6=O)=C4C3=O)cc2c1F",
+          "reward": 0.4889,
+          "transmittance": 77.2,
+          "cte": 16.68,
+          "strength": 116.27,
+          "tg": 357.77,
+          "SaScore": 3.01,
+          "stds": {
+            "trans": 2.201,
+            "cte": 3.308,
+            "str": 7.854,
+            "tg": 12.218
+          }
+        },
+        {
+          "PI": "Cc1cccc2c(F)cc(F)c(N3C(=O)C4C(=O)N(C)C(=O)C4C3=O)c12",
+          "reward": 0.4866,
+          "transmittance": 84.02,
+          "cte": 23.48,
+          "strength": 91.19,
+          "tg": 396.63,
+          "SaScore": 3.63,
+          "stds": {
+            "trans": 1.209,
+            "cte": 7.153,
+            "str": 12.129,
+            "tg": 5.112
+          }
+        },
+        {
+          "PI": "Cc1ccc2cc3cc(N4C(=O)C5C6C(=O)N(C)C(=O)C6C5C4=O)c(F)cc3cc2c1",
+          "reward": 0.4809,
+          "transmittance": 77.61,
+          "cte": 12.59,
+          "strength": 104.01,
+          "tg": 445.29,
+          "SaScore": 3.81,
+          "stds": {
+            "trans": 1.093,
+            "cte": 4.594,
+            "str": 10.081,
+            "tg": 17.752
+          }
+        }
+      ],
+      "csv_sha256": "17b4bf5ec9b4c23372b93ad2ed2fc923c4a2548239351aefd5e8d8cfe4a0b2e5",
+      "checkpoint_path": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/RL_PPO/ppo_planb_100ep/epoch_10/checkpoint_000010/checkpoint-10"
+    },
+    "epoch_20": {
+      "n_episodes": 1000,
+      "eval_sec": 72.0,
+      "all_episode_reward_mean": 0.2299,
+      "valid_pi_count": 593,
+      "valid_rate": 0.593,
+      "unique_pi_count": 592,
+      "uniqueness_among_valid": 0.9983,
+      "fail_reasons": {
+        "dianhydride_dead_end": 223,
+        "diamine_dead_end": 73,
+        "brics_no_product": 92,
+        "length_exceeded": 19
+      },
+      "novelty_diversity_on_unique": {
+        "exact_novelty": 1.0,
+        "tanimoto_lt04_novelty": 0.8074,
+        "internal_diversity": 0.8373
+      },
+      "valid_properties": {
+        "reward": {
+          "mean": 0.3876,
+          "std": 0.068,
+          "median": 0.3979,
+          "max": 0.5223
+        },
+        "transmittance": {
+          "mean": 73.6654,
+          "std": 12.6128,
+          "median": 77.65,
+          "max": 87.63
+        },
+        "cte": {
+          "mean": 32.5063,
+          "std": 13.7488,
+          "median": 32.22,
+          "max": 66.85
+        },
+        "strength": {
+          "mean": 101.638,
+          "std": 20.2302,
+          "median": 99.06,
+          "max": 201.02
+        },
+        "tg": {
+          "mean": 379.6137,
+          "std": 45.9123,
+          "median": 378.11,
+          "max": 512.13
+        },
+        "SaScore": {
+          "mean": 4.0288,
+          "std": 0.8299,
+          "median": 4.0,
+          "max": 7.32
+        }
+      },
+      "valid_ensemble_stds": {
+        "transmittance_std_mean": 2.157,
+        "cte_std_mean": 3.86,
+        "strength_std_mean": 10.439,
+        "tg_std_mean": 12.818
+      },
+      "top5_unique_molecules": [
+        {
+          "PI": "Cc1ccc(-c2ccc(N3C(=O)C4C5C(=O)N(C)C(=O)C5C4C3=O)cc2)c(O)c1Cl",
+          "reward": 0.5223,
+          "transmittance": 79.14,
+          "cte": 1.26,
+          "strength": 126.03,
+          "tg": 433.65,
+          "SaScore": 3.71,
+          "stds": {
+            "trans": 0.581,
+            "cte": 4.989,
+            "str": 9.899,
+            "tg": 8.836
+          }
+        },
+        {
+          "PI": "Cc1ccc(-c2ccc(N3C(=O)C4OC5C(=O)N(C)C(=O)C5C4C3=O)cc2)c(O)c1",
+          "reward": 0.4985,
+          "transmittance": 79.6,
+          "cte": 5.53,
+          "strength": 115.09,
+          "tg": 395.05,
+          "SaScore": 3.75,
+          "stds": {
+            "trans": 0.899,
+            "cte": 4.543,
+            "str": 13.131,
+            "tg": 9.094
+          }
+        },
+        {
+          "PI": "Cc1ccc2c3c(ccc(N4C(=O)c5cc6ccccc6c(-c6ccc7c(c6)C(=O)N(C)C7=O)c5C4=O)c13)C=C2",
+          "reward": 0.496,
+          "transmittance": 72.33,
+          "cte": 6.66,
+          "strength": 93.89,
+          "tg": 448.44,
+          "SaScore": 2.99,
+          "stds": {
+            "trans": 3.156,
+            "cte": 2.908,
+            "str": 3.733,
+            "tg": 21.119
+          }
+        },
+        {
+          "PI": "Cc1ccc(S(=O)(=O)c2ccc(N3C(=O)c4ccc(-c5cc(C)c6c(c5)C(=O)N(C)C6=O)cc4C3=O)cc2O)c(O)c1",
+          "reward": 0.496,
+          "transmittance": 72.89,
+          "cte": 2.78,
+          "strength": 122.04,
+          "tg": 375.58,
+          "SaScore": 2.97,
+          "stds": {
+            "trans": 3.731,
+            "cte": 4.545,
+            "str": 12.887,
+            "tg": 5.795
+          }
+        },
+        {
+          "PI": "Cc1cc2c(C)cccc2c(N2C(=O)c3ccc(-c4cc(F)c5c(c4)C(=O)N(C)C5=O)cc3C2=O)c1C",
+          "reward": 0.4957,
+          "transmittance": 73.49,
+          "cte": 13.97,
+          "strength": 134.7,
+          "tg": 389.64,
+          "SaScore": 2.81,
+          "stds": {
+            "trans": 2.336,
+            "cte": 3.158,
+            "str": 16.145,
+            "tg": 19.23
+          }
+        }
+      ],
+      "csv_sha256": "3d2469d34c7f473e76b923089710570f8b6beb62bff3d1f68bb0be24664f264b",
+      "checkpoint_path": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/RL_PPO/ppo_planb_100ep/epoch_20/checkpoint_000020/checkpoint-20"
+    },
+    "epoch_30": {
+      "n_episodes": 1000,
+      "eval_sec": 92.92,
+      "all_episode_reward_mean": 0.3406,
+      "valid_pi_count": 850,
+      "valid_rate": 0.85,
+      "unique_pi_count": 844,
+      "uniqueness_among_valid": 0.9929,
+      "fail_reasons": {
+        "dianhydride_dead_end": 67,
+        "brics_no_product": 47,
+        "diamine_dead_end": 32,
+        "length_exceeded": 4
+      },
+      "novelty_diversity_on_unique": {
+        "exact_novelty": 0.9988,
+        "tanimoto_lt04_novelty": 0.8341,
+        "internal_diversity": 0.8321
+      },
+      "valid_properties": {
+        "reward": {
+          "mean": 0.4007,
+          "std": 0.0514,
+          "median": 0.4016,
+          "max": 0.5065
+        },
+        "transmittance": {
+          "mean": 75.5677,
+          "std": 8.8015,
+          "median": 78.085,
+          "max": 87.7
+        },
+        "cte": {
+          "mean": 33.3911,
+          "std": 12.873,
+          "median": 33.51,
+          "max": 66.73
+        },
+        "strength": {
+          "mean": 102.6921,
+          "std": 21.2524,
+          "median": 100.365,
+          "max": 266.84
+        },
+        "tg": {
+          "mean": 381.1751,
+          "std": 43.5871,
+          "median": 382.2,
+          "max": 526.99
+        },
+        "SaScore": {
+          "mean": 3.9723,
+          "std": 0.7451,
+          "median": 3.92,
+          "max": 7.2
+        }
+      },
+      "valid_ensemble_stds": {
+        "transmittance_std_mean": 2.028,
+        "cte_std_mean": 3.781,
+        "strength_std_mean": 10.211,
+        "tg_std_mean": 12.905
+      },
+      "top5_unique_molecules": [
+        {
+          "PI": "Cc1ccc(N2C(=O)C3C4C(=O)N(C)C(=O)C4C3C2=O)c2ccccc12",
+          "reward": 0.5065,
+          "transmittance": 83.04,
+          "cte": 16.96,
+          "strength": 80.46,
+          "tg": 426.99,
+          "SaScore": 3.52,
+          "stds": {
+            "trans": 0.698,
+            "cte": 2.718,
+            "str": 8.433,
+            "tg": 13.404
+          }
+        },
+        {
+          "PI": "Cc1cc(N2C(=O)c3ccc(C4=CCC=C5C(=O)N(C)C(=O)C5=C4)cc3C2=O)c(C)c2ccccc12",
+          "reward": 0.5037,
+          "transmittance": 83.23,
+          "cte": 20.9,
+          "strength": 84.52,
+          "tg": 375.02,
+          "SaScore": 3.16,
+          "stds": {
+            "trans": 1.969,
+            "cte": 3.563,
+            "str": 11.122,
+            "tg": 6.615
+          }
+        },
+        {
+          "PI": "Cc1ccc2[nH]c3ccc(N4C(=O)C5OC6C(=O)N(C)C(=O)C6C5C4=O)cc3c(=O)c2c1",
+          "reward": 0.5021,
+          "transmittance": 79.72,
+          "cte": 1.23,
+          "strength": 89.3,
+          "tg": 431.41,
+          "SaScore": 3.9,
+          "stds": {
+            "trans": 1.189,
+            "cte": 2.998,
+            "str": 10.36,
+            "tg": 6.438
+          }
+        },
+        {
+          "PI": "Cc1c(F)c(F)c(N2C(=O)c3ccc(C4=CCC=C5C(=O)N(C)C(=O)C5=C4)cc3C2=O)c2ccccc12",
+          "reward": 0.5018,
+          "transmittance": 83.55,
+          "cte": 16.46,
+          "strength": 81.94,
+          "tg": 360.44,
+          "SaScore": 3.29,
+          "stds": {
+            "trans": 1.555,
+            "cte": 2.465,
+            "str": 6.964,
+            "tg": 9.087
+          }
+        },
+        {
+          "PI": "Cc1ccc(-c2cc(O)c(N3C(=O)c4ccc(C5=C6C(=O)N(C)C(=O)C6=CCC5)cc4C3=O)c(Cl)c2)cc1",
+          "reward": 0.5008,
+          "transmittance": 75.55,
+          "cte": 3.5,
+          "strength": 112.53,
+          "tg": 360.15,
+          "SaScore": 3.05,
+          "stds": {
+            "trans": 1.791,
+            "cte": 3.092,
+            "str": 10.268,
+            "tg": 12.274
+          }
+        }
+      ],
+      "csv_sha256": "a37e19c8bd68c2f49609868adaef1b3afc2f63661213949dcd832c00c59a3d3e",
+      "checkpoint_path": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/RL_PPO/ppo_planb_100ep/epoch_30/checkpoint_000030/checkpoint-30"
+    },
+    "epoch_40": {
+      "n_episodes": 1000,
+      "eval_sec": 84.9,
+      "all_episode_reward_mean": 0.4168,
+      "valid_pi_count": 958,
+      "valid_rate": 0.958,
+      "unique_pi_count": 899,
+      "uniqueness_among_valid": 0.9384,
+      "fail_reasons": {
+        "diamine_dead_end": 9,
+        "dianhydride_dead_end": 16,
+        "brics_no_product": 16,
+        "length_exceeded": 1
+      },
+      "novelty_diversity_on_unique": {
+        "exact_novelty": 0.9989,
+        "tanimoto_lt04_novelty": 0.8543,
+        "internal_diversity": 0.8226
+      },
+      "valid_properties": {
+        "reward": {
+          "mean": 0.4351,
+          "std": 0.0415,
+          "median": 0.44,
+          "max": 0.5154
+        },
+        "transmittance": {
+          "mean": 77.6007,
+          "std": 6.0567,
+          "median": 78.89,
+          "max": 87.25
+        },
+        "cte": {
+          "mean": 27.8949,
+          "std": 11.8079,
+          "median": 27.22,
+          "max": 124.61
+        },
+        "strength": {
+          "mean": 104.1826,
+          "std": 21.9972,
+          "median": 101.125,
+          "max": 234.11
+        },
+        "tg": {
+          "mean": 392.5358,
+          "std": 39.8002,
+          "median": 392.58,
+          "max": 526.99
+        },
+        "SaScore": {
+          "mean": 3.791,
+          "std": 0.6155,
+          "median": 3.76,
+          "max": 6.86
+        }
+      },
+      "valid_ensemble_stds": {
+        "transmittance_std_mean": 1.753,
+        "cte_std_mean": 3.905,
+        "strength_std_mean": 10.384,
+        "tg_std_mean": 12.272
+      },
+      "top5_unique_molecules": [
+        {
+          "PI": "Cc1ccc2c3c(ccc(N4C(=O)c5c(F)cc(-c6ccc7c(c6)C(=O)N(C)C7=O)c(F)c5C4=O)c13)C=C2",
+          "reward": 0.5154,
+          "transmittance": 76.58,
+          "cte": 8.68,
+          "strength": 118.87,
+          "tg": 427.41,
+          "SaScore": 3.15,
+          "stds": {
+            "trans": 3.211,
+            "cte": 2.14,
+            "str": 9.784,
+            "tg": 18.143
+          }
+        },
+        {
+          "PI": "Cc1c(F)c(F)c(N2C(=O)C3C(=O)N(C)C(=O)C3C2=O)c2ccccc12",
+          "reward": 0.5148,
+          "transmittance": 86.01,
+          "cte": 22.59,
+          "strength": 87.34,
+          "tg": 430.59,
+          "SaScore": 3.55,
+          "stds": {
+            "trans": 1.256,
+            "cte": 3.253,
+            "str": 14.121,
+            "tg": 11.021
+          }
+        },
+        {
+          "PI": "Cc1ccc(N2C(=O)C3=CCC=C(c4ccc5c(c4)C(=O)N(C)C5=O)C=C3C2=O)c2ccccc12",
+          "reward": 0.5141,
+          "transmittance": 81.22,
+          "cte": 19.39,
+          "strength": 105.91,
+          "tg": 390.72,
+          "SaScore": 3.04,
+          "stds": {
+            "trans": 2.092,
+            "cte": 3.356,
+            "str": 12.375,
+            "tg": 14.555
+          }
+        },
+        {
+          "PI": "Cc1ccc2c3c(ccc(N4C(=O)C5=CCC=C(c6ccc7c(c6)C(=O)N(C)C7=O)C=C5C4=O)c13)C=C2",
+          "reward": 0.5137,
+          "transmittance": 80.4,
+          "cte": 13.52,
+          "strength": 90.25,
+          "tg": 453.34,
+          "SaScore": 3.44,
+          "stds": {
+            "trans": 2.404,
+            "cte": 3.846,
+            "str": 17.357,
+            "tg": 10.153
+          }
+        },
+        {
+          "PI": "Cc1cc(-c2ccc3c(c2)C(=O)N(c2ccc(C)c4ccccc24)C3=O)cc2c1C(=O)N(C)C2=O",
+          "reward": 0.5125,
+          "transmittance": 76.55,
+          "cte": 18.79,
+          "strength": 105.69,
+          "tg": 395.17,
+          "SaScore": 2.54,
+          "stds": {
+            "trans": 2.06,
+            "cte": 3.983,
+            "str": 9.49,
+            "tg": 21.06
+          }
+        }
+      ],
+      "csv_sha256": "d919caf04df87ba3c62f332d3a739054599827386acdcf6731cedbd94b0419f3",
+      "checkpoint_path": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/RL_PPO/ppo_planb_100ep/epoch_40/checkpoint_000040/checkpoint-40"
+    },
+    "epoch_50": {
+      "n_episodes": 1000,
+      "eval_sec": 78.35,
+      "all_episode_reward_mean": 0.4631,
+      "valid_pi_count": 987,
+      "valid_rate": 0.987,
+      "unique_pi_count": 751,
+      "uniqueness_among_valid": 0.7609,
+      "fail_reasons": {
+        "dianhydride_dead_end": 7,
+        "diamine_dead_end": 3,
+        "brics_no_product": 3
+      },
+      "novelty_diversity_on_unique": {
+        "exact_novelty": 0.9987,
+        "tanimoto_lt04_novelty": 0.8895,
+        "internal_diversity": 0.7964
+      },
+      "valid_properties": {
+        "reward": {
+          "mean": 0.4691,
+          "std": 0.0292,
+          "median": 0.4731,
+          "max": 0.5427
+        },
+        "transmittance": {
+          "mean": 78.0094,
+          "std": 4.7624,
+          "median": 79.29,
+          "max": 86.57
+        },
+        "cte": {
+          "mean": 21.6891,
+          "std": 9.8552,
+          "median": 20.86,
+          "max": 61.89
+        },
+        "strength": {
+          "mean": 107.0135,
+          "std": 25.1176,
+          "median": 102.69,
+          "max": 230.28
+        },
+        "tg": {
+          "mean": 400.2855,
+          "std": 35.969,
+          "median": 398.63,
+          "max": 526.99
+        },
+        "SaScore": {
+          "mean": 3.4721,
+          "std": 0.4756,
+          "median": 3.46,
+          "max": 6.56
+        }
+      },
+      "valid_ensemble_stds": {
+        "transmittance_std_mean": 1.769,
+        "cte_std_mean": 3.71,
+        "strength_std_mean": 10.972,
+        "tg_std_mean": 11.624
+      },
+      "top5_unique_molecules": [
+        {
+          "PI": "Cc1ccc(-c2ccc(N3C(=O)C4C(=O)N(C)C(=O)C4C3=O)c(Cl)c2O)cc1",
+          "reward": 0.5427,
+          "transmittance": 82.58,
+          "cte": 5.9,
+          "strength": 122.78,
+          "tg": 409.26,
+          "SaScore": 3.41,
+          "stds": {
+            "trans": 1.01,
+            "cte": 4.414,
+            "str": 11.907,
+            "tg": 6.009
+          }
+        },
+        {
+          "PI": "Cc1ccc(-c2ccc(N3C(=O)C4C5C(=O)N(C)C(=O)C5C4C3=O)cc2)c(O)c1Cl",
+          "reward": 0.5223,
+          "transmittance": 79.14,
+          "cte": 1.26,
+          "strength": 126.03,
+          "tg": 433.65,
+          "SaScore": 3.71,
+          "stds": {
+            "trans": 0.581,
+            "cte": 4.989,
+            "str": 9.899,
+            "tg": 8.836
+          }
+        },
+        {
+          "PI": "Cc1ccc(-c2ccc(N3C(=O)C4C5C(=O)N(C)C(=O)C5C4C3=O)c(Cl)c2O)cc1",
+          "reward": 0.5192,
+          "transmittance": 80.58,
+          "cte": -4.14,
+          "strength": 123.57,
+          "tg": 422.12,
+          "SaScore": 3.75,
+          "stds": {
+            "trans": 0.42,
+            "cte": 7.301,
+            "str": 9.154,
+            "tg": 5.665
+          }
+        },
+        {
+          "PI": "Cc1cc2cccc(N3C(=O)c4ccc(-c5cc(F)c6c(c5F)C(=O)N(C)C6=O)cc4C3=O)c2c(C)c1C",
+          "reward": 0.5179,
+          "transmittance": 77.68,
+          "cte": 13.74,
+          "strength": 126.81,
+          "tg": 402.63,
+          "SaScore": 2.96,
+          "stds": {
+            "trans": 2.216,
+            "cte": 2.633,
+            "str": 5.622,
+            "tg": 18.615
+          }
+        },
+        {
+          "PI": "Cc1ccc2nc(-c3ccc(N4C(=O)C5C(=O)N(C)C(=O)C5C4=O)cc3)[nH]c2c1",
+          "reward": 0.517,
+          "transmittance": 81.16,
+          "cte": 9.94,
+          "strength": 95.62,
+          "tg": 393.35,
+          "SaScore": 3.28,
+          "stds": {
+            "trans": 1.682,
+            "cte": 5.176,
+            "str": 11.048,
+            "tg": 10.286
+          }
+        }
+      ],
+      "csv_sha256": "b69e3c5b3965c7c80330134561f6b17ce9ecaf2f768cedc2d6553af6ea96cfd4",
+      "checkpoint_path": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/RL_PPO/ppo_planb_100ep/epoch_50/checkpoint_000050/checkpoint-50"
+    },
+    "epoch_60": {
+      "n_episodes": 1000,
+      "eval_sec": 63.25,
+      "all_episode_reward_mean": 0.4919,
+      "valid_pi_count": 996,
+      "valid_rate": 0.996,
+      "unique_pi_count": 346,
+      "uniqueness_among_valid": 0.3474,
+      "fail_reasons": {
+        "diamine_dead_end": 1,
+        "brics_no_product": 1,
+        "dianhydride_dead_end": 2
+      },
+      "novelty_diversity_on_unique": {
+        "exact_novelty": 1.0,
+        "tanimoto_lt04_novelty": 0.8584,
+        "internal_diversity": 0.7745
+      },
+      "valid_properties": {
+        "reward": {
+          "mean": 0.4939,
+          "std": 0.0188,
+          "median": 0.499,
+          "max": 0.5427
+        },
+        "transmittance": {
+          "mean": 79.9482,
+          "std": 3.5665,
+          "median": 80.77,
+          "max": 86.3
+        },
+        "cte": {
+          "mean": 17.4201,
+          "std": 8.2522,
+          "median": 18.53,
+          "max": 53.76
+        },
+        "strength": {
+          "mean": 101.0622,
+          "std": 24.1925,
+          "median": 98.24,
+          "max": 253.08
+        },
+        "tg": {
+          "mean": 404.8712,
+          "std": 32.8977,
+          "median": 401.98,
+          "max": 518.13
+        },
+        "SaScore": {
+          "mean": 3.3741,
+          "std": 0.3645,
+          "median": 3.29,
+          "max": 5.11
+        }
+      },
+      "valid_ensemble_stds": {
+        "transmittance_std_mean": 1.568,
+        "cte_std_mean": 3.376,
+        "strength_std_mean": 11.515,
+        "tg_std_mean": 11.363
+      },
+      "top5_unique_molecules": [
+        {
+          "PI": "Cc1ccc(-c2ccc(N3C(=O)C4C(=O)N(C)C(=O)C4C3=O)c(Cl)c2O)cc1",
+          "reward": 0.5427,
+          "transmittance": 82.58,
+          "cte": 5.9,
+          "strength": 122.78,
+          "tg": 409.26,
+          "SaScore": 3.41,
+          "stds": {
+            "trans": 1.01,
+            "cte": 4.414,
+            "str": 11.907,
+            "tg": 6.009
+          }
+        },
+        {
+          "PI": "Cc1ccc(-c2ccc(N3C(=O)C4C(=O)N(C)C(=O)C4C3=O)cc2)c(O)c1Cl",
+          "reward": 0.5258,
+          "transmittance": 81.51,
+          "cte": 13.14,
+          "strength": 123.92,
+          "tg": 416.3,
+          "SaScore": 3.37,
+          "stds": {
+            "trans": 0.926,
+            "cte": 2.172,
+            "str": 12.614,
+            "tg": 9.724
+          }
+        },
+        {
+          "PI": "Cc1ccc(-c2ccc(N3C(=O)C4C5C(=O)N(C)C(=O)C5C4C3=O)cc2)c(O)c1Cl",
+          "reward": 0.5223,
+          "transmittance": 79.14,
+          "cte": 1.26,
+          "strength": 126.03,
+          "tg": 433.65,
+          "SaScore": 3.71,
+          "stds": {
+            "trans": 0.581,
+            "cte": 4.989,
+            "str": 9.899,
+            "tg": 8.836
+          }
+        },
+        {
+          "PI": "Cc1ccc(-c2ccc(N3C(=O)C4C5C(=O)N(C)C(=O)C5C4C3=O)c(Cl)c2O)cc1",
+          "reward": 0.5192,
+          "transmittance": 80.58,
+          "cte": -4.14,
+          "strength": 123.57,
+          "tg": 422.12,
+          "SaScore": 3.75,
+          "stds": {
+            "trans": 0.42,
+            "cte": 7.301,
+            "str": 9.154,
+            "tg": 5.665
+          }
+        },
+        {
+          "PI": "Cc1ccc(-c2ccc(N3C(=O)C4CCC5C(=O)N(C)C(=O)C5C4C3=O)c(Cl)c2O)cc1",
+          "reward": 0.5168,
+          "transmittance": 82.38,
+          "cte": 7.89,
+          "strength": 126.72,
+          "tg": 399.41,
+          "SaScore": 3.75,
+          "stds": {
+            "trans": 0.668,
+            "cte": 3.764,
+            "str": 9.997,
+            "tg": 2.192
+          }
+        }
+      ],
+      "csv_sha256": "972d43dfeedb09d8e11cbd5be83c5460fc0107de15a842a9c7f6ecc98a03c366",
+      "checkpoint_path": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/RL_PPO/ppo_planb_100ep/epoch_60/checkpoint_000060/checkpoint-60"
+    },
+    "epoch_70": {
+      "n_episodes": 1000,
+      "eval_sec": 54.63,
+      "all_episode_reward_mean": 0.5048,
+      "valid_pi_count": 1000,
+      "valid_rate": 1.0,
+      "unique_pi_count": 130,
+      "uniqueness_among_valid": 0.13,
+      "fail_reasons": {},
+      "novelty_diversity_on_unique": {
+        "exact_novelty": 1.0,
+        "tanimoto_lt04_novelty": 0.8692,
+        "internal_diversity": 0.7682
+      },
+      "valid_properties": {
+        "reward": {
+          "mean": 0.5048,
+          "std": 0.0124,
+          "median": 0.5065,
+          "max": 0.5427
+        },
+        "transmittance": {
+          "mean": 81.0783,
+          "std": 2.6578,
+          "median": 81.44,
+          "max": 85.59
+        },
+        "cte": {
+          "mean": 14.6936,
+          "std": 8.4616,
+          "median": 16.96,
+          "max": 41.13
+        },
+        "strength": {
+          "mean": 96.9599,
+          "std": 22.0429,
+          "median": 90.25,
+          "max": 209.25
+        },
+        "tg": {
+          "mean": 410.0569,
+          "std": 33.2258,
+          "median": 417.73,
+          "max": 497.77
+        },
+        "SaScore": {
+          "mean": 3.397,
+          "std": 0.3127,
+          "median": 3.52,
+          "max": 4.79
+        }
+      },
+      "valid_ensemble_stds": {
+        "transmittance_std_mean": 1.321,
+        "cte_std_mean": 3.413,
+        "strength_std_mean": 10.711,
+        "tg_std_mean": 11.53
+      },
+      "top5_unique_molecules": [
+        {
+          "PI": "Cc1ccc(-c2ccc(N3C(=O)C4C(=O)N(C)C(=O)C4C3=O)c(Cl)c2O)cc1",
+          "reward": 0.5427,
+          "transmittance": 82.58,
+          "cte": 5.9,
+          "strength": 122.78,
+          "tg": 409.26,
+          "SaScore": 3.41,
+          "stds": {
+            "trans": 1.01,
+            "cte": 4.414,
+            "str": 11.907,
+            "tg": 6.009
+          }
+        },
+        {
+          "PI": "Cc1ccc(-c2ccc(N3C(=O)C4C(=O)N(C)C(=O)C4C3=O)cc2)c(O)c1Cl",
+          "reward": 0.5258,
+          "transmittance": 81.51,
+          "cte": 13.14,
+          "strength": 123.92,
+          "tg": 416.3,
+          "SaScore": 3.37,
+          "stds": {
+            "trans": 0.926,
+            "cte": 2.172,
+            "str": 12.614,
+            "tg": 9.724
+          }
+        },
+        {
+          "PI": "Cc1ccc(-c2ccc(N3C(=O)C4C5C(=O)N(C)C(=O)C5C4C3=O)cc2)c(O)c1Cl",
+          "reward": 0.5223,
+          "transmittance": 79.14,
+          "cte": 1.26,
+          "strength": 126.03,
+          "tg": 433.65,
+          "SaScore": 3.71,
+          "stds": {
+            "trans": 0.581,
+            "cte": 4.989,
+            "str": 9.899,
+            "tg": 8.836
+          }
+        },
+        {
+          "PI": "Cc1ccc2[nH]c3ccc(N4C(=O)C5C(=O)N(C)C(=O)C5C4=O)cc3c(=O)c2c1",
+          "reward": 0.5213,
+          "transmittance": 80.78,
+          "cte": 10.19,
+          "strength": 101.21,
+          "tg": 424.47,
+          "SaScore": 3.37,
+          "stds": {
+            "trans": 1.631,
+            "cte": 1.361,
+            "str": 10.187,
+            "tg": 8.58
+          }
+        },
+        {
+          "PI": "Cc1ccc(-c2ccc(N3C(=O)C4C5C(=O)N(C)C(=O)C5C4C3=O)c(Cl)c2O)cc1",
+          "reward": 0.5192,
+          "transmittance": 80.58,
+          "cte": -4.14,
+          "strength": 123.57,
+          "tg": 422.12,
+          "SaScore": 3.75,
+          "stds": {
+            "trans": 0.42,
+            "cte": 7.301,
+            "str": 9.154,
+            "tg": 5.665
+          }
+        }
+      ],
+      "csv_sha256": "7564c2eb2a067d1b9b4d40a86da359dfc3d37d0d71af07a22065de78861635b2",
+      "checkpoint_path": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/RL_PPO/ppo_planb_100ep/epoch_70/checkpoint_000070/checkpoint-70"
+    },
+    "epoch_80": {
+      "n_episodes": 1000,
+      "eval_sec": 44.14,
+      "all_episode_reward_mean": 0.5177,
+      "valid_pi_count": 999,
+      "valid_rate": 0.999,
+      "unique_pi_count": 56,
+      "uniqueness_among_valid": 0.0561,
+      "fail_reasons": {
+        "brics_no_product": 1
+      },
+      "novelty_diversity_on_unique": {
+        "exact_novelty": 1.0,
+        "tanimoto_lt04_novelty": 0.8036,
+        "internal_diversity": 0.7556
+      },
+      "valid_properties": {
+        "reward": {
+          "mean": 0.5182,
+          "std": 0.0123,
+          "median": 0.5192,
+          "max": 0.5427
+        },
+        "transmittance": {
+          "mean": 80.5874,
+          "std": 1.801,
+          "median": 80.58,
+          "max": 86.01
+        },
+        "cte": {
+          "mean": 3.9264,
+          "std": 8.6244,
+          "median": 1.26,
+          "max": 39.65
+        },
+        "strength": {
+          "mean": 117.2325,
+          "std": 16.3266,
+          "median": 123.57,
+          "max": 162.75
+        },
+        "tg": {
+          "mean": 423.595,
+          "std": 16.9037,
+          "median": 422.12,
+          "max": 497.77
+        },
+        "SaScore": {
+          "mean": 3.6352,
+          "std": 0.2058,
+          "median": 3.71,
+          "max": 5.39
+        }
+      },
+      "valid_ensemble_stds": {
+        "transmittance_std_mean": 0.725,
+        "cte_std_mean": 5.004,
+        "strength_std_mean": 10.018,
+        "tg_std_mean": 8.603
+      },
+      "top5_unique_molecules": [
+        {
+          "PI": "Cc1ccc(-c2ccc(N3C(=O)C4C(=O)N(C)C(=O)C4C3=O)c(Cl)c2O)cc1",
+          "reward": 0.5427,
+          "transmittance": 82.58,
+          "cte": 5.9,
+          "strength": 122.78,
+          "tg": 409.26,
+          "SaScore": 3.41,
+          "stds": {
+            "trans": 1.01,
+            "cte": 4.414,
+            "str": 11.907,
+            "tg": 6.009
+          }
+        },
+        {
+          "PI": "Cc1ccc(-c2ccc(N3C(=O)C4C(=O)N(C)C(=O)C4C3=O)cc2)c(O)c1Cl",
+          "reward": 0.5258,
+          "transmittance": 81.51,
+          "cte": 13.14,
+          "strength": 123.92,
+          "tg": 416.3,
+          "SaScore": 3.37,
+          "stds": {
+            "trans": 0.926,
+            "cte": 2.172,
+            "str": 12.614,
+            "tg": 9.724
+          }
+        },
+        {
+          "PI": "Cc1ccc(-c2ccc(N3C(=O)C4C5C(=O)N(C)C(=O)C5C4C3=O)cc2)c(O)c1Cl",
+          "reward": 0.5223,
+          "transmittance": 79.14,
+          "cte": 1.26,
+          "strength": 126.03,
+          "tg": 433.65,
+          "SaScore": 3.71,
+          "stds": {
+            "trans": 0.581,
+            "cte": 4.989,
+            "str": 9.899,
+            "tg": 8.836
+          }
+        },
+        {
+          "PI": "Cc1ccc2[nH]c3ccc(N4C(=O)C5C(=O)N(C)C(=O)C5C4=O)cc3c(=O)c2c1",
+          "reward": 0.5213,
+          "transmittance": 80.78,
+          "cte": 10.19,
+          "strength": 101.21,
+          "tg": 424.47,
+          "SaScore": 3.37,
+          "stds": {
+            "trans": 1.631,
+            "cte": 1.361,
+            "str": 10.187,
+            "tg": 8.58
+          }
+        },
+        {
+          "PI": "Cc1ccc(-c2ccc(N3C(=O)C4C5C(=O)N(C)C(=O)C5C4C3=O)cc2O)cc1",
+          "reward": 0.5193,
+          "transmittance": 79.18,
+          "cte": -1.04,
+          "strength": 124.13,
+          "tg": 399.28,
+          "SaScore": 3.56,
+          "stds": {
+            "trans": 0.822,
+            "cte": 7.25,
+            "str": 9.318,
+            "tg": 10.957
+          }
+        }
+      ],
+      "csv_sha256": "9bcd8930d37f7354d778639f9e7aa145dc930a8a69358df5eab110753549ca82",
+      "checkpoint_path": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/RL_PPO/ppo_planb_100ep/epoch_80/checkpoint_000080/checkpoint-80"
+    },
+    "epoch_90": {
+      "n_episodes": 1000,
+      "eval_sec": 37.55,
+      "all_episode_reward_mean": 0.5319,
+      "valid_pi_count": 1000,
+      "valid_rate": 1.0,
+      "unique_pi_count": 21,
+      "uniqueness_among_valid": 0.021,
+      "fail_reasons": {},
+      "novelty_diversity_on_unique": {
+        "exact_novelty": 1.0,
+        "tanimoto_lt04_novelty": 0.9048,
+        "internal_diversity": 0.7142
+      },
+      "valid_properties": {
+        "reward": {
+          "mean": 0.5319,
+          "std": 0.0117,
+          "median": 0.5258,
+          "max": 0.5427
+        },
+        "transmittance": {
+          "mean": 81.7119,
+          "std": 1.1573,
+          "median": 81.51,
+          "max": 86.01
+        },
+        "cte": {
+          "mean": 7.6455,
+          "std": 5.5533,
+          "median": 5.9,
+          "max": 32.83
+        },
+        "strength": {
+          "mean": 123.1565,
+          "std": 4.254,
+          "median": 123.57,
+          "max": 170.21
+        },
+        "tg": {
+          "mean": 415.0096,
+          "std": 7.533,
+          "median": 416.3,
+          "max": 454.94
+        },
+        "SaScore": {
+          "mean": 3.4507,
+          "std": 0.1479,
+          "median": 3.41,
+          "max": 4.8
+        }
+      },
+      "valid_ensemble_stds": {
+        "transmittance_std_mean": 0.904,
+        "cte_std_mean": 3.833,
+        "strength_std_mean": 11.767,
+        "tg_std_mean": 7.671
+      },
+      "top5_unique_molecules": [
+        {
+          "PI": "Cc1ccc(-c2ccc(N3C(=O)C4C(=O)N(C)C(=O)C4C3=O)c(Cl)c2O)cc1",
+          "reward": 0.5427,
+          "transmittance": 82.58,
+          "cte": 5.9,
+          "strength": 122.78,
+          "tg": 409.26,
+          "SaScore": 3.41,
+          "stds": {
+            "trans": 1.01,
+            "cte": 4.414,
+            "str": 11.907,
+            "tg": 6.009
+          }
+        },
+        {
+          "PI": "Cc1ccc(-c2ccc(N3C(=O)C4C(=O)N(C)C(=O)C4C3=O)cc2)c(O)c1Cl",
+          "reward": 0.5258,
+          "transmittance": 81.51,
+          "cte": 13.14,
+          "strength": 123.92,
+          "tg": 416.3,
+          "SaScore": 3.37,
+          "stds": {
+            "trans": 0.926,
+            "cte": 2.172,
+            "str": 12.614,
+            "tg": 9.724
+          }
+        },
+        {
+          "PI": "Cc1ccc(-c2ccc(N3C(=O)C4C5C(=O)N(C)C(=O)C5C4C3=O)cc2)c(O)c1Cl",
+          "reward": 0.5223,
+          "transmittance": 79.14,
+          "cte": 1.26,
+          "strength": 126.03,
+          "tg": 433.65,
+          "SaScore": 3.71,
+          "stds": {
+            "trans": 0.581,
+            "cte": 4.989,
+            "str": 9.899,
+            "tg": 8.836
+          }
+        },
+        {
+          "PI": "Cc1ccc2[nH]c3ccc(N4C(=O)C5C(=O)N(C)C(=O)C5C4=O)cc3c(=O)c2c1",
+          "reward": 0.5213,
+          "transmittance": 80.78,
+          "cte": 10.19,
+          "strength": 101.21,
+          "tg": 424.47,
+          "SaScore": 3.37,
+          "stds": {
+            "trans": 1.631,
+            "cte": 1.361,
+            "str": 10.187,
+            "tg": 8.58
+          }
+        },
+        {
+          "PI": "Cc1ccc(-c2ccc(N3C(=O)C4C5C(=O)N(C)C(=O)C5C4C3=O)c(Cl)c2O)cc1",
+          "reward": 0.5192,
+          "transmittance": 80.58,
+          "cte": -4.14,
+          "strength": 123.57,
+          "tg": 422.12,
+          "SaScore": 3.75,
+          "stds": {
+            "trans": 0.42,
+            "cte": 7.301,
+            "str": 9.154,
+            "tg": 5.665
+          }
+        }
+      ],
+      "csv_sha256": "4e342d7a84cd12fc1189d142e2d086276a350d6d21edc2e2b3fe0712e689e769",
+      "checkpoint_path": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/RL_PPO/ppo_planb_100ep/epoch_90/checkpoint_000090/checkpoint-90"
+    },
+    "epoch_100": {
+      "n_episodes": 1000,
+      "eval_sec": 35.31,
+      "all_episode_reward_mean": 0.5338,
+      "valid_pi_count": 1000,
+      "valid_rate": 1.0,
+      "unique_pi_count": 8,
+      "uniqueness_among_valid": 0.008,
+      "fail_reasons": {},
+      "novelty_diversity_on_unique": {
+        "exact_novelty": 1.0,
+        "tanimoto_lt04_novelty": 0.875,
+        "internal_diversity": 0.714
+      },
+      "valid_properties": {
+        "reward": {
+          "mean": 0.5338,
+          "std": 0.0096,
+          "median": 0.5258,
+          "max": 0.5427
+        },
+        "transmittance": {
+          "mean": 82.0243,
+          "std": 0.5622,
+          "median": 81.51,
+          "max": 83.36
+        },
+        "cte": {
+          "mean": 9.6162,
+          "std": 3.9331,
+          "median": 13.14,
+          "max": 37.77
+        },
+        "strength": {
+          "mean": 123.3032,
+          "std": 1.2364,
+          "median": 123.92,
+          "max": 126.03
+        },
+        "tg": {
+          "mean": 413.0114,
+          "std": 4.564,
+          "median": 416.3,
+          "max": 490.28
+        },
+        "SaScore": {
+          "mean": 3.3926,
+          "std": 0.0435,
+          "median": 3.37,
+          "max": 4.33
+        }
+      },
+      "valid_ensemble_stds": {
+        "transmittance_std_mean": 0.967,
+        "cte_std_mean": 3.293,
+        "strength_std_mean": 12.275,
+        "tg_std_mean": 7.911
+      },
+      "top5_unique_molecules": [
+        {
+          "PI": "Cc1ccc(-c2ccc(N3C(=O)C4C(=O)N(C)C(=O)C4C3=O)c(Cl)c2O)cc1",
+          "reward": 0.5427,
+          "transmittance": 82.58,
+          "cte": 5.9,
+          "strength": 122.78,
+          "tg": 409.26,
+          "SaScore": 3.41,
+          "stds": {
+            "trans": 1.01,
+            "cte": 4.414,
+            "str": 11.907,
+            "tg": 6.009
+          }
+        },
+        {
+          "PI": "Cc1ccc(-c2ccc(N3C(=O)C4C(=O)N(C)C(=O)C4C3=O)cc2)c(O)c1Cl",
+          "reward": 0.5258,
+          "transmittance": 81.51,
+          "cte": 13.14,
+          "strength": 123.92,
+          "tg": 416.3,
+          "SaScore": 3.37,
+          "stds": {
+            "trans": 0.926,
+            "cte": 2.172,
+            "str": 12.614,
+            "tg": 9.724
+          }
+        },
+        {
+          "PI": "Cc1ccc(-c2ccc(N3C(=O)C4C5C(=O)N(C)C(=O)C5C4C3=O)cc2)c(O)c1Cl",
+          "reward": 0.5223,
+          "transmittance": 79.14,
+          "cte": 1.26,
+          "strength": 126.03,
+          "tg": 433.65,
+          "SaScore": 3.71,
+          "stds": {
+            "trans": 0.581,
+            "cte": 4.989,
+            "str": 9.899,
+            "tg": 8.836
+          }
+        },
+        {
+          "PI": "Cc1ccc(-c2ccc(N3C(=O)C4C5C(=O)N(C)C(=O)C5C4C3=O)c(Cl)c2O)cc1",
+          "reward": 0.5192,
+          "transmittance": 80.58,
+          "cte": -4.14,
+          "strength": 123.57,
+          "tg": 422.12,
+          "SaScore": 3.75,
+          "stds": {
+            "trans": 0.42,
+            "cte": 7.301,
+            "str": 9.154,
+            "tg": 5.665
+          }
+        },
+        {
+          "PI": "Cc1cnc2cc3ncc(N4C(=O)C5C(=O)N(C)C(=O)C5C4=O)cc3cc2c1",
+          "reward": 0.4924,
+          "transmittance": 79.34,
+          "cte": 18.12,
+          "strength": 109.7,
+          "tg": 444.31,
+          "SaScore": 3.62,
+          "stds": {
+            "trans": 1.61,
+            "cte": 6.919,
+            "str": 20.137,
+            "tg": 7.35
+          }
+        }
+      ],
+      "csv_sha256": "8300684283450bbb3b991b88a56b94d2fffdcf9d13d6ca59ec35368d8c77c1ef",
+      "checkpoint_path": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/RL_PPO/ppo_planb_100ep/epoch_100/checkpoint_000100/checkpoint-100"
+    }
+  },
+  "sha256": {
+    "train_log.csv": "d988b36a99c3d0604782747fa61dabc5ae585e7fe96e023beaa76700b66063c4",
+    "ppo_summary.png": "35ba789a33a283d684078a037c74eecb4e5666b7f78f456fde57c6217ac6a2f2",
+    "ppo_properties_evolution.png": "93d1b190c3c2d513f4003e278af4f883d72743e4bb20bde272fbe3e98f815d47"
+  }
+}

@@ -1,0 +1,28 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Heavy model weights & checkpoints (excluded to keep repo lean)
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+
+# Heavy LAMMPS binary restarts & trajectories
+*.restart
+*.lammpstrj
+*.dcd
+*.xtc
+cool_ckpt.*
+s4a_ckpt.*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

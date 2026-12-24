@@ -1,0 +1,193 @@
+{
+  "scorer": "Plan B Hybrid 5-Seed Ensemble (Tg/Strength/Trans=polyBERT, CTE=Descriptors-66d)",
+  "reward_formula": "c * (1 + S_cte + S_strength + S_tg + S_sa) / 5",
+  "params": {
+    "episodes": 500,
+    "seed": 2024,
+    "length": 60,
+    "step_length": 5,
+    "device": "cuda",
+    "n_blocks_dianhydride": 576,
+    "n_blocks_diamine": 1004
+  },
+  "timing": {
+    "load_sec": 2.1,
+    "run_sec": 12.52,
+    "ms_per_episode": 25.03
+  },
+  "generation": {
+    "total_episodes": 500,
+    "valid_pi_count": 74,
+    "valid_rate": 0.148,
+    "unique_pi_count": 74,
+    "uniqueness_among_valid": 1.0,
+    "fail_reasons": {
+      "dianhydride_dead_end": 263,
+      "diamine_dead_end": 48,
+      "brics_no_product": 93,
+      "length_exceeded": 22
+    },
+    "novelty_on_unique": {
+      "ref_count": 1013,
+      "exact_novelty": 1.0,
+      "tanimoto_lt04_novelty": 0.8378
+    }
+  },
+  "valid_property_stats": {
+    "reward": {
+      "mean": 0.3883,
+      "std": 0.0749,
+      "median": 0.3995,
+      "min": 0.0836,
+      "max": 0.4936
+    },
+    "transmittance": {
+      "mean": 71.5955,
+      "std": 14.193,
+      "median": 76.09,
+      "min": 13.43,
+      "max": 83.2
+    },
+    "cte": {
+      "mean": 31.0799,
+      "std": 13.3744,
+      "median": 30.73,
+      "min": -29.4,
+      "max": 62.3
+    },
+    "strength": {
+      "mean": 103.6842,
+      "std": 20.5751,
+      "median": 100.38,
+      "min": 69.69,
+      "max": 196.73
+    },
+    "tg": {
+      "mean": 380.2172,
+      "std": 43.4824,
+      "median": 376.6,
+      "min": 296.49,
+      "max": 494.51
+    },
+    "SaScore": {
+      "mean": 3.8001,
+      "std": 0.7253,
+      "median": 3.75,
+      "min": 2.63,
+      "max": 6.26
+    }
+  },
+  "valid_ensemble_std_stats": {
+    "transmittance_std": {
+      "mean": 2.5947,
+      "std": 1.933,
+      "median": 1.846,
+      "min": 0.463,
+      "max": 8.449
+    },
+    "cte_std": {
+      "mean": 3.4882,
+      "std": 1.7339,
+      "median": 3.434,
+      "min": 0.664,
+      "max": 10.182
+    },
+    "strength_std": {
+      "mean": 10.1388,
+      "std": 4.3025,
+      "median": 9.476,
+      "min": 3.114,
+      "max": 25.016
+    },
+    "tg_std": {
+      "mean": 12.9284,
+      "std": 3.6572,
+      "median": 12.7635,
+      "min": 4.165,
+      "max": 21.586
+    }
+  },
+  "top5_molecules": [
+    {
+      "PI": "Cc1ccc2c(c1)C(=O)c1cc(N3C(=O)C4C(=O)N(C)C(=O)C4C3=O)ccc1-2",
+      "reward": 0.4936,
+      "transmittance": 80.87,
+      "cte": 19.13,
+      "strength": 95.55,
+      "tg": 392.72,
+      "SaScore": 3.33,
+      "stds": {
+        "trans": 1.851,
+        "cte": 1.908,
+        "str": 8.394,
+        "tg": 10.79
+      }
+    },
+    {
+      "PI": "Cc1cc2c(cc1C)Nc1cc(N3C(=O)c4c(F)cc(-c5ccc6c(c5)C(=O)N(C)C6=O)c(F)c4C3=O)c(C)cc1C2",
+      "reward": 0.4843,
+      "transmittance": 77.11,
+      "cte": 20.9,
+      "strength": 134.88,
+      "tg": 376.69,
+      "SaScore": 3.17,
+      "stds": {
+        "trans": 2.897,
+        "cte": 1.51,
+        "str": 11.132,
+        "tg": 15.425
+      }
+    },
+    {
+      "PI": "Cc1ccc2cc(N3C(=O)c4ccc(-c5c(F)c(F)c6c(c5F)C(=O)N(C)C6=O)cc4C3=O)c(F)c(F)c2c1",
+      "reward": 0.4823,
+      "transmittance": 69.64,
+      "cte": 7.09,
+      "strength": 196.73,
+      "tg": 364.44,
+      "SaScore": 3.07,
+      "stds": {
+        "trans": 2.79,
+        "cte": 1.984,
+        "str": 6.359,
+        "tg": 10.65
+      }
+    },
+    {
+      "PI": "Cc1ccc(C(=O)CCN2C(=O)C3C4C(=O)N(C)C(=O)C4C3C2=O)cc1",
+      "reward": 0.4792,
+      "transmittance": 79.98,
+      "cte": 23.61,
+      "strength": 99.96,
+      "tg": 417.68,
+      "SaScore": 3.51,
+      "stds": {
+        "trans": 0.553,
+        "cte": 5.762,
+        "str": 10.167,
+        "tg": 12.687
+      }
+    },
+    {
+      "PI": "Cc1ccc2nc3ccc(N4C(=O)c5ccc(C6=CCC=C7C(=O)N(C)C(=O)C7=C6)cc5C4=O)cc3cc2c1",
+      "reward": 0.4776,
+      "transmittance": 78.17,
+      "cte": 19.64,
+      "strength": 93.48,
+      "tg": 369.72,
+      "SaScore": 3.15,
+      "stds": {
+        "trans": 1.785,
+        "cte": 4.795,
+        "str": 5.829,
+        "tg": 8.813
+      }
+    }
+  ],
+  "sha256": {
+    "blocks_dianhydride.csv": "49ea9a071d7cf35110d4f9b95d67cda563c9f661d5d261d2e921edbb245c0561",
+    "blocks_diamine.csv": "e12974836687203697ce29ab3e9e44138fed4c5c49e1c9e2618ebb5aef1a76d0",
+    "fpscores.pkl.gz": "10dcef9340c873e7b987924461b0af5365eb8dd96be607203debe8ddf80c1e73",
+    "random_baseline_500.csv": "c691553f1ee6f3dbcfc1e3ae158479656db61d418fc8aae4fbe9e1b218b6e92a"
+  }
+}

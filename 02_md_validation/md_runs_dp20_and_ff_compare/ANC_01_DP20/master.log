@@ -1,0 +1,108 @@
+[2026-12-18 15:37:06] === START Stage 4A (ANC_01_DP20: 10 chains x DP=20 = 7820 atoms) ===
+[STAGE 4A DONE] {
+  "mol_id": "ANC_01_DP20",
+  "T_300K_mean_K": 299.86,
+  "rho_300K_g_cm3": 1.3384,
+  "rho_300K_sd_g_cm3": 0.0037,
+  "spec_vol_300K_cm3_g": 0.74714,
+  "vol_300K_A3": 94896.03,
+  "ffv_bondi": 0.1663,
+  "ffv_grid_0A": 0.3624,
+  "ced_J_cm3": 569.74,
+  "hildebrand_MPa05": 23.869,
+  "pe_300K_kcal_mol": -19900.53,
+  "e_nonbond_300K_kcal_mol": -30244.43,
+  "R_3D_rod": 1.1165,
+  "R_3D_rod_sd": 0.214,
+  "R_3D_rod_definition": "Rg/sqrt(Lc)",
+  "R_3D_rg_over_lc": 0.0528,
+  "backbone_contour_A": 447.612,
+  "R_3D_rod_npr": 0.3738,
+  "R_3D_rod_npr_sd": 0.1249,
+  "R_3D_ree_over_lc": 0.1205,
+  "R_3D_lp_over_lc": 0.0082,
+  "R_3D_anisotropy_k2": 0.246,
+  "rg_300K_mean_A": 23.621,
+  "dihedral_fluct_sd_deg": 11.247,
+  "n_frames_analyzed": 10,
+  "stage4a_wall_sec": 4414.1
+}
+[2026-12-18 16:50:41] === START Stage 4B v3 (ANC_01_DP20: 900K -> 250K slow cooling) ===
+[STAGE 4B DONE] {
+  "mol_id": "ANC_01_DP20",
+  "fit_method": "superheat_guarded_robust_bilinear_v3",
+  "max_v_ratio_guard": 1.12,
+  "md_tg_C": 340.33,
+  "md_tg_K": 613.48,
+  "md_tg_ols_C": 368.37,
+  "md_tg_hyperbolic_C": 369.99,
+  "md_tg_full_untrimmed_C": 412.34,
+  "md_tg_pe_C": 317.73,
+  "md_tg_evdw_C": 330.01,
+  "md_tg_epair_C": 339.65,
+  "md_tg_boot_sd_C": 12.19,
+  "md_tg_ci68_C": [
+    328.24,
+    350.95
+  ],
+  "endpoint_swing_drop_hi_C": -5.02,
+  "endpoint_swing_drop_lo_C": 24.63,
+  "max_endpoint_swing_C": 24.63,
+  "bilinear_r2": 0.99692,
+  "bilinear_weighted_r2": 0.99707,
+  "hyperbolic_weighted_r2": 0.99802,
+  "downweighted_plateaus_K": [],
+  "superheat_trimmed_plateaus_K": [
+    875,
+    900
+  ],
+  "t_fit_max_K": 849.5,
+  "v_ratio_max_raw": 1.1268,
+  "v_ratio_max_fit": 1.1037,
+  "trilinear_audit": {
+    "available": true,
+    "t1_tg_C": 288.92,
+    "t2_superheat_C": 480.14,
+    "slope_glass_1e4": 0.931,
+    "slope_rubber_1e4": 1.498,
+    "slope_superheat_1e4": 2.855,
+    "slope_ratio_3_over_2": 1.91,
+    "delta_bic_3_minus_2": -20.92
+  },
+  "drift_qc_hi650K": {
+    "median_v_drift_z": 0.183,
+    "n_neg_drift_gt025sd": 2,
+    "n_hi_plateaus": 9
+  },
+  "qc_flags": [
+    "SUPERHEAT_TAIL_TRIMMED(2pts>1.12)"
+  ],
+  "clte_md_iso_bilinear_ppm": 42.45,
+  "clte_md_iso_hyperbolic_ppm": 41.98,
+  "clte_md_iso_window_ppm": 38.29,
+  "clte_boot_sd_ppm": 1.06,
+  "alpha_V_glass_1e4_K": 1.2735,
+  "alpha_V_rubber_1e4_K": 2.5085,
+  "rho_cooled_300K_g_cm3": 1.3479,
+  "n_plateaus_total": 27,
+  "n_plateaus": 25,
+  "protocol_version": "stage4b_v3",
+  "t_high_K": 900,
+  "t_high_selection": "explicit",
+  "melt_seed": null,
+  "cooling_schedule_ps": {
+    "melt": 500,
+    "ramp": 30,
+    "hi_cutoff_K": 500,
+    "hi_eq_samp": [
+      100,
+      200
+    ],
+    "lo_eq_samp": [
+      40,
+      100
+    ]
+  },
+  "stage4b_wall_sec": 32080.8
+}
+[2026-12-19 01:45:22] === ALL DONE (ANC_01_DP20) ===

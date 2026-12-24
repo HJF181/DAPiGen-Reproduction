@@ -1,0 +1,173 @@
+{
+  "property": "strength",
+  "label": "Strength",
+  "group_by": "formula_value",
+  "model_seed": 2023,
+  "split_seeds": [
+    331,
+    42,
+    123,
+    2023,
+    2024
+  ],
+  "std_ddof": 1,
+  "n_rows": 764,
+  "n_groups_total": 564,
+  "input_sha256": "eb94b725af2b003747beee504b2fb315f4b2017bbc4c8db9f3bec98e656f6cd1",
+  "all_zero_overlap": true,
+  "random_test_R2": 0.7467,
+  "random_test_RMSE": 28.142,
+  "random_test_MAE": 19.701,
+  "train_R2": {
+    "mean": 0.5949,
+    "std": 0.0639,
+    "min": 0.5,
+    "max": 0.6771
+  },
+  "val_R2": {
+    "mean": 0.5371,
+    "std": 0.1604,
+    "min": 0.3732,
+    "max": 0.7355
+  },
+  "test_R2": {
+    "mean": 0.6336,
+    "std": 0.0607,
+    "min": 0.559,
+    "max": 0.6902
+  },
+  "test_RMSE": {
+    "mean": 29.481,
+    "std": 5.7057,
+    "min": 24.222,
+    "max": 37.896
+  },
+  "test_MAE": {
+    "mean": 18.8746,
+    "std": 1.3459,
+    "min": 17.565,
+    "max": 20.828
+  },
+  "per_seed": [
+    {
+      "split_seed": 331,
+      "train_n": 611,
+      "val_n": 76,
+      "test_n": 77,
+      "n_groups_train": 453,
+      "n_groups_val": 56,
+      "n_groups_test": 55,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 151,
+      "epochs_run": 301,
+      "elapsed_sec": 22.97,
+      "train_R2": 0.5829,
+      "val_R2": 0.439,
+      "test_R2": 0.5807,
+      "test_RMSE": 32.778,
+      "test_MAE": 20.828,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/strength/out_group_formula_value_5seed/seed_331/strength_metrics.json",
+      "metrics_sha256": "5c4ee427ec27d68bb3e6ae7a4149fb242c96049c260f17613f0f68f39801fd0b"
+    },
+    {
+      "split_seed": 42,
+      "train_n": 611,
+      "val_n": 76,
+      "test_n": 77,
+      "n_groups_train": 455,
+      "n_groups_val": 54,
+      "n_groups_test": 55,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 88,
+      "epochs_run": 238,
+      "elapsed_sec": 18.71,
+      "train_R2": 0.5,
+      "val_R2": 0.3732,
+      "test_R2": 0.6874,
+      "test_RMSE": 24.222,
+      "test_MAE": 17.911,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/strength/out_group_formula_value_5seed/seed_42/strength_metrics.json",
+      "metrics_sha256": "aa2cc69db27dc45df0e4f704924c8a8410f4eb9f6a77cb8dd2779efb65d4b223"
+    },
+    {
+      "split_seed": 123,
+      "train_n": 611,
+      "val_n": 76,
+      "test_n": 77,
+      "n_groups_train": 453,
+      "n_groups_val": 59,
+      "n_groups_test": 52,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 168,
+      "epochs_run": 318,
+      "elapsed_sec": 24.36,
+      "train_R2": 0.6156,
+      "val_R2": 0.6808,
+      "test_R2": 0.6505,
+      "test_RMSE": 26.429,
+      "test_MAE": 17.565,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/strength/out_group_formula_value_5seed/seed_123/strength_metrics.json",
+      "metrics_sha256": "fa6398d6f4c1404f7231330761fde6417513506d0badd152721f68062abad642"
+    },
+    {
+      "split_seed": 2023,
+      "train_n": 611,
+      "val_n": 76,
+      "test_n": 77,
+      "n_groups_train": 451,
+      "n_groups_val": 54,
+      "n_groups_test": 59,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 139,
+      "epochs_run": 289,
+      "elapsed_sec": 22.28,
+      "train_R2": 0.5991,
+      "val_R2": 0.4569,
+      "test_R2": 0.559,
+      "test_RMSE": 37.896,
+      "test_MAE": 19.641,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/strength/out_group_formula_value_5seed/seed_2023/strength_metrics.json",
+      "metrics_sha256": "5dfb67acafc48f17f349eb40116a82f023226fdcf326b677eee46a25ba3e1620"
+    },
+    {
+      "split_seed": 2024,
+      "train_n": 611,
+      "val_n": 76,
+      "test_n": 77,
+      "n_groups_train": 443,
+      "n_groups_val": 67,
+      "n_groups_test": 54,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 366,
+      "epochs_run": 516,
+      "elapsed_sec": 38.04,
+      "train_R2": 0.6771,
+      "val_R2": 0.7355,
+      "test_R2": 0.6902,
+      "test_RMSE": 26.08,
+      "test_MAE": 18.428,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/strength/out_group_formula_value_5seed/seed_2024/strength_metrics.json",
+      "metrics_sha256": "2047b48406a1dc34c66a62780ae11b1c456e9127fb76e48bc64cfd3e9540e04c"
+    }
+  ]
+}

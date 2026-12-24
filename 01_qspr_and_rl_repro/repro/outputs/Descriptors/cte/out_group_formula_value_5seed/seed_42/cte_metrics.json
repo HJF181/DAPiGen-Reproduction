@@ -1,0 +1,96 @@
+{
+  "model": "Descriptors",
+  "property": "cte",
+  "split_mode": "group_formula_value",
+  "input_csv": "/home/hanyi/HJF/DAPiGen-main/repro/data/descriptors/cte_descriptors_ridge_origin.csv",
+  "input_sha256": "350ea8be0b3a771344e644b99a5b5e6b7c8dfa7a40251269b290e9ff914e0447",
+  "out_dir": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/Descriptors/cte/out_group_formula_value_5seed/seed_42",
+  "device": "NVIDIA GeForce RTX 2070",
+  "n_params": 12673,
+  "params": {
+    "group_by": "formula_value",
+    "split_seed": 42,
+    "model_seed": 2023,
+    "max_epoch": 1000,
+    "patience": 150,
+    "init_lr": 0.002,
+    "lr_reduce_factor": 0.5,
+    "lr_patience": 30,
+    "min_lr": 1e-06,
+    "weight_decay": 0.0,
+    "x_scaler": "MinMaxScaler(-1,1)_train_only",
+    "y_scaler": "Standardization_train_only"
+  },
+  "net_params": {
+    "input_dim": 66,
+    "active_function": 0,
+    "num_hidden": 2,
+    "hidden_dim": 64,
+    "dropout": 0.0,
+    "sigmoid": false,
+    "device": "cuda"
+  },
+  "counts": {
+    "raw_rows": 454,
+    "after_canonicalize": 454,
+    "n_descriptors": 66,
+    "n_groups_total": 355,
+    "n_groups_train": 281,
+    "n_groups_val": 35,
+    "n_groups_test": 39,
+    "group_overlap_train_val": 0,
+    "group_overlap_train_test": 0,
+    "group_overlap_val_test": 0,
+    "train_n": 363,
+    "val_n": 45,
+    "test_n": 46,
+    "scaler_mu_train": 45.2835,
+    "scaler_dev_train": 19.9849
+  },
+  "epochs_run": 207,
+  "best_epoch": 57,
+  "best_val_loss": 0.1441,
+  "stop_reason": "early_stop_at_epoch_207",
+  "elapsed_sec": 2.66,
+  "metrics": {
+    "train": {
+      "loss": 0.12284,
+      "R2": 0.8772,
+      "MAE": 5.052,
+      "RMSE": 7.004,
+      "MAPE": 0.2126,
+      "MaxErr": 36.956
+    },
+    "val": {
+      "loss": 0.1441,
+      "R2": 0.827,
+      "MAE": 5.582,
+      "RMSE": 7.586,
+      "MAPE": 0.1301,
+      "MaxErr": 20.743
+    },
+    "test": {
+      "loss": 0.15561,
+      "R2": 0.8491,
+      "MAE": 5.993,
+      "RMSE": 7.884,
+      "MAPE": 0.9652,
+      "MaxErr": 24.349
+    },
+    "all": {
+      "loss": 0.12827,
+      "R2": 0.8703,
+      "MAE": 5.2,
+      "RMSE": 7.157,
+      "MAPE": 0.2807,
+      "MaxErr": 36.956
+    }
+  },
+  "output_sha256": {
+    "best_cte_descriptors.pt": "d720e0f2b1d80feb83044d3161c07d7aebb6787cefdd08a82d347406c19530e8",
+    "cte_scaler.pkl": "01a2c762ce43199545384a9f381177d4eb470e5464ea721e161a6b6eb15308cc",
+    "cte_pred_vs_true.csv": "6fd27ec74f40a20ca3dfb67223ad3206c39729356526130c7aecce0bc3778c8c",
+    "cte_history.csv": "8405be0900f16e57f8258ebe9fefea039d88d9efdbf937cfc31bd7198cee24fd",
+    "cte_parity_and_loss.png": "be7edf37261c02e5b30f10fe71c20adbd3e6376ffa97c29a350955312ba31656"
+  }
+}

@@ -1,0 +1,13 @@
+﻿anchor_id,pi_id,short_name,da_name,dm_name,psmiles,exp_tg_c,exp_tg_v5_c,exp_tg_dapi_c,tg_source,exp_clte_ppm,clte_n_obs,n_heavy_unit,n_atoms_unit,motif_note
+ANC_01,T1PI_000003,"Kapton (PMDA+4,4-ODA)",PMDA,"4,4-ODA",*c1ccc(Oc2ccc(-n3c(=O)c4cc5c(=O)n(*)c(=O)c5cc4c3=O)cc2)cc1,391.5,385.0,398.0,PI_Tg_v5+DAPiGen,42.0,1,29,39,Aromatic imide + ether (Pilot; rho_exp~1.42)
+ANC_02,T1PI_000035,PMDA+p-TPDA,PMDA,p-TPDA-Amine,*c1ccc(-c2ccc(-c3ccc(-n4c(=O)c5cc6c(=O)n(*)c(=O)c6cc5c4=O)cc3)cc2)cc1,405.0,405.0,,PI_Tg_v5,-0.73,1,34,48,Rigid p-terphenyl rod (NTE/zero-CLTE extreme)
+ANC_03,T1PI_000278,s-BPDA+m-PBOA,s-BPDA,m-PBOA,*c1ccc2oc(-c3ccc(N4C(=O)c5ccc(-c6ccc7c(c6)C(=O)N(*)C7=O)cc5C4=O)cc3)nc2c1,321.0,,321.0,DAPiGen_tg,4.0,1,37,50,Rigid biphenyl + benzoxazole heterocycle
+ANC_04,T1PI_004372,CBDA+DABA,CBDA,DABA,*c1ccc(C(=O)Nc2ccc(N3C(=O)C4C5C(=O)N(*)C(=O)C5C4C3=O)cc2)cc1,407.0,,407.0,DAPiGen_tg,9.3,1,29,42,Cyclobutane alicyclic + H-bond amide rod
+ANC_05,T1PI_001001,BTDA+m-PBOA,BTDA,m-PBOA,*c1ccc2oc(-c3ccc(N4C(=O)c5ccc(C(=O)c6ccc7c(c6)C(=O)N(*)C7=O)cc5C4=O)cc3)nc2c1,350.0,,350.0,DAPiGen_tg,16.5,1,39,52,Benzophenone ketone + benzoxazole
+ANC_06,T1PI_000257,s-BPDA+TFMB,s-BPDA,TFMB,*c1ccc(-c2ccc(N3C(=O)c4ccc(-c5ccc6c(c5)C(=O)N(*)C6=O)cc4C3=O)cc2C(F)(F)F)c(C(F)(F)F)c1,359.0,,359.0,DAPiGen_tg,18.0,1,42,54,Rigid biphenyl + CF3 (isomer pair w/ ANC_12)
+ANC_07,T1PI_003631,BP-TME+TFMB,BP-TME,TFMB,*c1ccc(-c2ccc(N3C(=O)c4ccc(C(=O)Oc5ccc(-c6ccc(OC(=O)c7ccc8c(c7)C(=O)N(*)C8=O)cc6)cc5)cc4C3=O)cc2C(F)(F)F)c(C(F)(F)F)c1,340.0,,340.0,DAPiGen_tg,32.9,1,60,80,Aromatic ester + CF3 biphenyl
+ANC_08,T1PI_001688,6FDA+p-PDA,6FDA,p-PDA,*c1ccc(N2C(=O)c3ccc(C(c4ccc5c(c4)C(=O)N(*)C5=O)(C(F)(F)F)C(F)(F)F)cc3C2=O)cc1,353.0,,353.0,DAPiGen_tg,37.0,1,37,47,Hexafluoroisopropylidene + p-phenylene
+ANC_09,T1PI_002178,"BPADA+3,3-DDS",BPADA,"3,3-DDS",*c1cccc(S(=O)(=O)c2cccc(N3C(=O)c4ccc(Oc5ccc(C(C)(C)c6ccc(Oc7ccc8c(c7)C(=O)N(*)C8=O)cc6)cc5)cc4C3=O)c2)c1,211.5,,211.5,DAPiGen_tg,43.94,1,54,82,Bisphenol-A ether + meta-sulfone (low-Tg anchor)
+ANC_10,T1PI_001983,"DSDA+1,4-CHDA",DSDA,"1,4-CHDA",*C1CCC(N2C(=O)c3ccc(S(=O)(=O)c4ccc5c(c4)C(=O)N(*)C5=O)cc3C2=O)CC1,366.0,,366.0,DAPiGen_tg,55.0,1,31,47,Sulfone dianhydride + cyclohexane diamine
+ANC_11,T1PI_005546,"H-BPDA+4,4-ODA",H-BPDA,"4,4-ODA",*c1ccc(Oc2ccc(N3C(=O)C4CCC(C5CCC6C(=O)N(*)C(=O)C6C5)CC4C3=O)cc2)cc1,258.3,,258.3,DAPiGen_tg,63.35,1,35,61,"Hydrogenated biphenyl + ether (mid-low Tg, high CLTE)"
+ANC_12,T1PI_000739,i-BPDA+TFMB,i-BPDA,TFMB,*c1ccc(-c2ccc(N3C(=O)c4cccc(-c5cccc6c5C(=O)N(*)C6=O)c4C3=O)cc2C(F)(F)F)c(C(F)(F)F)c1,382.0,,382.0,DAPiGen_tg,68.0,1,42,54,"Kinked i-BPDA + CF3 (isomer pair w/ ANC_06, high CLTE)"

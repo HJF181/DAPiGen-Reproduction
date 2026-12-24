@@ -1,0 +1,333 @@
+# Stage 4b v3 — 850 K Melt (500 ps, adaptive_ced_low(439.1<550)) + Slow NPT Cooling (850 K -> 250 K, dT=25 K)
+read_restart    /home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_06/stage4a_equil/stage4a_300K.restart
+pair_style      lj/class2/coul/long 10.0
+pair_modify     mix sixthpower tail yes
+kspace_style    pppm 1.0e-4
+special_bonds   lj/coul 0.0 0.0 1.0
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check yes
+timestep        1.0
+restart         200000 cool_ckpt.a cool_ckpt.b
+thermo_style    custom step time temp press density vol pe evdwl epair etotal lx
+thermo          5000
+thermo_modify   flush yes
+
+variable        myT equal temp
+variable        myP equal press
+variable        myRho equal density
+variable        myVsp equal 1.0/density
+variable        myPE equal pe
+variable        myLx equal lx
+variable        myEvdw equal evdwl
+variable        myEpair equal epair
+
+# Heat 300 K -> 850 K (100 ps) + Melt Equilibration (500 ps)
+print "=== S4B_MELT: Heat to 850 K ==="
+fix             fm1 all npt temp 300.0 850.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             100000
+unfix           fm1
+print "=== S4B_MELT: Equil at 850 K ==="
+fix             fm2 all npt temp 850.0 850.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             500000
+unfix           fm2
+write_restart   /home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_06/stage4b_cooling_v3/melt_850K.restart
+
+# === Plateau 01/25: T = 850 K (576.85 C) [100+200 ps] ===
+print "=== COOLING PLATEAU T = 850 K ==="
+fix             fc_eq all npt temp 850.0 850.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             100000
+fix             fsamp all ave/time 1 1 500 v_myT v_myP v_myRho v_myVsp v_myPE v_myLx v_myEvdw v_myEpair file /home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_06/stage4b_cooling_v3/sample_T0850K.dat
+run             200000
+unfix           fsamp
+unfix           fc_eq
+
+# === Plateau 02/25: T = 825 K (551.85 C) [100+200 ps] ===
+print "=== COOLING PLATEAU T = 825 K ==="
+fix             fc_ramp all npt temp 850.0 825.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             30000
+unfix           fc_ramp
+fix             fc_eq all npt temp 825.0 825.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             100000
+fix             fsamp all ave/time 1 1 500 v_myT v_myP v_myRho v_myVsp v_myPE v_myLx v_myEvdw v_myEpair file /home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_06/stage4b_cooling_v3/sample_T0825K.dat
+run             200000
+unfix           fsamp
+unfix           fc_eq
+
+# === Plateau 03/25: T = 800 K (526.85 C) [100+200 ps] ===
+print "=== COOLING PLATEAU T = 800 K ==="
+fix             fc_ramp all npt temp 825.0 800.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             30000
+unfix           fc_ramp
+fix             fc_eq all npt temp 800.0 800.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             100000
+fix             fsamp all ave/time 1 1 500 v_myT v_myP v_myRho v_myVsp v_myPE v_myLx v_myEvdw v_myEpair file /home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_06/stage4b_cooling_v3/sample_T0800K.dat
+run             200000
+unfix           fsamp
+unfix           fc_eq
+
+# === Plateau 04/25: T = 775 K (501.85 C) [100+200 ps] ===
+print "=== COOLING PLATEAU T = 775 K ==="
+fix             fc_ramp all npt temp 800.0 775.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             30000
+unfix           fc_ramp
+fix             fc_eq all npt temp 775.0 775.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             100000
+fix             fsamp all ave/time 1 1 500 v_myT v_myP v_myRho v_myVsp v_myPE v_myLx v_myEvdw v_myEpair file /home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_06/stage4b_cooling_v3/sample_T0775K.dat
+run             200000
+unfix           fsamp
+unfix           fc_eq
+
+# === Plateau 05/25: T = 750 K (476.85 C) [100+200 ps] ===
+print "=== COOLING PLATEAU T = 750 K ==="
+fix             fc_ramp all npt temp 775.0 750.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             30000
+unfix           fc_ramp
+fix             fc_eq all npt temp 750.0 750.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             100000
+fix             fsamp all ave/time 1 1 500 v_myT v_myP v_myRho v_myVsp v_myPE v_myLx v_myEvdw v_myEpair file /home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_06/stage4b_cooling_v3/sample_T0750K.dat
+run             200000
+unfix           fsamp
+unfix           fc_eq
+
+# === Plateau 06/25: T = 725 K (451.85 C) [100+200 ps] ===
+print "=== COOLING PLATEAU T = 725 K ==="
+fix             fc_ramp all npt temp 750.0 725.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             30000
+unfix           fc_ramp
+fix             fc_eq all npt temp 725.0 725.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             100000
+fix             fsamp all ave/time 1 1 500 v_myT v_myP v_myRho v_myVsp v_myPE v_myLx v_myEvdw v_myEpair file /home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_06/stage4b_cooling_v3/sample_T0725K.dat
+run             200000
+unfix           fsamp
+unfix           fc_eq
+
+# === Plateau 07/25: T = 700 K (426.85 C) [100+200 ps] ===
+print "=== COOLING PLATEAU T = 700 K ==="
+fix             fc_ramp all npt temp 725.0 700.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             30000
+unfix           fc_ramp
+fix             fc_eq all npt temp 700.0 700.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             100000
+fix             fsamp all ave/time 1 1 500 v_myT v_myP v_myRho v_myVsp v_myPE v_myLx v_myEvdw v_myEpair file /home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_06/stage4b_cooling_v3/sample_T0700K.dat
+run             200000
+unfix           fsamp
+unfix           fc_eq
+
+# === Plateau 08/25: T = 675 K (401.85 C) [100+200 ps] ===
+print "=== COOLING PLATEAU T = 675 K ==="
+fix             fc_ramp all npt temp 700.0 675.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             30000
+unfix           fc_ramp
+fix             fc_eq all npt temp 675.0 675.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             100000
+fix             fsamp all ave/time 1 1 500 v_myT v_myP v_myRho v_myVsp v_myPE v_myLx v_myEvdw v_myEpair file /home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_06/stage4b_cooling_v3/sample_T0675K.dat
+run             200000
+unfix           fsamp
+unfix           fc_eq
+
+# === Plateau 09/25: T = 650 K (376.85 C) [100+200 ps] ===
+print "=== COOLING PLATEAU T = 650 K ==="
+fix             fc_ramp all npt temp 675.0 650.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             30000
+unfix           fc_ramp
+fix             fc_eq all npt temp 650.0 650.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             100000
+fix             fsamp all ave/time 1 1 500 v_myT v_myP v_myRho v_myVsp v_myPE v_myLx v_myEvdw v_myEpair file /home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_06/stage4b_cooling_v3/sample_T0650K.dat
+run             200000
+unfix           fsamp
+unfix           fc_eq
+
+# === Plateau 10/25: T = 625 K (351.85 C) [100+200 ps] ===
+print "=== COOLING PLATEAU T = 625 K ==="
+fix             fc_ramp all npt temp 650.0 625.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             30000
+unfix           fc_ramp
+fix             fc_eq all npt temp 625.0 625.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             100000
+fix             fsamp all ave/time 1 1 500 v_myT v_myP v_myRho v_myVsp v_myPE v_myLx v_myEvdw v_myEpair file /home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_06/stage4b_cooling_v3/sample_T0625K.dat
+run             200000
+unfix           fsamp
+unfix           fc_eq
+
+# === Plateau 11/25: T = 600 K (326.85 C) [100+200 ps] ===
+print "=== COOLING PLATEAU T = 600 K ==="
+fix             fc_ramp all npt temp 625.0 600.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             30000
+unfix           fc_ramp
+fix             fc_eq all npt temp 600.0 600.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             100000
+fix             fsamp all ave/time 1 1 500 v_myT v_myP v_myRho v_myVsp v_myPE v_myLx v_myEvdw v_myEpair file /home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_06/stage4b_cooling_v3/sample_T0600K.dat
+run             200000
+unfix           fsamp
+unfix           fc_eq
+
+# === Plateau 12/25: T = 575 K (301.85 C) [100+200 ps] ===
+print "=== COOLING PLATEAU T = 575 K ==="
+fix             fc_ramp all npt temp 600.0 575.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             30000
+unfix           fc_ramp
+fix             fc_eq all npt temp 575.0 575.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             100000
+fix             fsamp all ave/time 1 1 500 v_myT v_myP v_myRho v_myVsp v_myPE v_myLx v_myEvdw v_myEpair file /home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_06/stage4b_cooling_v3/sample_T0575K.dat
+run             200000
+unfix           fsamp
+unfix           fc_eq
+
+# === Plateau 13/25: T = 550 K (276.85 C) [100+200 ps] ===
+print "=== COOLING PLATEAU T = 550 K ==="
+fix             fc_ramp all npt temp 575.0 550.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             30000
+unfix           fc_ramp
+fix             fc_eq all npt temp 550.0 550.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             100000
+fix             fsamp all ave/time 1 1 500 v_myT v_myP v_myRho v_myVsp v_myPE v_myLx v_myEvdw v_myEpair file /home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_06/stage4b_cooling_v3/sample_T0550K.dat
+run             200000
+unfix           fsamp
+unfix           fc_eq
+
+# === Plateau 14/25: T = 525 K (251.85 C) [100+200 ps] ===
+print "=== COOLING PLATEAU T = 525 K ==="
+fix             fc_ramp all npt temp 550.0 525.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             30000
+unfix           fc_ramp
+fix             fc_eq all npt temp 525.0 525.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             100000
+fix             fsamp all ave/time 1 1 500 v_myT v_myP v_myRho v_myVsp v_myPE v_myLx v_myEvdw v_myEpair file /home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_06/stage4b_cooling_v3/sample_T0525K.dat
+run             200000
+unfix           fsamp
+unfix           fc_eq
+
+# === Plateau 15/25: T = 500 K (226.85 C) [100+200 ps] ===
+print "=== COOLING PLATEAU T = 500 K ==="
+fix             fc_ramp all npt temp 525.0 500.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             30000
+unfix           fc_ramp
+fix             fc_eq all npt temp 500.0 500.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             100000
+fix             fsamp all ave/time 1 1 500 v_myT v_myP v_myRho v_myVsp v_myPE v_myLx v_myEvdw v_myEpair file /home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_06/stage4b_cooling_v3/sample_T0500K.dat
+run             200000
+unfix           fsamp
+unfix           fc_eq
+
+# === Plateau 16/25: T = 475 K (201.85 C) [40+100 ps] ===
+print "=== COOLING PLATEAU T = 475 K ==="
+fix             fc_ramp all npt temp 500.0 475.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             30000
+unfix           fc_ramp
+fix             fc_eq all npt temp 475.0 475.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             40000
+fix             fsamp all ave/time 1 1 500 v_myT v_myP v_myRho v_myVsp v_myPE v_myLx v_myEvdw v_myEpair file /home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_06/stage4b_cooling_v3/sample_T0475K.dat
+run             100000
+unfix           fsamp
+unfix           fc_eq
+
+# === Plateau 17/25: T = 450 K (176.85 C) [40+100 ps] ===
+print "=== COOLING PLATEAU T = 450 K ==="
+fix             fc_ramp all npt temp 475.0 450.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             30000
+unfix           fc_ramp
+fix             fc_eq all npt temp 450.0 450.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             40000
+fix             fsamp all ave/time 1 1 500 v_myT v_myP v_myRho v_myVsp v_myPE v_myLx v_myEvdw v_myEpair file /home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_06/stage4b_cooling_v3/sample_T0450K.dat
+run             100000
+unfix           fsamp
+unfix           fc_eq
+
+# === Plateau 18/25: T = 425 K (151.85 C) [40+100 ps] ===
+print "=== COOLING PLATEAU T = 425 K ==="
+fix             fc_ramp all npt temp 450.0 425.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             30000
+unfix           fc_ramp
+fix             fc_eq all npt temp 425.0 425.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             40000
+fix             fsamp all ave/time 1 1 500 v_myT v_myP v_myRho v_myVsp v_myPE v_myLx v_myEvdw v_myEpair file /home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_06/stage4b_cooling_v3/sample_T0425K.dat
+run             100000
+unfix           fsamp
+unfix           fc_eq
+
+# === Plateau 19/25: T = 400 K (126.85 C) [40+100 ps] ===
+print "=== COOLING PLATEAU T = 400 K ==="
+fix             fc_ramp all npt temp 425.0 400.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             30000
+unfix           fc_ramp
+fix             fc_eq all npt temp 400.0 400.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             40000
+fix             fsamp all ave/time 1 1 500 v_myT v_myP v_myRho v_myVsp v_myPE v_myLx v_myEvdw v_myEpair file /home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_06/stage4b_cooling_v3/sample_T0400K.dat
+run             100000
+unfix           fsamp
+unfix           fc_eq
+
+# === Plateau 20/25: T = 375 K (101.85 C) [40+100 ps] ===
+print "=== COOLING PLATEAU T = 375 K ==="
+fix             fc_ramp all npt temp 400.0 375.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             30000
+unfix           fc_ramp
+fix             fc_eq all npt temp 375.0 375.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             40000
+fix             fsamp all ave/time 1 1 500 v_myT v_myP v_myRho v_myVsp v_myPE v_myLx v_myEvdw v_myEpair file /home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_06/stage4b_cooling_v3/sample_T0375K.dat
+run             100000
+unfix           fsamp
+unfix           fc_eq
+
+# === Plateau 21/25: T = 350 K (76.85 C) [40+100 ps] ===
+print "=== COOLING PLATEAU T = 350 K ==="
+fix             fc_ramp all npt temp 375.0 350.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             30000
+unfix           fc_ramp
+fix             fc_eq all npt temp 350.0 350.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             40000
+fix             fsamp all ave/time 1 1 500 v_myT v_myP v_myRho v_myVsp v_myPE v_myLx v_myEvdw v_myEpair file /home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_06/stage4b_cooling_v3/sample_T0350K.dat
+run             100000
+unfix           fsamp
+unfix           fc_eq
+
+# === Plateau 22/25: T = 325 K (51.85 C) [40+100 ps] ===
+print "=== COOLING PLATEAU T = 325 K ==="
+fix             fc_ramp all npt temp 350.0 325.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             30000
+unfix           fc_ramp
+fix             fc_eq all npt temp 325.0 325.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             40000
+fix             fsamp all ave/time 1 1 500 v_myT v_myP v_myRho v_myVsp v_myPE v_myLx v_myEvdw v_myEpair file /home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_06/stage4b_cooling_v3/sample_T0325K.dat
+run             100000
+unfix           fsamp
+unfix           fc_eq
+
+# === Plateau 23/25: T = 300 K (26.85 C) [40+100 ps] ===
+print "=== COOLING PLATEAU T = 300 K ==="
+fix             fc_ramp all npt temp 325.0 300.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             30000
+unfix           fc_ramp
+fix             fc_eq all npt temp 300.0 300.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             40000
+fix             fsamp all ave/time 1 1 500 v_myT v_myP v_myRho v_myVsp v_myPE v_myLx v_myEvdw v_myEpair file /home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_06/stage4b_cooling_v3/sample_T0300K.dat
+run             100000
+unfix           fsamp
+unfix           fc_eq
+write_restart   /home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_06/stage4b_cooling_v3/cooled_300K.restart
+
+# === Plateau 24/25: T = 275 K (1.85 C) [40+100 ps] ===
+print "=== COOLING PLATEAU T = 275 K ==="
+fix             fc_ramp all npt temp 300.0 275.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             30000
+unfix           fc_ramp
+fix             fc_eq all npt temp 275.0 275.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             40000
+fix             fsamp all ave/time 1 1 500 v_myT v_myP v_myRho v_myVsp v_myPE v_myLx v_myEvdw v_myEpair file /home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_06/stage4b_cooling_v3/sample_T0275K.dat
+run             100000
+unfix           fsamp
+unfix           fc_eq
+
+# === Plateau 25/25: T = 250 K (-23.15 C) [40+100 ps] ===
+print "=== COOLING PLATEAU T = 250 K ==="
+fix             fc_ramp all npt temp 275.0 250.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             30000
+unfix           fc_ramp
+fix             fc_eq all npt temp 250.0 250.0 100.0 iso 1.0 1.0 1000.0 drag 0.2
+run             40000
+fix             fsamp all ave/time 1 1 500 v_myT v_myP v_myRho v_myVsp v_myPE v_myLx v_myEvdw v_myEpair file /home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_06/stage4b_cooling_v3/sample_T0250K.dat
+run             100000
+unfix           fsamp
+unfix           fc_eq
+
+print "=== STAGE 4B COOLING COMPLETE ==="

@@ -1,0 +1,71 @@
+{
+  "charge_info": {
+    "dp3_n_atoms": 119,
+    "dp3_net_q": 0.002,
+    "dp8_raw_net_q": 0.007,
+    "dp8_shift_per_atom": 2.2e-05,
+    "dp8_final_net_q": -3.1086244689504383e-15
+  },
+  "group_b_pcff_bcc": {
+    "data_path": "/home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_01_FF_COMPARE/B_pcff_bcc/step1_topo/ANC_01_pcff_bcc.data",
+    "in_script": "/home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_01_FF_COMPARE/B_pcff_bcc/stage4a_equil/in.stage4a_pcff_bcc",
+    "charge_comp": {
+      "c_1": {
+        "old_mean": 0.6351,
+        "bcc_mean": 0.7248,
+        "diff": 0.0897
+      },
+      "cp": {
+        "old_mean": -0.0437,
+        "bcc_mean": -0.0721,
+        "diff": -0.0284
+      },
+      "h": {
+        "old_mean": 0.1268,
+        "bcc_mean": 0.1628,
+        "diff": 0.036
+      },
+      "hn": {
+        "old_mean": 0.4395,
+        "bcc_mean": 0.3555,
+        "diff": -0.084
+      },
+      "n": {
+        "old_mean": -0.4395,
+        "bcc_mean": -0.6185,
+        "diff": -0.179
+      },
+      "n_2": {
+        "old_mean": -0.459,
+        "bcc_mean": -0.4247,
+        "diff": 0.0343
+      },
+      "o": {
+        "old_mean": -0.053,
+        "bcc_mean": -0.2437,
+        "diff": -0.1907
+      },
+      "o_1": {
+        "old_mean": -0.531,
+        "bcc_mean": -0.544,
+        "diff": -0.013
+      }
+    }
+  },
+  "group_c_gaff2_bcc": {
+    "data_path": "/home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_01_FF_COMPARE/C_gaff2_bcc/step1_topo/ANC_01_gaff2_bcc.data",
+    "in_script": "/home/hanyi/HJF/PI_ClosedLoop/md_runs/ANC_01_FF_COMPARE/C_gaff2_bcc/stage4a_equil/in.stage4a_gaff2_bcc",
+    "n_atom_types": 8,
+    "n_bond_types": 9,
+    "n_angle_types": 15,
+    "n_dihedral_types": 9,
+    "n_improper_types": 2,
+    "frcmod_attn_lines": 0,
+    "chain1_net_q": -5.493268587231093e-08
+  },
+  "sha256": {
+    "orig_data": "688e632cf980a976611664d0b19cb70ef8c3728a27a8bee6f3b015f1d5c85c2a",
+    "b_data": "8a8b60c5b1b6be52a560e1da471b0e2304a952863ed91c3c8ab9ab1a522eacbd",
+    "c_data": "dfdaa848bc3f99b2da268dff14921fd9404bccc9e35909721aa0a3643436473a"
+  }
+}

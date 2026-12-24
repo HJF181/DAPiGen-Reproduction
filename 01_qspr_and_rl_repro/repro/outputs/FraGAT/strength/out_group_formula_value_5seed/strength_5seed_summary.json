@@ -1,0 +1,156 @@
+{
+  "model": "FraGAT",
+  "property": "strength",
+  "label": "Strength",
+  "group_by": "formula_value",
+  "model_seed": 2023,
+  "split_seeds": [
+    331,
+    42,
+    123,
+    2023,
+    2024
+  ],
+  "std_ddof": 1,
+  "n_rows": 764,
+  "n_groups_total": 564,
+  "input_sha256": "eb94b725af2b003747beee504b2fb315f4b2017bbc4c8db9f3bec98e656f6cd1",
+  "all_zero_overlap": true,
+  "train_R2": {
+    "mean": 0.6547,
+    "std": 0.0706,
+    "min": 0.5674,
+    "max": 0.7644
+  },
+  "val_R2": {
+    "mean": 0.4681,
+    "std": 0.2442,
+    "min": 0.0863,
+    "max": 0.7593
+  },
+  "test_R2": {
+    "mean": 0.587,
+    "std": 0.1608,
+    "min": 0.3196,
+    "max": 0.7557
+  },
+  "test_RMSE": {
+    "mean": 30.6362,
+    "std": 5.6814,
+    "min": 22.098,
+    "max": 35.779
+  },
+  "test_MAE": {
+    "mean": 20.8508,
+    "std": 2.9245,
+    "min": 15.952,
+    "max": 23.295
+  },
+  "per_seed": [
+    {
+      "split_seed": 331,
+      "train_n": 611,
+      "val_n": 76,
+      "test_n": 77,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 87,
+      "epochs_run": 237,
+      "elapsed_sec": 160.84,
+      "train_R2": 0.6544,
+      "val_R2": 0.4542,
+      "test_R2": 0.6286,
+      "test_RMSE": 30.851,
+      "test_MAE": 20.461,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/FraGAT/strength/out_group_formula_value_5seed/seed_331/strength_metrics.json",
+      "metrics_sha256": "d2d7ec470b8a8ce568519975768c827bcbe4b5f6eb5f4336cd3adea0c735c4c0"
+    },
+    {
+      "split_seed": 42,
+      "train_n": 611,
+      "val_n": 76,
+      "test_n": 77,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 119,
+      "epochs_run": 269,
+      "elapsed_sec": 68.02,
+      "train_R2": 0.6463,
+      "val_R2": 0.0863,
+      "test_R2": 0.3196,
+      "test_RMSE": 35.738,
+      "test_MAE": 22.131,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/FraGAT/strength/out_group_formula_value_5seed/seed_42/strength_metrics.json",
+      "metrics_sha256": "fcc4777379206dee470fbef7dbad099d031a8edf184b01c5a13d7a8576db6eea"
+    },
+    {
+      "split_seed": 123,
+      "train_n": 611,
+      "val_n": 76,
+      "test_n": 77,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 108,
+      "epochs_run": 258,
+      "elapsed_sec": 66.55,
+      "train_R2": 0.7644,
+      "val_R2": 0.7593,
+      "test_R2": 0.7557,
+      "test_RMSE": 22.098,
+      "test_MAE": 15.952,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/FraGAT/strength/out_group_formula_value_5seed/seed_123/strength_metrics.json",
+      "metrics_sha256": "f27c4b91d4ac142efbd223272c378ebd6c7705a75e701ef7232f570c119a5c14"
+    },
+    {
+      "split_seed": 2023,
+      "train_n": 611,
+      "val_n": 76,
+      "test_n": 77,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 86,
+      "epochs_run": 236,
+      "elapsed_sec": 59.63,
+      "train_R2": 0.6408,
+      "val_R2": 0.4872,
+      "test_R2": 0.6069,
+      "test_RMSE": 35.779,
+      "test_MAE": 23.295,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/FraGAT/strength/out_group_formula_value_5seed/seed_2023/strength_metrics.json",
+      "metrics_sha256": "d5eb03283512029d9bba02c092cb7eae3e039d2bd721bf1a70511b939f579cf8"
+    },
+    {
+      "split_seed": 2024,
+      "train_n": 611,
+      "val_n": 76,
+      "test_n": 77,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 95,
+      "epochs_run": 245,
+      "elapsed_sec": 63.88,
+      "train_R2": 0.5674,
+      "val_R2": 0.5537,
+      "test_R2": 0.6244,
+      "test_RMSE": 28.715,
+      "test_MAE": 22.415,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/FraGAT/strength/out_group_formula_value_5seed/seed_2024/strength_metrics.json",
+      "metrics_sha256": "69aca0609c9bca3e1f11e204be9e6581d203a9e83b9b62a4408fe0ae59dc0384"
+    }
+  ]
+}

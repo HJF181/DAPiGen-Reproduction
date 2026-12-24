@@ -1,0 +1,156 @@
+{
+  "model": "polyBERT",
+  "property": "transmittance",
+  "label": "Transmittance(400)",
+  "group_by": "formula_value",
+  "model_seed": 2023,
+  "split_seeds": [
+    825,
+    42,
+    123,
+    2023,
+    2024
+  ],
+  "std_ddof": 1,
+  "n_rows": 389,
+  "n_groups_total": 305,
+  "input_sha256": "a29f45e7ff3a6a210317180ad38d0a65d385a6c3e66bd65d1b21d22bf3da5b15",
+  "all_zero_overlap": true,
+  "train_R2": {
+    "mean": 0.82,
+    "std": 0.025,
+    "min": 0.7884,
+    "max": 0.849
+  },
+  "val_R2": {
+    "mean": 0.6942,
+    "std": 0.0813,
+    "min": 0.5861,
+    "max": 0.7716
+  },
+  "test_R2": {
+    "mean": 0.525,
+    "std": 0.1822,
+    "min": 0.2697,
+    "max": 0.7115
+  },
+  "test_RMSE": {
+    "mean": 15.4552,
+    "std": 2.6434,
+    "min": 12.408,
+    "max": 18.516
+  },
+  "test_MAE": {
+    "mean": 10.7214,
+    "std": 1.4719,
+    "min": 8.667,
+    "max": 12.36
+  },
+  "per_seed": [
+    {
+      "split_seed": 825,
+      "train_n": 311,
+      "val_n": 39,
+      "test_n": 39,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 48,
+      "epochs_run": 198,
+      "elapsed_sec": 2.6,
+      "train_R2": 0.849,
+      "val_R2": 0.7562,
+      "test_R2": 0.7115,
+      "test_RMSE": 12.408,
+      "test_MAE": 8.667,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/polyBERT/transmittance/out_group_formula_value_5seed/seed_825/transmittance_metrics.json",
+      "metrics_sha256": "da3198b28333ea7e6507385a12f69c1afdcd14c5121ded16be9c00faaba21891"
+    },
+    {
+      "split_seed": 42,
+      "train_n": 311,
+      "val_n": 39,
+      "test_n": 39,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 35,
+      "epochs_run": 185,
+      "elapsed_sec": 2.53,
+      "train_R2": 0.7884,
+      "val_R2": 0.6315,
+      "test_R2": 0.4405,
+      "test_RMSE": 18.516,
+      "test_MAE": 12.36,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/polyBERT/transmittance/out_group_formula_value_5seed/seed_42/transmittance_metrics.json",
+      "metrics_sha256": "068b044268f64fdfdcaf3369c7b2e71d06c9a465dced9d06b403cf3e7666032b"
+    },
+    {
+      "split_seed": 123,
+      "train_n": 311,
+      "val_n": 39,
+      "test_n": 39,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 45,
+      "epochs_run": 195,
+      "elapsed_sec": 2.6,
+      "train_R2": 0.8142,
+      "val_R2": 0.7257,
+      "test_R2": 0.6851,
+      "test_RMSE": 17.83,
+      "test_MAE": 11.809,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/polyBERT/transmittance/out_group_formula_value_5seed/seed_123/transmittance_metrics.json",
+      "metrics_sha256": "b8ecb151b31e2aff0547bd33f22d8d8b22f4ca9112604767c9a2918de691780e"
+    },
+    {
+      "split_seed": 2023,
+      "train_n": 311,
+      "val_n": 39,
+      "test_n": 39,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 40,
+      "epochs_run": 190,
+      "elapsed_sec": 2.52,
+      "train_R2": 0.8415,
+      "val_R2": 0.5861,
+      "test_R2": 0.2697,
+      "test_RMSE": 13.627,
+      "test_MAE": 9.966,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/polyBERT/transmittance/out_group_formula_value_5seed/seed_2023/transmittance_metrics.json",
+      "metrics_sha256": "0fd9482b2e702d171217d11ec8b2d151a38d423a8a590960217c581321aa8b61"
+    },
+    {
+      "split_seed": 2024,
+      "train_n": 311,
+      "val_n": 39,
+      "test_n": 39,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 34,
+      "epochs_run": 184,
+      "elapsed_sec": 2.53,
+      "train_R2": 0.8071,
+      "val_R2": 0.7716,
+      "test_R2": 0.5181,
+      "test_RMSE": 14.895,
+      "test_MAE": 10.805,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/polyBERT/transmittance/out_group_formula_value_5seed/seed_2024/transmittance_metrics.json",
+      "metrics_sha256": "8d808506c9cd97e2e54bc4145ebeee5bf8d9a179a9137654b6237a2c4524bf08"
+    }
+  ]
+}

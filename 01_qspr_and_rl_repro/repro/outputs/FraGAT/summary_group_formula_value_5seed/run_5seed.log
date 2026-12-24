@@ -1,0 +1,146 @@
+/home/hanyi/miniconda3/envs/dapigen/lib/python3.8/site-packages/dgl/heterograph.py:72: DGLWarning: Recommend creating graphs by `dgl.graph(data)` instead of `dgl.DGLGraph(data)`.
+  dgl_warning('Recommend creating graphs by `dgl.graph(data)`'
+Loading saved dgl graphs ...
+Loading saved fragments and graphs ...
+936
+[FraGAT      | tg            | seed= 525] 67.1s | n=749/94/93 | test R2=0.5841, RMSE=37.267, MAE=30.636
+/home/hanyi/miniconda3/envs/dapigen/lib/python3.8/site-packages/dgl/heterograph.py:72: DGLWarning: Recommend creating graphs by `dgl.graph(data)` instead of `dgl.DGLGraph(data)`.
+  dgl_warning('Recommend creating graphs by `dgl.graph(data)`'
+Loading saved dgl graphs ...
+Loading saved fragments and graphs ...
+936
+[FraGAT      | tg            | seed=  42] 76.1s | n=749/94/93 | test R2=0.6283, RMSE=43.069, MAE=35.714
+/home/hanyi/miniconda3/envs/dapigen/lib/python3.8/site-packages/dgl/heterograph.py:72: DGLWarning: Recommend creating graphs by `dgl.graph(data)` instead of `dgl.DGLGraph(data)`.
+  dgl_warning('Recommend creating graphs by `dgl.graph(data)`'
+Loading saved dgl graphs ...
+Loading saved fragments and graphs ...
+936
+[FraGAT      | tg            | seed= 123] 90.1s | n=749/94/93 | test R2=0.6576, RMSE=39.101, MAE=30.544
+/home/hanyi/miniconda3/envs/dapigen/lib/python3.8/site-packages/dgl/heterograph.py:72: DGLWarning: Recommend creating graphs by `dgl.graph(data)` instead of `dgl.DGLGraph(data)`.
+  dgl_warning('Recommend creating graphs by `dgl.graph(data)`'
+Loading saved dgl graphs ...
+Loading saved fragments and graphs ...
+936
+[FraGAT      | tg            | seed=2023] 86.0s | n=749/94/93 | test R2=0.5444, RMSE=39.358, MAE=32.409
+/home/hanyi/miniconda3/envs/dapigen/lib/python3.8/site-packages/dgl/heterograph.py:72: DGLWarning: Recommend creating graphs by `dgl.graph(data)` instead of `dgl.DGLGraph(data)`.
+  dgl_warning('Recommend creating graphs by `dgl.graph(data)`'
+Loading saved dgl graphs ...
+Loading saved fragments and graphs ...
+936
+[FraGAT      | tg            | seed=2024] 80.5s | n=749/94/93 | test R2=0.7164, RMSE=34.115, MAE=27.874
+/home/hanyi/miniconda3/envs/dapigen/lib/python3.8/site-packages/dgl/heterograph.py:72: DGLWarning: Recommend creating graphs by `dgl.graph(data)` instead of `dgl.DGLGraph(data)`.
+  dgl_warning('Recommend creating graphs by `dgl.graph(data)`'
+Preparing dgl by featurizers ...
+Currently preparing molecule 100/454
+Currently preparing molecule 200/454
+Currently preparing molecule 300/454
+Currently preparing molecule 400/454
+Preparing fragmentation ...
+Currently proceeding fragmentation on molecule 100/454
+Currently proceeding fragmentation on molecule 200/454
+Currently proceeding fragmentation on molecule 300/454
+Currently proceeding fragmentation on molecule 400/454
+[FraGAT      | cte           | seed= 854] 98.5s | n=363/45/46 | test R2=0.6937, RMSE=12.291, MAE=10.498
+/home/hanyi/miniconda3/envs/dapigen/lib/python3.8/site-packages/dgl/heterograph.py:72: DGLWarning: Recommend creating graphs by `dgl.graph(data)` instead of `dgl.DGLGraph(data)`.
+  dgl_warning('Recommend creating graphs by `dgl.graph(data)`'
+Loading saved dgl graphs ...
+Loading saved fragments and graphs ...
+454
+[FraGAT      | cte           | seed=  42] 46.7s | n=363/45/46 | test R2=0.6458, RMSE=12.078, MAE=9.521
+/home/hanyi/miniconda3/envs/dapigen/lib/python3.8/site-packages/dgl/heterograph.py:72: DGLWarning: Recommend creating graphs by `dgl.graph(data)` instead of `dgl.DGLGraph(data)`.
+  dgl_warning('Recommend creating graphs by `dgl.graph(data)`'
+Loading saved dgl graphs ...
+Loading saved fragments and graphs ...
+454
+[FraGAT      | cte           | seed= 123] 45.6s | n=363/45/46 | test R2=0.6934, RMSE=12.127, MAE=9.139
+/home/hanyi/miniconda3/envs/dapigen/lib/python3.8/site-packages/dgl/heterograph.py:72: DGLWarning: Recommend creating graphs by `dgl.graph(data)` instead of `dgl.DGLGraph(data)`.
+  dgl_warning('Recommend creating graphs by `dgl.graph(data)`'
+Loading saved dgl graphs ...
+Loading saved fragments and graphs ...
+454
+[FraGAT      | cte           | seed=2023] 53.3s | n=363/45/46 | test R2=0.3394, RMSE=12.228, MAE=9.485
+/home/hanyi/miniconda3/envs/dapigen/lib/python3.8/site-packages/dgl/heterograph.py:72: DGLWarning: Recommend creating graphs by `dgl.graph(data)` instead of `dgl.DGLGraph(data)`.
+  dgl_warning('Recommend creating graphs by `dgl.graph(data)`'
+Loading saved dgl graphs ...
+Loading saved fragments and graphs ...
+454
+[FraGAT      | cte           | seed=2024] 47.8s | n=363/45/46 | test R2=0.4687, RMSE=13.268, MAE=10.058
+/home/hanyi/miniconda3/envs/dapigen/lib/python3.8/site-packages/dgl/heterograph.py:72: DGLWarning: Recommend creating graphs by `dgl.graph(data)` instead of `dgl.DGLGraph(data)`.
+  dgl_warning('Recommend creating graphs by `dgl.graph(data)`'
+Preparing dgl by featurizers ...
+Currently preparing molecule 100/764
+Currently preparing molecule 200/764
+Currently preparing molecule 300/764
+Currently preparing molecule 400/764
+Currently preparing molecule 500/764
+Currently preparing molecule 600/764
+Currently preparing molecule 700/764
+Preparing fragmentation ...
+Currently proceeding fragmentation on molecule 100/764
+Currently proceeding fragmentation on molecule 200/764
+Currently proceeding fragmentation on molecule 300/764
+Currently proceeding fragmentation on molecule 400/764
+Currently proceeding fragmentation on molecule 500/764
+Currently proceeding fragmentation on molecule 600/764
+Currently proceeding fragmentation on molecule 700/764
+[FraGAT      | strength      | seed= 331] 162.5s | n=611/76/77 | test R2=0.6286, RMSE=30.851, MAE=20.461
+/home/hanyi/miniconda3/envs/dapigen/lib/python3.8/site-packages/dgl/heterograph.py:72: DGLWarning: Recommend creating graphs by `dgl.graph(data)` instead of `dgl.DGLGraph(data)`.
+  dgl_warning('Recommend creating graphs by `dgl.graph(data)`'
+Loading saved dgl graphs ...
+Loading saved fragments and graphs ...
+764
+[FraGAT      | strength      | seed=  42] 69.7s | n=611/76/77 | test R2=0.3196, RMSE=35.738, MAE=22.131
+/home/hanyi/miniconda3/envs/dapigen/lib/python3.8/site-packages/dgl/heterograph.py:72: DGLWarning: Recommend creating graphs by `dgl.graph(data)` instead of `dgl.DGLGraph(data)`.
+  dgl_warning('Recommend creating graphs by `dgl.graph(data)`'
+Loading saved dgl graphs ...
+Loading saved fragments and graphs ...
+764
+[FraGAT      | strength      | seed= 123] 68.3s | n=611/76/77 | test R2=0.7557, RMSE=22.098, MAE=15.952
+/home/hanyi/miniconda3/envs/dapigen/lib/python3.8/site-packages/dgl/heterograph.py:72: DGLWarning: Recommend creating graphs by `dgl.graph(data)` instead of `dgl.DGLGraph(data)`.
+  dgl_warning('Recommend creating graphs by `dgl.graph(data)`'
+Loading saved dgl graphs ...
+Loading saved fragments and graphs ...
+764
+[FraGAT      | strength      | seed=2023] 61.4s | n=611/76/77 | test R2=0.6069, RMSE=35.779, MAE=23.295
+/home/hanyi/miniconda3/envs/dapigen/lib/python3.8/site-packages/dgl/heterograph.py:72: DGLWarning: Recommend creating graphs by `dgl.graph(data)` instead of `dgl.DGLGraph(data)`.
+  dgl_warning('Recommend creating graphs by `dgl.graph(data)`'
+Loading saved dgl graphs ...
+Loading saved fragments and graphs ...
+764
+[FraGAT      | strength      | seed=2024] 65.6s | n=611/76/77 | test R2=0.6244, RMSE=28.715, MAE=22.415
+/home/hanyi/miniconda3/envs/dapigen/lib/python3.8/site-packages/dgl/heterograph.py:72: DGLWarning: Recommend creating graphs by `dgl.graph(data)` instead of `dgl.DGLGraph(data)`.
+  dgl_warning('Recommend creating graphs by `dgl.graph(data)`'
+Preparing dgl by featurizers ...
+Currently preparing molecule 100/389
+Currently preparing molecule 200/389
+Currently preparing molecule 300/389
+Preparing fragmentation ...
+Currently proceeding fragmentation on molecule 100/389
+Currently proceeding fragmentation on molecule 200/389
+Currently proceeding fragmentation on molecule 300/389
+[FraGAT      | transmittance | seed= 825] 93.2s | n=311/39/39 | test R2=0.0886, RMSE=22.056, MAE=15.314
+/home/hanyi/miniconda3/envs/dapigen/lib/python3.8/site-packages/dgl/heterograph.py:72: DGLWarning: Recommend creating graphs by `dgl.graph(data)` instead of `dgl.DGLGraph(data)`.
+  dgl_warning('Recommend creating graphs by `dgl.graph(data)`'
+Loading saved dgl graphs ...
+Loading saved fragments and graphs ...
+389
+[FraGAT      | transmittance | seed=  42] 51.9s | n=311/39/39 | test R2=0.3888, RMSE=19.353, MAE=14.590
+/home/hanyi/miniconda3/envs/dapigen/lib/python3.8/site-packages/dgl/heterograph.py:72: DGLWarning: Recommend creating graphs by `dgl.graph(data)` instead of `dgl.DGLGraph(data)`.
+  dgl_warning('Recommend creating graphs by `dgl.graph(data)`'
+Loading saved dgl graphs ...
+Loading saved fragments and graphs ...
+389
+[FraGAT      | transmittance | seed= 123] 52.9s | n=311/39/39 | test R2=0.8007, RMSE=14.185, MAE=9.709
+/home/hanyi/miniconda3/envs/dapigen/lib/python3.8/site-packages/dgl/heterograph.py:72: DGLWarning: Recommend creating graphs by `dgl.graph(data)` instead of `dgl.DGLGraph(data)`.
+  dgl_warning('Recommend creating graphs by `dgl.graph(data)`'
+Loading saved dgl graphs ...
+Loading saved fragments and graphs ...
+389
+[FraGAT      | transmittance | seed=2023] 43.1s | n=311/39/39 | test R2=-0.6306, RMSE=20.362, MAE=15.375
+/home/hanyi/miniconda3/envs/dapigen/lib/python3.8/site-packages/dgl/heterograph.py:72: DGLWarning: Recommend creating graphs by `dgl.graph(data)` instead of `dgl.DGLGraph(data)`.
+  dgl_warning('Recommend creating graphs by `dgl.graph(data)`'
+Loading saved dgl graphs ...
+Loading saved fragments and graphs ...
+389
+[FraGAT      | transmittance | seed=2024] 63.6s | n=311/39/39 | test R2=0.4415, RMSE=16.036, MAE=11.306
+=== FRAGAT 5-SEED DONE in 1423.82s ===

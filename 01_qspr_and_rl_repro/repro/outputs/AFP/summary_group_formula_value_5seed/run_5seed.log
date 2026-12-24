@@ -1,0 +1,2368 @@
+
+>>> [tg] Running formula_value split_seed=525 ...
+Loading saved dgl graphs ...
+[ep    1] lr=2.00e-03 tr_loss=1.0015 va_loss=0.8136 tr_R2=-0.0015 va_R2=0.0195 va_RMSE=58.73
+[ep  100] lr=2.00e-03 tr_loss=0.3392 va_loss=0.3192 tr_R2=0.6608 va_R2=0.6153 va_RMSE=36.79
+[ep  200] lr=2.00e-03 tr_loss=0.1307 va_loss=0.1891 tr_R2=0.8693 va_R2=0.7721 va_RMSE=28.32
+[ep  300] lr=2.00e-03 tr_loss=0.1082 va_loss=0.1664 tr_R2=0.8918 va_R2=0.7994 va_RMSE=26.56
+[ep  400] lr=2.50e-04 tr_loss=0.0894 va_loss=0.1681 tr_R2=0.9106 va_R2=0.7974 va_RMSE=26.70
+SUMMARY_JSON:
+{
+  "property": "tg",
+  "split_mode": "group_formula_value",
+  "input_csv": "/home/hanyi/HJF/DAPiGen-main/repro/data/tg.csv",
+  "input_sha256": "aada84d2f7f0861e8db0f006a1bf42af2b5c2e92d2611de8c36e1bb39570f9b4",
+  "out_dir": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/tg/out_group_formula_value_5seed/seed_525",
+  "device": "NVIDIA GeForce RTX 2070",
+  "n_params": 216007,
+  "params": {
+    "group_by": "formula_value",
+    "split_seed": 525,
+    "model_seed": 2023,
+    "max_epoch": 1000,
+    "patience": 150,
+    "init_lr": 0.002,
+    "lr_reduce_factor": 0.5,
+    "lr_patience": 30,
+    "min_lr": 1e-06,
+    "weight_decay": 0.0,
+    "scaler_type": "Standardization",
+    "scaler_fit": "train_only"
+  },
+  "net_params": {
+    "num_atom_type": 36,
+    "num_bond_type": 12,
+    "hidden_dim": 64,
+    "dropout": 0.0,
+    "depth": 3,
+    "layers": 3,
+    "sigmoid": false,
+    "residual": false,
+    "batch_norm": false,
+    "layer_norm": false,
+    "device": "cuda"
+  },
+  "counts": {
+    "raw_rows": 936,
+    "after_dropna": 936,
+    "removed_heavy_metal": {},
+    "after_metal_filter": 936,
+    "invalid_smiles": 0,
+    "after_canonicalize": 936,
+    "duplicate_canonical_smiles": 0,
+    "target_min": 142.0,
+    "target_max": 491.0,
+    "target_mean": 293.2007300569801,
+    "target_std": 63.96694847875671,
+    "after_graph_featurize": 936,
+    "failed_graph_featurize": 0,
+    "n_groups_total": 685,
+    "n_groups_train": 548,
+    "n_groups_val": 68,
+    "n_groups_test": 69,
+    "group_overlap_train_val": 0,
+    "group_overlap_train_test": 0,
+    "group_overlap_val_test": 0,
+    "train_n": 749,
+    "val_n": 94,
+    "test_n": 93,
+    "scaler_mu_train": 293.6803,
+    "scaler_dev_train": 65.1161
+  },
+  "epochs_run": 434,
+  "best_epoch": 284,
+  "best_val_loss": 0.15267,
+  "stop_reason": "early_stop_at_epoch_434",
+  "elapsed_sec": 34.51,
+  "metrics": {
+    "train": {
+      "loss": 0.12499,
+      "R2": 0.875,
+      "MAE": 17.776,
+      "RMSE": 23.021,
+      "MAPE": 0.0608,
+      "MaxErr": 89.517
+    },
+    "val": {
+      "loss": 0.15267,
+      "R2": 0.816,
+      "MAE": 18.354,
+      "RMSE": 25.443,
+      "MAPE": 0.0644,
+      "MaxErr": 131.248
+    },
+    "test": {
+      "loss": 0.16315,
+      "R2": 0.7929,
+      "MAE": 17.691,
+      "RMSE": 26.301,
+      "MAPE": 0.0601,
+      "MaxErr": 90.7
+    },
+    "all": {
+      "loss": 0.13156,
+      "R2": 0.8635,
+      "MAE": 17.826,
+      "RMSE": 23.618,
+      "MAPE": 0.0611,
+      "MaxErr": 131.248
+    }
+  },
+  "output_sha256": {
+    "best_tg_afp.pt": "6b6486ca9d9976cc3cafa4d6865a404e3a4719d0ef6b97c43fab72bb3519ae43",
+    "tg_scaler.pkl": "0f2ba9f94e46fa72e34ed2671422550ae16a277fa8c96d4317773d66563a2ea3",
+    "tg_pred_vs_true.csv": "a1e8dfee728d45c9c85d08d462f961e4aeb31af50264145b77e6db41936e6a95",
+    "tg_history.csv": "9c7783e8593454fbd638d3d7e203a41fabe01505a90b505dbdd7d4796b00262c",
+    "tg_parity_and_loss.png": "c96ded12e09db307c3d8cfc6e3e09fa8133a3ada6b2385c19d0ce0d58a856786"
+  }
+}
+    [tg seed=525] done in 36.1s | n=749/94/93 | test R2=0.7929, RMSE=26.301, MAE=17.691
+
+>>> [tg] Running formula_value split_seed=42 ...
+Loading saved dgl graphs ...
+[ep    1] lr=2.00e-03 tr_loss=1.0011 va_loss=1.1539 tr_R2=-0.0011 va_R2=0.0587 va_RMSE=66.65
+[ep  100] lr=1.00e-03 tr_loss=0.5757 va_loss=0.8140 tr_R2=0.4243 va_R2=0.3359 va_RMSE=55.98
+[ep  200] lr=1.00e-03 tr_loss=0.1999 va_loss=0.2367 tr_R2=0.8001 va_R2=0.8069 va_RMSE=30.19
+[ep  300] lr=1.00e-03 tr_loss=0.1568 va_loss=0.2043 tr_R2=0.8432 va_R2=0.8333 va_RMSE=28.05
+[ep  400] lr=5.00e-04 tr_loss=0.1363 va_loss=0.1736 tr_R2=0.8637 va_R2=0.8584 va_RMSE=25.85
+[ep  500] lr=5.00e-04 tr_loss=0.1171 va_loss=0.1516 tr_R2=0.8829 va_R2=0.8763 va_RMSE=24.16
+[ep  600] lr=5.00e-04 tr_loss=0.1011 va_loss=0.1391 tr_R2=0.8989 va_R2=0.8865 va_RMSE=23.14
+[ep  700] lr=6.25e-05 tr_loss=0.0918 va_loss=0.1385 tr_R2=0.9082 va_R2=0.8870 va_RMSE=23.09
+SUMMARY_JSON:
+{
+  "property": "tg",
+  "split_mode": "group_formula_value",
+  "input_csv": "/home/hanyi/HJF/DAPiGen-main/repro/data/tg.csv",
+  "input_sha256": "aada84d2f7f0861e8db0f006a1bf42af2b5c2e92d2611de8c36e1bb39570f9b4",
+  "out_dir": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/tg/out_group_formula_value_5seed/seed_42",
+  "device": "NVIDIA GeForce RTX 2070",
+  "n_params": 216007,
+  "params": {
+    "group_by": "formula_value",
+    "split_seed": 42,
+    "model_seed": 2023,
+    "max_epoch": 1000,
+    "patience": 150,
+    "init_lr": 0.002,
+    "lr_reduce_factor": 0.5,
+    "lr_patience": 30,
+    "min_lr": 1e-06,
+    "weight_decay": 0.0,
+    "scaler_type": "Standardization",
+    "scaler_fit": "train_only"
+  },
+  "net_params": {
+    "num_atom_type": 36,
+    "num_bond_type": 12,
+    "hidden_dim": 64,
+    "dropout": 0.0,
+    "depth": 3,
+    "layers": 3,
+    "sigmoid": false,
+    "residual": false,
+    "batch_norm": false,
+    "layer_norm": false,
+    "device": "cuda"
+  },
+  "counts": {
+    "raw_rows": 936,
+    "after_dropna": 936,
+    "removed_heavy_metal": {},
+    "after_metal_filter": 936,
+    "invalid_smiles": 0,
+    "after_canonicalize": 936,
+    "duplicate_canonical_smiles": 0,
+    "target_min": 142.0,
+    "target_max": 491.0,
+    "target_mean": 293.2007300569801,
+    "target_std": 63.96694847875671,
+    "after_graph_featurize": 936,
+    "failed_graph_featurize": 0,
+    "n_groups_total": 685,
+    "n_groups_train": 548,
+    "n_groups_val": 71,
+    "n_groups_test": 66,
+    "group_overlap_train_val": 0,
+    "group_overlap_train_test": 0,
+    "group_overlap_val_test": 0,
+    "train_n": 749,
+    "val_n": 94,
+    "test_n": 93,
+    "scaler_mu_train": 291.0089,
+    "scaler_dev_train": 62.0472
+  },
+  "epochs_run": 784,
+  "best_epoch": 634,
+  "best_val_loss": 0.13737,
+  "stop_reason": "early_stop_at_epoch_784",
+  "elapsed_sec": 60.48,
+  "metrics": {
+    "train": {
+      "loss": 0.0968,
+      "R2": 0.9032,
+      "MAE": 13.629,
+      "RMSE": 19.305,
+      "MAPE": 0.0471,
+      "MaxErr": 101.059
+    },
+    "val": {
+      "loss": 0.13737,
+      "R2": 0.8879,
+      "MAE": 17.209,
+      "RMSE": 22.997,
+      "MAPE": 0.056,
+      "MaxErr": 63.813
+    },
+    "test": {
+      "loss": 0.19013,
+      "R2": 0.8533,
+      "MAE": 19.938,
+      "RMSE": 27.055,
+      "MAPE": 0.063,
+      "MaxErr": 113.689
+    },
+    "all": {
+      "loss": 0.11015,
+      "R2": 0.8962,
+      "MAE": 14.615,
+      "RMSE": 20.593,
+      "MAPE": 0.0496,
+      "MaxErr": 113.689
+    }
+  },
+  "output_sha256": {
+    "best_tg_afp.pt": "b62a15242fc8fe0be0b4d2df6c59100da2dcdd55830edcd6fda60729475039db",
+    "tg_scaler.pkl": "1e8dd90d68fc422839d436e556a11fd26374cfb6f868552db4f6932f487a7588",
+    "tg_pred_vs_true.csv": "740923414c5e70fb011844b177e73256207d3fe3ef680fa1db5340f640ee88df",
+    "tg_history.csv": "39f4d3a14b547b0176669cd28068dccc8627e4888d5cffa1a9a44e2145fbcf45",
+    "tg_parity_and_loss.png": "80235ce2846c8c79539f474c3007d68126bd5e9cb322d6c8b7245fd271e3395c"
+  }
+}
+    [tg seed=42] done in 62.1s | n=749/94/93 | test R2=0.8533, RMSE=27.055, MAE=19.938
+
+>>> [tg] Running formula_value split_seed=123 ...
+Loading saved dgl graphs ...
+[ep    1] lr=2.00e-03 tr_loss=1.0021 va_loss=0.8513 tr_R2=-0.0021 va_R2=0.0845 va_RMSE=58.89
+[ep  100] lr=2.00e-03 tr_loss=0.3350 va_loss=0.2788 tr_R2=0.6650 va_R2=0.7002 va_RMSE=33.70
+[ep  200] lr=2.00e-03 tr_loss=0.1750 va_loss=0.2362 tr_R2=0.8250 va_R2=0.7460 va_RMSE=31.02
+[ep  300] lr=5.00e-04 tr_loss=0.1098 va_loss=0.2088 tr_R2=0.8902 va_R2=0.7755 va_RMSE=29.17
+[ep  400] lr=5.00e-04 tr_loss=0.0823 va_loss=0.2001 tr_R2=0.9177 va_R2=0.7848 va_RMSE=28.55
+[ep  500] lr=5.00e-04 tr_loss=0.0654 va_loss=0.1874 tr_R2=0.9346 va_R2=0.7985 va_RMSE=27.63
+[ep  600] lr=3.13e-05 tr_loss=0.0607 va_loss=0.1861 tr_R2=0.9393 va_R2=0.7999 va_RMSE=27.53
+SUMMARY_JSON:
+{
+  "property": "tg",
+  "split_mode": "group_formula_value",
+  "input_csv": "/home/hanyi/HJF/DAPiGen-main/repro/data/tg.csv",
+  "input_sha256": "aada84d2f7f0861e8db0f006a1bf42af2b5c2e92d2611de8c36e1bb39570f9b4",
+  "out_dir": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/tg/out_group_formula_value_5seed/seed_123",
+  "device": "NVIDIA GeForce RTX 2070",
+  "n_params": 216007,
+  "params": {
+    "group_by": "formula_value",
+    "split_seed": 123,
+    "model_seed": 2023,
+    "max_epoch": 1000,
+    "patience": 150,
+    "init_lr": 0.002,
+    "lr_reduce_factor": 0.5,
+    "lr_patience": 30,
+    "min_lr": 1e-06,
+    "weight_decay": 0.0,
+    "scaler_type": "Standardization",
+    "scaler_fit": "train_only"
+  },
+  "net_params": {
+    "num_atom_type": 36,
+    "num_bond_type": 12,
+    "hidden_dim": 64,
+    "dropout": 0.0,
+    "depth": 3,
+    "layers": 3,
+    "sigmoid": false,
+    "residual": false,
+    "batch_norm": false,
+    "layer_norm": false,
+    "device": "cuda"
+  },
+  "counts": {
+    "raw_rows": 936,
+    "after_dropna": 936,
+    "removed_heavy_metal": {},
+    "after_metal_filter": 936,
+    "invalid_smiles": 0,
+    "after_canonicalize": 936,
+    "duplicate_canonical_smiles": 0,
+    "target_min": 142.0,
+    "target_max": 491.0,
+    "target_mean": 293.2007300569801,
+    "target_std": 63.96694847875671,
+    "after_graph_featurize": 936,
+    "failed_graph_featurize": 0,
+    "n_groups_total": 685,
+    "n_groups_train": 542,
+    "n_groups_val": 72,
+    "n_groups_test": 71,
+    "group_overlap_train_val": 0,
+    "group_overlap_train_test": 0,
+    "group_overlap_val_test": 0,
+    "train_n": 749,
+    "val_n": 94,
+    "test_n": 93,
+    "scaler_mu_train": 293.4253,
+    "scaler_dev_train": 63.8284
+  },
+  "epochs_run": 624,
+  "best_epoch": 474,
+  "best_val_loss": 0.17454,
+  "stop_reason": "early_stop_at_epoch_624",
+  "elapsed_sec": 49.53,
+  "metrics": {
+    "train": {
+      "loss": 0.07534,
+      "R2": 0.9247,
+      "MAE": 12.257,
+      "RMSE": 17.519,
+      "MAPE": 0.0422,
+      "MaxErr": 90.472
+    },
+    "val": {
+      "loss": 0.17454,
+      "R2": 0.8123,
+      "MAE": 19.095,
+      "RMSE": 26.666,
+      "MAPE": 0.0644,
+      "MaxErr": 124.091
+    },
+    "test": {
+      "loss": 0.10017,
+      "R2": 0.9086,
+      "MAE": 14.795,
+      "RMSE": 20.201,
+      "MAPE": 0.0494,
+      "MaxErr": 64.311
+    },
+    "all": {
+      "loss": 0.08777,
+      "R2": 0.9125,
+      "MAE": 13.196,
+      "RMSE": 18.91,
+      "MAPE": 0.0451,
+      "MaxErr": 124.091
+    }
+  },
+  "output_sha256": {
+    "best_tg_afp.pt": "e9721f284a59ce262982422e80b4137a5e2d0feb4ea0d1cec7e894de50f2f384",
+    "tg_scaler.pkl": "f5df31379c8d865d26992d8a60a925b766eac8c9d5c4a4e3868953d4c0ad1c91",
+    "tg_pred_vs_true.csv": "a8c8c41c4db130719a9d8d5ba494a561379ae550efe7f415ce08be4799b09aa2",
+    "tg_history.csv": "96c0b7795595a10166f37a5fad09d776793a032b113e989a5428d1880a50c87b",
+    "tg_parity_and_loss.png": "16b90fae3233b82e00ab2eaa8b7575b535d97c4fb87edec16f5f2e99fef9b363"
+  }
+}
+    [tg seed=123] done in 51.1s | n=749/94/93 | test R2=0.9086, RMSE=20.201, MAE=14.795
+
+>>> [tg] Running formula_value split_seed=2023 ...
+Loading saved dgl graphs ...
+[ep    1] lr=2.00e-03 tr_loss=1.0026 va_loss=0.9121 tr_R2=-0.0026 va_R2=0.0807 va_RMSE=61.58
+[ep  100] lr=2.00e-03 tr_loss=0.2790 va_loss=0.3002 tr_R2=0.7210 va_R2=0.6974 va_RMSE=35.33
+[ep  200] lr=2.00e-03 tr_loss=0.1603 va_loss=0.1934 tr_R2=0.8397 va_R2=0.8051 va_RMSE=28.35
+[ep  300] lr=2.00e-03 tr_loss=0.1041 va_loss=0.1441 tr_R2=0.8959 va_R2=0.8547 va_RMSE=24.48
+[ep  400] lr=1.00e-03 tr_loss=0.0856 va_loss=0.1286 tr_R2=0.9144 va_R2=0.8703 va_RMSE=23.12
+[ep  500] lr=1.25e-04 tr_loss=0.0685 va_loss=0.1335 tr_R2=0.9315 va_R2=0.8654 va_RMSE=23.56
+SUMMARY_JSON:
+{
+  "property": "tg",
+  "split_mode": "group_formula_value",
+  "input_csv": "/home/hanyi/HJF/DAPiGen-main/repro/data/tg.csv",
+  "input_sha256": "aada84d2f7f0861e8db0f006a1bf42af2b5c2e92d2611de8c36e1bb39570f9b4",
+  "out_dir": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/tg/out_group_formula_value_5seed/seed_2023",
+  "device": "NVIDIA GeForce RTX 2070",
+  "n_params": 216007,
+  "params": {
+    "group_by": "formula_value",
+    "split_seed": 2023,
+    "model_seed": 2023,
+    "max_epoch": 1000,
+    "patience": 150,
+    "init_lr": 0.002,
+    "lr_reduce_factor": 0.5,
+    "lr_patience": 30,
+    "min_lr": 1e-06,
+    "weight_decay": 0.0,
+    "scaler_type": "Standardization",
+    "scaler_fit": "train_only"
+  },
+  "net_params": {
+    "num_atom_type": 36,
+    "num_bond_type": 12,
+    "hidden_dim": 64,
+    "dropout": 0.0,
+    "depth": 3,
+    "layers": 3,
+    "sigmoid": false,
+    "residual": false,
+    "batch_norm": false,
+    "layer_norm": false,
+    "device": "cuda"
+  },
+  "counts": {
+    "raw_rows": 936,
+    "after_dropna": 936,
+    "removed_heavy_metal": {},
+    "after_metal_filter": 936,
+    "invalid_smiles": 0,
+    "after_canonicalize": 936,
+    "duplicate_canonical_smiles": 0,
+    "target_min": 142.0,
+    "target_max": 491.0,
+    "target_mean": 293.2007300569801,
+    "target_std": 63.96694847875671,
+    "after_graph_featurize": 936,
+    "failed_graph_featurize": 0,
+    "n_groups_total": 685,
+    "n_groups_train": 552,
+    "n_groups_val": 65,
+    "n_groups_test": 68,
+    "group_overlap_train_val": 0,
+    "group_overlap_train_test": 0,
+    "group_overlap_val_test": 0,
+    "train_n": 749,
+    "val_n": 94,
+    "test_n": 93,
+    "scaler_mu_train": 291.7717,
+    "scaler_dev_train": 64.475
+  },
+  "epochs_run": 548,
+  "best_epoch": 398,
+  "best_val_loss": 0.12314,
+  "stop_reason": "early_stop_at_epoch_548",
+  "elapsed_sec": 43.39,
+  "metrics": {
+    "train": {
+      "loss": 0.08394,
+      "R2": 0.9161,
+      "MAE": 13.545,
+      "RMSE": 18.68,
+      "MAPE": 0.0477,
+      "MaxErr": 89.474
+    },
+    "val": {
+      "loss": 0.12314,
+      "R2": 0.8759,
+      "MAE": 16.739,
+      "RMSE": 22.625,
+      "MAPE": 0.0572,
+      "MaxErr": 69.917
+    },
+    "test": {
+      "loss": 0.20288,
+      "R2": 0.752,
+      "MAE": 19.159,
+      "RMSE": 29.041,
+      "MAPE": 0.0629,
+      "MaxErr": 138.061
+    },
+    "all": {
+      "loss": 0.09969,
+      "R2": 0.8986,
+      "MAE": 14.424,
+      "RMSE": 20.357,
+      "MAPE": 0.0502,
+      "MaxErr": 138.061
+    }
+  },
+  "output_sha256": {
+    "best_tg_afp.pt": "2d783be901731d9a825ff5635dba2cf4fda079e0bbe320dad9849d9393e7afbb",
+    "tg_scaler.pkl": "e90b7e4a1bf83f1e6791745091cc4b5b18b0fdad05d10087a1e8a5e2c9b1dfd5",
+    "tg_pred_vs_true.csv": "5633668d466a234aea81597e211434b32ddcad1be26f2bd24e2bcc977291a0f3",
+    "tg_history.csv": "8bd29ec486298136563a43f84463b08482b0fbb60571123767249cc680a22519",
+    "tg_parity_and_loss.png": "a43bbf79cd3ee770f5fd03c0884148b180a827cfe51b59e24b7756cdbaafdfac"
+  }
+}
+    [tg seed=2023] done in 45.0s | n=749/94/93 | test R2=0.7520, RMSE=29.041, MAE=19.159
+
+>>> [tg] Running formula_value split_seed=2024 ...
+Loading saved dgl graphs ...
+[ep    1] lr=2.00e-03 tr_loss=1.0028 va_loss=1.3004 tr_R2=-0.0028 va_R2=0.0280 va_RMSE=71.32
+[ep  100] lr=2.00e-03 tr_loss=0.3413 va_loss=0.2975 tr_R2=0.6587 va_R2=0.7776 va_RMSE=34.11
+[ep  200] lr=2.00e-03 tr_loss=0.1656 va_loss=0.1813 tr_R2=0.8344 va_R2=0.8645 va_RMSE=26.63
+[ep  300] lr=2.00e-03 tr_loss=0.1264 va_loss=0.1462 tr_R2=0.8736 va_R2=0.8907 va_RMSE=23.92
+[ep  400] lr=1.00e-03 tr_loss=0.0966 va_loss=0.1360 tr_R2=0.9034 va_R2=0.8983 va_RMSE=23.07
+[ep  500] lr=2.50e-04 tr_loss=0.0717 va_loss=0.1375 tr_R2=0.9283 va_R2=0.8972 va_RMSE=23.19
+SUMMARY_JSON:
+{
+  "property": "tg",
+  "split_mode": "group_formula_value",
+  "input_csv": "/home/hanyi/HJF/DAPiGen-main/repro/data/tg.csv",
+  "input_sha256": "aada84d2f7f0861e8db0f006a1bf42af2b5c2e92d2611de8c36e1bb39570f9b4",
+  "out_dir": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/tg/out_group_formula_value_5seed/seed_2024",
+  "device": "NVIDIA GeForce RTX 2070",
+  "n_params": 216007,
+  "params": {
+    "group_by": "formula_value",
+    "split_seed": 2024,
+    "model_seed": 2023,
+    "max_epoch": 1000,
+    "patience": 150,
+    "init_lr": 0.002,
+    "lr_reduce_factor": 0.5,
+    "lr_patience": 30,
+    "min_lr": 1e-06,
+    "weight_decay": 0.0,
+    "scaler_type": "Standardization",
+    "scaler_fit": "train_only"
+  },
+  "net_params": {
+    "num_atom_type": 36,
+    "num_bond_type": 12,
+    "hidden_dim": 64,
+    "dropout": 0.0,
+    "depth": 3,
+    "layers": 3,
+    "sigmoid": false,
+    "residual": false,
+    "batch_norm": false,
+    "layer_norm": false,
+    "device": "cuda"
+  },
+  "counts": {
+    "raw_rows": 936,
+    "after_dropna": 936,
+    "removed_heavy_metal": {},
+    "after_metal_filter": 936,
+    "invalid_smiles": 0,
+    "after_canonicalize": 936,
+    "duplicate_canonical_smiles": 0,
+    "target_min": 142.0,
+    "target_max": 491.0,
+    "target_mean": 293.2007300569801,
+    "target_std": 63.96694847875671,
+    "after_graph_featurize": 936,
+    "failed_graph_featurize": 0,
+    "n_groups_total": 685,
+    "n_groups_train": 546,
+    "n_groups_val": 74,
+    "n_groups_test": 65,
+    "group_overlap_train_val": 0,
+    "group_overlap_train_test": 0,
+    "group_overlap_val_test": 0,
+    "train_n": 749,
+    "val_n": 94,
+    "test_n": 93,
+    "scaler_mu_train": 291.0759,
+    "scaler_dev_train": 62.5431
+  },
+  "epochs_run": 572,
+  "best_epoch": 422,
+  "best_val_loss": 0.134,
+  "stop_reason": "early_stop_at_epoch_572",
+  "elapsed_sec": 44.97,
+  "metrics": {
+    "train": {
+      "loss": 0.08444,
+      "R2": 0.9156,
+      "MAE": 12.928,
+      "RMSE": 18.174,
+      "MAPE": 0.0452,
+      "MaxErr": 86.5
+    },
+    "val": {
+      "loss": 0.134,
+      "R2": 0.8998,
+      "MAE": 17.263,
+      "RMSE": 22.895,
+      "MAPE": 0.0565,
+      "MaxErr": 88.195
+    },
+    "test": {
+      "loss": 0.1359,
+      "R2": 0.8704,
+      "MAE": 17.802,
+      "RMSE": 23.056,
+      "MAPE": 0.0589,
+      "MaxErr": 84.03
+    },
+    "all": {
+      "loss": 0.09453,
+      "R2": 0.9095,
+      "MAE": 13.848,
+      "RMSE": 19.23,
+      "MAPE": 0.0477,
+      "MaxErr": 88.195
+    }
+  },
+  "output_sha256": {
+    "best_tg_afp.pt": "637b2d820751950941a5d11688767bc5a324ea3d8ccc7921c9b2940e66e1dff5",
+    "tg_scaler.pkl": "37485d0da2c690c85e003ac263378164a792d0cb6d64e7eb8ca05e3c59d57e38",
+    "tg_pred_vs_true.csv": "11085dc549822c41d9b68e387b867c9a16a315fae7a5d4cf0f1a9c42a07400b9",
+    "tg_history.csv": "6b77a71806f5aa3f4d7bdfc6fdd523c5ab71b4f6388825c066a3d71c34d31450",
+    "tg_parity_and_loss.png": "31fe318e326bbec36c28bd734a3d8b98a3e6b2115fe0772e20b97609272c294c"
+  }
+}
+    [tg seed=2024] done in 46.6s | n=749/94/93 | test R2=0.8704, RMSE=23.056, MAE=17.802
+
+>>> [cte] Running formula_value split_seed=854 ...
+Loading saved dgl graphs ...
+[ep    1] lr=2.00e-03 tr_loss=1.0210 va_loss=1.2885 tr_R2=-0.0210 va_R2=0.0116 va_RMSE=21.78
+[ep  100] lr=2.00e-03 tr_loss=0.6328 va_loss=0.5365 tr_R2=0.3672 va_R2=0.5884 va_RMSE=14.05
+[ep  200] lr=5.00e-04 tr_loss=0.2088 va_loss=0.3872 tr_R2=0.7912 va_R2=0.7030 va_RMSE=11.94
+SUMMARY_JSON:
+{
+  "property": "cte",
+  "split_mode": "group_formula_value",
+  "input_csv": "/home/hanyi/HJF/DAPiGen-main/repro/data/cte.csv",
+  "input_sha256": "84aa218169a68a8952c77388cbd50150b63465d2c63289738dae8aca663ae70c",
+  "out_dir": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/cte/out_group_formula_value_5seed/seed_854",
+  "device": "NVIDIA GeForce RTX 2070",
+  "n_params": 216007,
+  "params": {
+    "group_by": "formula_value",
+    "split_seed": 854,
+    "model_seed": 2023,
+    "max_epoch": 1000,
+    "patience": 150,
+    "init_lr": 0.002,
+    "lr_reduce_factor": 0.5,
+    "lr_patience": 30,
+    "min_lr": 1e-06,
+    "weight_decay": 0.0,
+    "scaler_type": "Standardization",
+    "scaler_fit": "train_only"
+  },
+  "net_params": {
+    "num_atom_type": 36,
+    "num_bond_type": 12,
+    "hidden_dim": 64,
+    "dropout": 0.0,
+    "depth": 3,
+    "layers": 3,
+    "sigmoid": false,
+    "residual": false,
+    "batch_norm": false,
+    "layer_norm": false,
+    "device": "cuda"
+  },
+  "counts": {
+    "raw_rows": 454,
+    "after_dropna": 454,
+    "removed_heavy_metal": {},
+    "after_metal_filter": 454,
+    "invalid_smiles": 0,
+    "after_canonicalize": 454,
+    "duplicate_canonical_smiles": 0,
+    "target_min": -16.2,
+    "target_max": 120.0,
+    "target_mean": 45.29235682819383,
+    "target_std": 19.89577183512407,
+    "after_graph_featurize": 454,
+    "failed_graph_featurize": 0,
+    "n_groups_total": 355,
+    "n_groups_train": 283,
+    "n_groups_val": 36,
+    "n_groups_test": 36,
+    "group_overlap_train_val": 0,
+    "group_overlap_train_test": 0,
+    "group_overlap_val_test": 0,
+    "train_n": 363,
+    "val_n": 45,
+    "test_n": 46,
+    "scaler_mu_train": 45.5641,
+    "scaler_dev_train": 19.1836
+  },
+  "epochs_run": 294,
+  "best_epoch": 144,
+  "best_val_loss": 0.36904,
+  "stop_reason": "early_stop_at_epoch_294",
+  "elapsed_sec": 17.91,
+  "metrics": {
+    "train": {
+      "loss": 0.30003,
+      "R2": 0.7,
+      "MAE": 7.667,
+      "RMSE": 10.508,
+      "MAPE": 0.3556,
+      "MaxErr": 49.284
+    },
+    "val": {
+      "loss": 0.36904,
+      "R2": 0.7169,
+      "MAE": 9.413,
+      "RMSE": 11.654,
+      "MAPE": 0.2802,
+      "MaxErr": 29.151
+    },
+    "test": {
+      "loss": 0.47921,
+      "R2": 0.6424,
+      "MAE": 10.661,
+      "RMSE": 13.28,
+      "MAPE": 1.3056,
+      "MaxErr": 35.312
+    },
+    "all": {
+      "loss": 0.32502,
+      "R2": 0.6972,
+      "MAE": 8.143,
+      "RMSE": 10.937,
+      "MAPE": 0.4444,
+      "MaxErr": 49.284
+    }
+  },
+  "output_sha256": {
+    "best_cte_afp.pt": "a2c2df52c227d21ee67e26ce54d5d0499aa82ac4207d69b14a023313a8efc26b",
+    "cte_scaler.pkl": "2c1585bcd1dc3f81dee52726461e29eea0a70f2285dd08880376f712605bbb4b",
+    "cte_pred_vs_true.csv": "feae9d45b8069cd30b88f06346775b7586d13ac81db2d65b143b25af0209ec17",
+    "cte_history.csv": "f249f97f7a94f3125b3d25246c99b1cdd26907ffea79f21bc7398d7c124e991e",
+    "cte_parity_and_loss.png": "a6bb6f81fac97b51b1dee6a99b0dbb2f446591059a10962380d3a8906b1b0266"
+  }
+}
+    [cte seed=854] done in 19.5s | n=363/45/46 | test R2=0.6424, RMSE=13.280, MAE=10.661
+
+>>> [cte] Running formula_value split_seed=42 ...
+Loading saved dgl graphs ...
+[ep    1] lr=2.00e-03 tr_loss=1.0212 va_loss=0.8551 tr_R2=-0.0212 va_R2=-0.0263 va_RMSE=18.48
+[ep  100] lr=2.00e-03 tr_loss=0.4286 va_loss=0.3413 tr_R2=0.5714 va_R2=0.5903 va_RMSE=11.68
+[ep  200] lr=2.00e-03 tr_loss=0.1679 va_loss=0.2745 tr_R2=0.8321 va_R2=0.6706 va_RMSE=10.47
+[ep  300] lr=2.50e-04 tr_loss=0.0684 va_loss=0.2986 tr_R2=0.9316 va_R2=0.6416 va_RMSE=10.92
+SUMMARY_JSON:
+{
+  "property": "cte",
+  "split_mode": "group_formula_value",
+  "input_csv": "/home/hanyi/HJF/DAPiGen-main/repro/data/cte.csv",
+  "input_sha256": "84aa218169a68a8952c77388cbd50150b63465d2c63289738dae8aca663ae70c",
+  "out_dir": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/cte/out_group_formula_value_5seed/seed_42",
+  "device": "NVIDIA GeForce RTX 2070",
+  "n_params": 216007,
+  "params": {
+    "group_by": "formula_value",
+    "split_seed": 42,
+    "model_seed": 2023,
+    "max_epoch": 1000,
+    "patience": 150,
+    "init_lr": 0.002,
+    "lr_reduce_factor": 0.5,
+    "lr_patience": 30,
+    "min_lr": 1e-06,
+    "weight_decay": 0.0,
+    "scaler_type": "Standardization",
+    "scaler_fit": "train_only"
+  },
+  "net_params": {
+    "num_atom_type": 36,
+    "num_bond_type": 12,
+    "hidden_dim": 64,
+    "dropout": 0.0,
+    "depth": 3,
+    "layers": 3,
+    "sigmoid": false,
+    "residual": false,
+    "batch_norm": false,
+    "layer_norm": false,
+    "device": "cuda"
+  },
+  "counts": {
+    "raw_rows": 454,
+    "after_dropna": 454,
+    "removed_heavy_metal": {},
+    "after_metal_filter": 454,
+    "invalid_smiles": 0,
+    "after_canonicalize": 454,
+    "duplicate_canonical_smiles": 0,
+    "target_min": -16.2,
+    "target_max": 120.0,
+    "target_mean": 45.29235682819383,
+    "target_std": 19.89577183512407,
+    "after_graph_featurize": 454,
+    "failed_graph_featurize": 0,
+    "n_groups_total": 355,
+    "n_groups_train": 281,
+    "n_groups_val": 35,
+    "n_groups_test": 39,
+    "group_overlap_train_val": 0,
+    "group_overlap_train_test": 0,
+    "group_overlap_val_test": 0,
+    "train_n": 363,
+    "val_n": 45,
+    "test_n": 46,
+    "scaler_mu_train": 45.2835,
+    "scaler_dev_train": 19.9849
+  },
+  "epochs_run": 343,
+  "best_epoch": 193,
+  "best_val_loss": 0.22506,
+  "stop_reason": "early_stop_at_epoch_343",
+  "elapsed_sec": 20.58,
+  "metrics": {
+    "train": {
+      "loss": 0.17957,
+      "R2": 0.8204,
+      "MAE": 6.323,
+      "RMSE": 8.469,
+      "MAPE": 0.29,
+      "MaxErr": 36.584
+    },
+    "val": {
+      "loss": 0.22506,
+      "R2": 0.7299,
+      "MAE": 6.777,
+      "RMSE": 9.481,
+      "MAPE": 0.1793,
+      "MaxErr": 23.615
+    },
+    "test": {
+      "loss": 0.23782,
+      "R2": 0.7693,
+      "MAE": 7.404,
+      "RMSE": 9.746,
+      "MAPE": 1.1768,
+      "MaxErr": 26.588
+    },
+    "all": {
+      "loss": 0.18998,
+      "R2": 0.8079,
+      "MAE": 6.478,
+      "RMSE": 8.711,
+      "MAPE": 0.3689,
+      "MaxErr": 36.584
+    }
+  },
+  "output_sha256": {
+    "best_cte_afp.pt": "b24cf581fb3a3bce883d4df1acf5ad1cbd9bf000d3dc6302755735e1e9468035",
+    "cte_scaler.pkl": "9f33ddb8e09313452c8f39ba0686526c01fe6ea7a0e37eb6fad6d58679380c2a",
+    "cte_pred_vs_true.csv": "542b7ee2ed28c20222adea977d90167eda5a0071d5433dcc31229ed44a40d92c",
+    "cte_history.csv": "24eb6000e42a7fc5ca5952298c432dbe845969db5f397e00ae1d92bbdd22c130",
+    "cte_parity_and_loss.png": "560a589e655bc7cda1e4dd2690e2fb4037a01d08e472d6f3d6586d6ba35f1de1"
+  }
+}
+    [cte seed=42] done in 22.2s | n=363/45/46 | test R2=0.7693, RMSE=9.746, MAE=7.404
+
+>>> [cte] Running formula_value split_seed=123 ...
+Loading saved dgl graphs ...
+[ep    1] lr=2.00e-03 tr_loss=1.0208 va_loss=0.8499 tr_R2=-0.0208 va_R2=-0.0278 va_RMSE=18.27
+[ep  100] lr=2.00e-03 tr_loss=0.4010 va_loss=0.2984 tr_R2=0.5990 va_R2=0.6392 va_RMSE=10.82
+[ep  200] lr=5.00e-04 tr_loss=0.1188 va_loss=0.2471 tr_R2=0.8812 va_R2=0.7012 va_RMSE=9.85
+SUMMARY_JSON:
+{
+  "property": "cte",
+  "split_mode": "group_formula_value",
+  "input_csv": "/home/hanyi/HJF/DAPiGen-main/repro/data/cte.csv",
+  "input_sha256": "84aa218169a68a8952c77388cbd50150b63465d2c63289738dae8aca663ae70c",
+  "out_dir": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/cte/out_group_formula_value_5seed/seed_123",
+  "device": "NVIDIA GeForce RTX 2070",
+  "n_params": 216007,
+  "params": {
+    "group_by": "formula_value",
+    "split_seed": 123,
+    "model_seed": 2023,
+    "max_epoch": 1000,
+    "patience": 150,
+    "init_lr": 0.002,
+    "lr_reduce_factor": 0.5,
+    "lr_patience": 30,
+    "min_lr": 1e-06,
+    "weight_decay": 0.0,
+    "scaler_type": "Standardization",
+    "scaler_fit": "train_only"
+  },
+  "net_params": {
+    "num_atom_type": 36,
+    "num_bond_type": 12,
+    "hidden_dim": 64,
+    "dropout": 0.0,
+    "depth": 3,
+    "layers": 3,
+    "sigmoid": false,
+    "residual": false,
+    "batch_norm": false,
+    "layer_norm": false,
+    "device": "cuda"
+  },
+  "counts": {
+    "raw_rows": 454,
+    "after_dropna": 454,
+    "removed_heavy_metal": {},
+    "after_metal_filter": 454,
+    "invalid_smiles": 0,
+    "after_canonicalize": 454,
+    "duplicate_canonical_smiles": 0,
+    "target_min": -16.2,
+    "target_max": 120.0,
+    "target_mean": 45.29235682819383,
+    "target_std": 19.89577183512407,
+    "after_graph_featurize": 454,
+    "failed_graph_featurize": 0,
+    "n_groups_total": 355,
+    "n_groups_train": 289,
+    "n_groups_val": 34,
+    "n_groups_test": 32,
+    "group_overlap_train_val": 0,
+    "group_overlap_train_test": 0,
+    "group_overlap_val_test": 0,
+    "train_n": 363,
+    "val_n": 45,
+    "test_n": 46,
+    "scaler_mu_train": 45.198,
+    "scaler_dev_train": 19.8158
+  },
+  "epochs_run": 284,
+  "best_epoch": 134,
+  "best_val_loss": 0.17231,
+  "stop_reason": "early_stop_at_epoch_284",
+  "elapsed_sec": 17.34,
+  "metrics": {
+    "train": {
+      "loss": 0.30625,
+      "R2": 0.6938,
+      "MAE": 8.328,
+      "RMSE": 10.966,
+      "MAPE": 0.3675,
+      "MaxErr": 38.352
+    },
+    "val": {
+      "loss": 0.17231,
+      "R2": 0.7916,
+      "MAE": 6.176,
+      "RMSE": 8.226,
+      "MAPE": 0.1624,
+      "MaxErr": 19.725
+    },
+    "test": {
+      "loss": 0.32843,
+      "R2": 0.7312,
+      "MAE": 8.061,
+      "RMSE": 11.356,
+      "MAPE": 1.5371,
+      "MaxErr": 34.667
+    },
+    "all": {
+      "loss": 0.29522,
+      "R2": 0.7065,
+      "MAE": 8.088,
+      "RMSE": 10.767,
+      "MAPE": 0.4657,
+      "MaxErr": 38.352
+    }
+  },
+  "output_sha256": {
+    "best_cte_afp.pt": "5091dc05bfd3530f233d8186d0a7e594036dc6c03badea5abccf749c00ed88c9",
+    "cte_scaler.pkl": "026473ab4410e4a27f8ad50368f9c3663ce54b40d9b1a826e0508aea62fb1604",
+    "cte_pred_vs_true.csv": "2c4518bd6084a300f27eb3486fd2aaa9f47386a080303ed09d14f33a22f30f19",
+    "cte_history.csv": "ef95b68a35de2cba3f7a129426172b1de3e64d3044ece368ae2b65266462f41f",
+    "cte_parity_and_loss.png": "81771faf508cfc2f112fbd5afbfb4e6ad183739c71009fba208e37f58cae907b"
+  }
+}
+    [cte seed=123] done in 18.9s | n=363/45/46 | test R2=0.7312, RMSE=11.356, MAE=8.061
+
+>>> [cte] Running formula_value split_seed=2023 ...
+Loading saved dgl graphs ...
+[ep    1] lr=2.00e-03 tr_loss=1.0218 va_loss=0.6640 tr_R2=-0.0218 va_R2=-0.1059 va_RMSE=16.91
+[ep  100] lr=1.00e-03 tr_loss=0.3433 va_loss=0.4228 tr_R2=0.6567 va_R2=0.2959 va_RMSE=13.49
+[ep  200] lr=2.50e-04 tr_loss=0.2110 va_loss=0.2932 tr_R2=0.7890 va_R2=0.5117 va_RMSE=11.23
+[ep  300] lr=2.50e-04 tr_loss=0.1301 va_loss=0.2397 tr_R2=0.8699 va_R2=0.6008 va_RMSE=10.16
+[ep  400] lr=6.25e-05 tr_loss=0.1062 va_loss=0.2383 tr_R2=0.8938 va_R2=0.6030 va_RMSE=10.13
+SUMMARY_JSON:
+{
+  "property": "cte",
+  "split_mode": "group_formula_value",
+  "input_csv": "/home/hanyi/HJF/DAPiGen-main/repro/data/cte.csv",
+  "input_sha256": "84aa218169a68a8952c77388cbd50150b63465d2c63289738dae8aca663ae70c",
+  "out_dir": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/cte/out_group_formula_value_5seed/seed_2023",
+  "device": "NVIDIA GeForce RTX 2070",
+  "n_params": 216007,
+  "params": {
+    "group_by": "formula_value",
+    "split_seed": 2023,
+    "model_seed": 2023,
+    "max_epoch": 1000,
+    "patience": 150,
+    "init_lr": 0.002,
+    "lr_reduce_factor": 0.5,
+    "lr_patience": 30,
+    "min_lr": 1e-06,
+    "weight_decay": 0.0,
+    "scaler_type": "Standardization",
+    "scaler_fit": "train_only"
+  },
+  "net_params": {
+    "num_atom_type": 36,
+    "num_bond_type": 12,
+    "hidden_dim": 64,
+    "dropout": 0.0,
+    "depth": 3,
+    "layers": 3,
+    "sigmoid": false,
+    "residual": false,
+    "batch_norm": false,
+    "layer_norm": false,
+    "device": "cuda"
+  },
+  "counts": {
+    "raw_rows": 454,
+    "after_dropna": 454,
+    "removed_heavy_metal": {},
+    "after_metal_filter": 454,
+    "invalid_smiles": 0,
+    "after_canonicalize": 454,
+    "duplicate_canonical_smiles": 0,
+    "target_min": -16.2,
+    "target_max": 120.0,
+    "target_mean": 45.29235682819383,
+    "target_std": 19.89577183512407,
+    "after_graph_featurize": 454,
+    "failed_graph_featurize": 0,
+    "n_groups_total": 355,
+    "n_groups_train": 283,
+    "n_groups_val": 34,
+    "n_groups_test": 38,
+    "group_overlap_train_val": 0,
+    "group_overlap_train_test": 0,
+    "group_overlap_val_test": 0,
+    "train_n": 363,
+    "val_n": 45,
+    "test_n": 46,
+    "scaler_mu_train": 44.5402,
+    "scaler_dev_train": 20.7469
+  },
+  "epochs_run": 460,
+  "best_epoch": 310,
+  "best_val_loss": 0.21005,
+  "stop_reason": "early_stop_at_epoch_460",
+  "elapsed_sec": 28.1,
+  "metrics": {
+    "train": {
+      "loss": 0.13338,
+      "R2": 0.8666,
+      "MAE": 5.723,
+      "RMSE": 7.577,
+      "MAPE": 0.3645,
+      "MaxErr": 39.413
+    },
+    "val": {
+      "loss": 0.21005,
+      "R2": 0.6502,
+      "MAE": 7.644,
+      "RMSE": 9.508,
+      "MAPE": 0.2042,
+      "MaxErr": 20.685
+    },
+    "test": {
+      "loss": 0.3537,
+      "R2": 0.3274,
+      "MAE": 9.82,
+      "RMSE": 12.339,
+      "MAPE": 0.2624,
+      "MaxErr": 27.646
+    },
+    "all": {
+      "loss": 0.1633,
+      "R2": 0.822,
+      "MAE": 6.329,
+      "RMSE": 8.384,
+      "MAPE": 0.3383,
+      "MaxErr": 39.413
+    }
+  },
+  "output_sha256": {
+    "best_cte_afp.pt": "c1412e4a553d4b44d2ee75df9fa2494f54763108c5e5d159ac32f9df7447ad62",
+    "cte_scaler.pkl": "a2b4a2cfa2395eb88aa1a7b919039340f1bca84bec1343ce3de3dde55be5a6dc",
+    "cte_pred_vs_true.csv": "eb985c400bce15dd46e39d802bab7c2d53b56d0a6c741b865578e2a759556a0b",
+    "cte_history.csv": "2d653fb083e3e6f893678b2c0ec43202c8d2aede5de6840c63143cd8ab0b0c6b",
+    "cte_parity_and_loss.png": "662ff37aa7af78b850a0c93bedc0072880b60d9f491211e6aeb1e2b5f9943427"
+  }
+}
+    [cte seed=2023] done in 29.7s | n=363/45/46 | test R2=0.3274, RMSE=12.339, MAE=9.820
+
+>>> [cte] Running formula_value split_seed=2024 ...
+Loading saved dgl graphs ...
+[ep    1] lr=2.00e-03 tr_loss=1.0203 va_loss=1.4182 tr_R2=-0.0203 va_R2=-0.1515 va_RMSE=23.55
+[ep  100] lr=2.00e-03 tr_loss=0.3399 va_loss=0.7163 tr_R2=0.6601 va_R2=0.4184 va_RMSE=16.73
+[ep  200] lr=2.00e-03 tr_loss=0.2018 va_loss=0.4465 tr_R2=0.7982 va_R2=0.6375 va_RMSE=13.21
+[ep  300] lr=2.50e-04 tr_loss=0.0847 va_loss=0.5035 tr_R2=0.9153 va_R2=0.5912 va_RMSE=14.03
+SUMMARY_JSON:
+{
+  "property": "cte",
+  "split_mode": "group_formula_value",
+  "input_csv": "/home/hanyi/HJF/DAPiGen-main/repro/data/cte.csv",
+  "input_sha256": "84aa218169a68a8952c77388cbd50150b63465d2c63289738dae8aca663ae70c",
+  "out_dir": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/cte/out_group_formula_value_5seed/seed_2024",
+  "device": "NVIDIA GeForce RTX 2070",
+  "n_params": 216007,
+  "params": {
+    "group_by": "formula_value",
+    "split_seed": 2024,
+    "model_seed": 2023,
+    "max_epoch": 1000,
+    "patience": 150,
+    "init_lr": 0.002,
+    "lr_reduce_factor": 0.5,
+    "lr_patience": 30,
+    "min_lr": 1e-06,
+    "weight_decay": 0.0,
+    "scaler_type": "Standardization",
+    "scaler_fit": "train_only"
+  },
+  "net_params": {
+    "num_atom_type": 36,
+    "num_bond_type": 12,
+    "hidden_dim": 64,
+    "dropout": 0.0,
+    "depth": 3,
+    "layers": 3,
+    "sigmoid": false,
+    "residual": false,
+    "batch_norm": false,
+    "layer_norm": false,
+    "device": "cuda"
+  },
+  "counts": {
+    "raw_rows": 454,
+    "after_dropna": 454,
+    "removed_heavy_metal": {},
+    "after_metal_filter": 454,
+    "invalid_smiles": 0,
+    "after_canonicalize": 454,
+    "duplicate_canonical_smiles": 0,
+    "target_min": -16.2,
+    "target_max": 120.0,
+    "target_mean": 45.29235682819383,
+    "target_std": 19.89577183512407,
+    "after_graph_featurize": 454,
+    "failed_graph_featurize": 0,
+    "n_groups_total": 355,
+    "n_groups_train": 286,
+    "n_groups_val": 34,
+    "n_groups_test": 35,
+    "group_overlap_train_val": 0,
+    "group_overlap_train_test": 0,
+    "group_overlap_val_test": 0,
+    "train_n": 363,
+    "val_n": 45,
+    "test_n": 46,
+    "scaler_mu_train": 45.759,
+    "scaler_dev_train": 19.7727
+  },
+  "epochs_run": 342,
+  "best_epoch": 192,
+  "best_val_loss": 0.4335,
+  "stop_reason": "early_stop_at_epoch_342",
+  "elapsed_sec": 20.83,
+  "metrics": {
+    "train": {
+      "loss": 0.19263,
+      "R2": 0.8074,
+      "MAE": 6.642,
+      "RMSE": 8.678,
+      "MAPE": 0.4091,
+      "MaxErr": 37.173
+    },
+    "val": {
+      "loss": 0.4335,
+      "R2": 0.648,
+      "MAE": 9.476,
+      "RMSE": 13.019,
+      "MAPE": 0.5147,
+      "MaxErr": 49.802
+    },
+    "test": {
+      "loss": 0.25481,
+      "R2": 0.6993,
+      "MAE": 6.979,
+      "RMSE": 9.981,
+      "MAPE": 0.217,
+      "MaxErr": 45.317
+    },
+    "all": {
+      "loss": 0.2228,
+      "R2": 0.7795,
+      "MAE": 6.957,
+      "RMSE": 9.333,
+      "MAPE": 0.4001,
+      "MaxErr": 49.802
+    }
+  },
+  "output_sha256": {
+    "best_cte_afp.pt": "71717f380a88eb78f328d4b6fad94f0cee6a3103346211a419b78bc0a1ccf60c",
+    "cte_scaler.pkl": "4746cb4cdd47bf56822416c8335d65741e735925ebbeea81c2c29e2bbc3a4150",
+    "cte_pred_vs_true.csv": "710dabad518588482ec06efcf4e8fa0b0e59a26e7792b717b33323ac3af06789",
+    "cte_history.csv": "54e83c39d14092b0d5403c61b4c78f44a9d5814d30342dd01e5f496e0e2bd73d",
+    "cte_parity_and_loss.png": "84762ba4a128dd2df224cce0ad14d5d829de87479b8aed4995ef4795d2e38ae4"
+  }
+}
+    [cte seed=2024] done in 22.4s | n=363/45/46 | test R2=0.6993, RMSE=9.981, MAE=6.979
+
+>>> [strength] Running formula_value split_seed=331 ...
+Loading saved dgl graphs ...
+[ep    1] lr=2.00e-03 tr_loss=1.0127 va_loss=0.8686 tr_R2=-0.0127 va_R2=-0.3577 va_RMSE=36.88
+[ep  100] lr=1.00e-03 tr_loss=0.4285 va_loss=0.5570 tr_R2=0.5715 va_R2=0.1293 va_RMSE=29.53
+[ep  200] lr=5.00e-04 tr_loss=0.3269 va_loss=0.4050 tr_R2=0.6731 va_R2=0.3669 va_RMSE=25.18
+[ep  300] lr=6.25e-05 tr_loss=0.2821 va_loss=0.3986 tr_R2=0.7179 va_R2=0.3769 va_RMSE=24.98
+SUMMARY_JSON:
+{
+  "property": "strength",
+  "split_mode": "group_formula_value",
+  "input_csv": "/home/hanyi/HJF/DAPiGen-main/repro/data/strength.csv",
+  "input_sha256": "eb94b725af2b003747beee504b2fb315f4b2017bbc4c8db9f3bec98e656f6cd1",
+  "out_dir": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/strength/out_group_formula_value_5seed/seed_331",
+  "device": "NVIDIA GeForce RTX 2070",
+  "n_params": 216007,
+  "params": {
+    "group_by": "formula_value",
+    "split_seed": 331,
+    "model_seed": 2023,
+    "max_epoch": 1000,
+    "patience": 150,
+    "init_lr": 0.002,
+    "lr_reduce_factor": 0.5,
+    "lr_patience": 30,
+    "min_lr": 1e-06,
+    "weight_decay": 0.0,
+    "scaler_type": "Standardization",
+    "scaler_fit": "train_only"
+  },
+  "net_params": {
+    "num_atom_type": 36,
+    "num_bond_type": 12,
+    "hidden_dim": 64,
+    "dropout": 0.0,
+    "depth": 3,
+    "layers": 3,
+    "sigmoid": false,
+    "residual": false,
+    "batch_norm": false,
+    "layer_norm": false,
+    "device": "cuda"
+  },
+  "counts": {
+    "raw_rows": 764,
+    "after_dropna": 764,
+    "removed_heavy_metal": {},
+    "after_metal_filter": 764,
+    "invalid_smiles": 0,
+    "after_canonicalize": 764,
+    "duplicate_canonical_smiles": 0,
+    "target_min": 30.1,
+    "target_max": 420.0,
+    "target_mean": 108.62212041884817,
+    "target_std": 40.37302033722023,
+    "after_graph_featurize": 764,
+    "failed_graph_featurize": 0,
+    "n_groups_total": 564,
+    "n_groups_train": 453,
+    "n_groups_val": 56,
+    "n_groups_test": 55,
+    "group_overlap_train_val": 0,
+    "group_overlap_train_test": 0,
+    "group_overlap_val_test": 0,
+    "train_n": 611,
+    "val_n": 76,
+    "test_n": 77,
+    "scaler_mu_train": 107.9933,
+    "scaler_dev_train": 39.5669
+  },
+  "epochs_run": 301,
+  "best_epoch": 151,
+  "best_val_loss": 0.35889,
+  "stop_reason": "early_stop_at_epoch_301",
+  "elapsed_sec": 22.97,
+  "metrics": {
+    "train": {
+      "loss": 0.41712,
+      "R2": 0.5829,
+      "MAE": 16.616,
+      "RMSE": 25.554,
+      "MAPE": 0.16,
+      "MaxErr": 184.434
+    },
+    "val": {
+      "loss": 0.35889,
+      "R2": 0.439,
+      "MAE": 18.588,
+      "RMSE": 23.703,
+      "MAPE": 0.2167,
+      "MaxErr": 66.129
+    },
+    "test": {
+      "loss": 0.6863,
+      "R2": 0.5807,
+      "MAE": 20.828,
+      "RMSE": 32.778,
+      "MAPE": 0.1664,
+      "MaxErr": 108.054
+    },
+    "all": {
+      "loss": 0.43845,
+      "R2": 0.5783,
+      "MAE": 17.236,
+      "RMSE": 26.2,
+      "MAPE": 0.1663,
+      "MaxErr": 184.434
+    }
+  },
+  "output_sha256": {
+    "best_strength_afp.pt": "6654c4b722f1f1694bc5620e94f12e3edb505f00b5acfe363ce5899b333bfe41",
+    "strength_scaler.pkl": "cf93c5b9684221a66028dffb6cd1592f65158d2ba31cf68d8e0f891053361eae",
+    "strength_pred_vs_true.csv": "a8cfd2409a119dd66bd4a158e1967dced5b67cccd6fb0305e85b88b9e45deb02",
+    "strength_history.csv": "7e6506b7b0d26ac3de2869a63f87f69a4eb71979b00e50e18a1b7479bd2cd48e",
+    "strength_parity_and_loss.png": "d6055bff905c1c407a21385cbebe07237fb10d6a65e006a63cf3aac8253637cf"
+  }
+}
+    [strength seed=331] done in 24.6s | n=611/76/77 | test R2=0.5807, RMSE=32.778, MAE=20.828
+
+>>> [strength] Running formula_value split_seed=42 ...
+Loading saved dgl graphs ...
+[ep    1] lr=2.00e-03 tr_loss=1.0121 va_loss=0.7139 tr_R2=-0.0121 va_R2=-0.2900 va_RMSE=34.55
+[ep  100] lr=2.00e-03 tr_loss=0.4645 va_loss=0.4719 tr_R2=0.5355 va_R2=0.1471 va_RMSE=28.09
+[ep  200] lr=2.50e-04 tr_loss=0.3036 va_loss=0.4198 tr_R2=0.6964 va_R2=0.2413 va_RMSE=26.49
+SUMMARY_JSON:
+{
+  "property": "strength",
+  "split_mode": "group_formula_value",
+  "input_csv": "/home/hanyi/HJF/DAPiGen-main/repro/data/strength.csv",
+  "input_sha256": "eb94b725af2b003747beee504b2fb315f4b2017bbc4c8db9f3bec98e656f6cd1",
+  "out_dir": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/strength/out_group_formula_value_5seed/seed_42",
+  "device": "NVIDIA GeForce RTX 2070",
+  "n_params": 216007,
+  "params": {
+    "group_by": "formula_value",
+    "split_seed": 42,
+    "model_seed": 2023,
+    "max_epoch": 1000,
+    "patience": 150,
+    "init_lr": 0.002,
+    "lr_reduce_factor": 0.5,
+    "lr_patience": 30,
+    "min_lr": 1e-06,
+    "weight_decay": 0.0,
+    "scaler_type": "Standardization",
+    "scaler_fit": "train_only"
+  },
+  "net_params": {
+    "num_atom_type": 36,
+    "num_bond_type": 12,
+    "hidden_dim": 64,
+    "dropout": 0.0,
+    "depth": 3,
+    "layers": 3,
+    "sigmoid": false,
+    "residual": false,
+    "batch_norm": false,
+    "layer_norm": false,
+    "device": "cuda"
+  },
+  "counts": {
+    "raw_rows": 764,
+    "after_dropna": 764,
+    "removed_heavy_metal": {},
+    "after_metal_filter": 764,
+    "invalid_smiles": 0,
+    "after_canonicalize": 764,
+    "duplicate_canonical_smiles": 0,
+    "target_min": 30.1,
+    "target_max": 420.0,
+    "target_mean": 108.62212041884817,
+    "target_std": 40.37302033722023,
+    "after_graph_featurize": 764,
+    "failed_graph_featurize": 0,
+    "n_groups_total": 564,
+    "n_groups_train": 455,
+    "n_groups_val": 54,
+    "n_groups_test": 55,
+    "group_overlap_train_val": 0,
+    "group_overlap_train_test": 0,
+    "group_overlap_val_test": 0,
+    "train_n": 611,
+    "val_n": 76,
+    "test_n": 77,
+    "scaler_mu_train": 108.8687,
+    "scaler_dev_train": 40.8908
+  },
+  "epochs_run": 238,
+  "best_epoch": 88,
+  "best_val_loss": 0.34685,
+  "stop_reason": "early_stop_at_epoch_238",
+  "elapsed_sec": 18.71,
+  "metrics": {
+    "train": {
+      "loss": 0.49998,
+      "R2": 0.5,
+      "MAE": 18.625,
+      "RMSE": 28.914,
+      "MAPE": 0.1775,
+      "MaxErr": 193.382
+    },
+    "val": {
+      "loss": 0.34685,
+      "R2": 0.3732,
+      "MAE": 16.414,
+      "RMSE": 24.082,
+      "MAPE": 0.1816,
+      "MaxErr": 98.682
+    },
+    "test": {
+      "loss": 0.3509,
+      "R2": 0.6874,
+      "MAE": 17.911,
+      "RMSE": 24.222,
+      "MAPE": 0.157,
+      "MaxErr": 101.389
+    },
+    "all": {
+      "loss": 0.46972,
+      "R2": 0.5175,
+      "MAE": 18.333,
+      "RMSE": 28.025,
+      "MAPE": 0.1759,
+      "MaxErr": 193.382
+    }
+  },
+  "output_sha256": {
+    "best_strength_afp.pt": "455c9faade289c388500907dce0499ddae91d5ab397101dd61e6b86f9adf00ea",
+    "strength_scaler.pkl": "3449ab27cffb23030c5115358bd1deb79c35ad310d0a1e5e243d4666a37d7bca",
+    "strength_pred_vs_true.csv": "0c3d3b652637bc02d33ecb9e70930abce99605277802e0b68e2def82f4f2d6d7",
+    "strength_history.csv": "7a850d6efdf39eead73bfba1b85e957fd593a53d4c5cfa36dd1c09c1de4c2b2c",
+    "strength_parity_and_loss.png": "508d14b04a9af22ffed3a9424af319485a9e777245b540c5d8778049d8f8384a"
+  }
+}
+    [strength seed=42] done in 20.3s | n=611/76/77 | test R2=0.6874, RMSE=24.222, MAE=17.911
+
+>>> [strength] Running formula_value split_seed=123 ...
+Loading saved dgl graphs ...
+[ep    1] lr=2.00e-03 tr_loss=1.0121 va_loss=3.2255 tr_R2=-0.0121 va_R2=-0.0104 va_RMSE=63.89
+[ep  100] lr=2.00e-03 tr_loss=0.5394 va_loss=1.6257 tr_R2=0.4606 va_R2=0.4907 va_RMSE=45.36
+[ep  200] lr=1.00e-03 tr_loss=0.3140 va_loss=1.0703 tr_R2=0.6860 va_R2=0.6647 va_RMSE=36.80
+[ep  300] lr=1.25e-04 tr_loss=0.2334 va_loss=1.1307 tr_R2=0.7666 va_R2=0.6458 va_RMSE=37.83
+SUMMARY_JSON:
+{
+  "property": "strength",
+  "split_mode": "group_formula_value",
+  "input_csv": "/home/hanyi/HJF/DAPiGen-main/repro/data/strength.csv",
+  "input_sha256": "eb94b725af2b003747beee504b2fb315f4b2017bbc4c8db9f3bec98e656f6cd1",
+  "out_dir": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/strength/out_group_formula_value_5seed/seed_123",
+  "device": "NVIDIA GeForce RTX 2070",
+  "n_params": 216007,
+  "params": {
+    "group_by": "formula_value",
+    "split_seed": 123,
+    "model_seed": 2023,
+    "max_epoch": 1000,
+    "patience": 150,
+    "init_lr": 0.002,
+    "lr_reduce_factor": 0.5,
+    "lr_patience": 30,
+    "min_lr": 1e-06,
+    "weight_decay": 0.0,
+    "scaler_type": "Standardization",
+    "scaler_fit": "train_only"
+  },
+  "net_params": {
+    "num_atom_type": 36,
+    "num_bond_type": 12,
+    "hidden_dim": 64,
+    "dropout": 0.0,
+    "depth": 3,
+    "layers": 3,
+    "sigmoid": false,
+    "residual": false,
+    "batch_norm": false,
+    "layer_norm": false,
+    "device": "cuda"
+  },
+  "counts": {
+    "raw_rows": 764,
+    "after_dropna": 764,
+    "removed_heavy_metal": {},
+    "after_metal_filter": 764,
+    "invalid_smiles": 0,
+    "after_canonicalize": 764,
+    "duplicate_canonical_smiles": 0,
+    "target_min": 30.1,
+    "target_max": 420.0,
+    "target_mean": 108.62212041884817,
+    "target_std": 40.37302033722023,
+    "after_graph_featurize": 764,
+    "failed_graph_featurize": 0,
+    "n_groups_total": 564,
+    "n_groups_train": 453,
+    "n_groups_val": 59,
+    "n_groups_test": 52,
+    "group_overlap_train_val": 0,
+    "group_overlap_train_test": 0,
+    "group_overlap_val_test": 0,
+    "train_n": 611,
+    "val_n": 76,
+    "test_n": 77,
+    "scaler_mu_train": 107.1896,
+    "scaler_dev_train": 35.5739
+  },
+  "epochs_run": 318,
+  "best_epoch": 168,
+  "best_val_loss": 1.01891,
+  "stop_reason": "early_stop_at_epoch_318",
+  "elapsed_sec": 24.36,
+  "metrics": {
+    "train": {
+      "loss": 0.38441,
+      "R2": 0.6156,
+      "MAE": 15.543,
+      "RMSE": 22.056,
+      "MAPE": 0.1696,
+      "MaxErr": 98.068
+    },
+    "val": {
+      "loss": 1.01891,
+      "R2": 0.6808,
+      "MAE": 22.508,
+      "RMSE": 35.909,
+      "MAPE": 0.1868,
+      "MaxErr": 132.295
+    },
+    "test": {
+      "loss": 0.55195,
+      "R2": 0.6505,
+      "MAE": 17.565,
+      "RMSE": 26.429,
+      "MAPE": 0.1745,
+      "MaxErr": 129.885
+    },
+    "all": {
+      "loss": 0.46442,
+      "R2": 0.639,
+      "MAE": 16.44,
+      "RMSE": 24.243,
+      "MAPE": 0.1718,
+      "MaxErr": 132.295
+    }
+  },
+  "output_sha256": {
+    "best_strength_afp.pt": "87b9c4ef40329e4ccdb8abf727af247463ed479deb8121156e3c091524fffb13",
+    "strength_scaler.pkl": "7f80e4500f4f88aad8555925b47d94453e2a2e5a90a27f3c3d3fae5bc658e4e4",
+    "strength_pred_vs_true.csv": "13718e5156e1b3fa506132c52dbbdfa28427fe2a0164c6636ff4624474c8d210",
+    "strength_history.csv": "2c892940ebb45a4d63ecbc490c920291ef5a612c4db1716eff4d932e70ed2329",
+    "strength_parity_and_loss.png": "baa78419b9c1a945a59cfca7da8f81af1af7e78e0d5c21fc041a04fdc11113bd"
+  }
+}
+    [strength seed=123] done in 26.0s | n=611/76/77 | test R2=0.6505, RMSE=26.429, MAE=17.565
+
+>>> [strength] Running formula_value split_seed=2023 ...
+Loading saved dgl graphs ...
+[ep    1] lr=2.00e-03 tr_loss=1.0127 va_loss=0.8351 tr_R2=-0.0127 va_R2=-0.0307 va_RMSE=35.08
+[ep  100] lr=1.00e-03 tr_loss=0.4700 va_loss=0.6142 tr_R2=0.5300 va_R2=0.2420 va_RMSE=30.08
+[ep  200] lr=5.00e-04 tr_loss=0.3596 va_loss=0.4495 tr_R2=0.6404 va_R2=0.4453 va_RMSE=25.73
+SUMMARY_JSON:
+{
+  "property": "strength",
+  "split_mode": "group_formula_value",
+  "input_csv": "/home/hanyi/HJF/DAPiGen-main/repro/data/strength.csv",
+  "input_sha256": "eb94b725af2b003747beee504b2fb315f4b2017bbc4c8db9f3bec98e656f6cd1",
+  "out_dir": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/strength/out_group_formula_value_5seed/seed_2023",
+  "device": "NVIDIA GeForce RTX 2070",
+  "n_params": 216007,
+  "params": {
+    "group_by": "formula_value",
+    "split_seed": 2023,
+    "model_seed": 2023,
+    "max_epoch": 1000,
+    "patience": 150,
+    "init_lr": 0.002,
+    "lr_reduce_factor": 0.5,
+    "lr_patience": 30,
+    "min_lr": 1e-06,
+    "weight_decay": 0.0,
+    "scaler_type": "Standardization",
+    "scaler_fit": "train_only"
+  },
+  "net_params": {
+    "num_atom_type": 36,
+    "num_bond_type": 12,
+    "hidden_dim": 64,
+    "dropout": 0.0,
+    "depth": 3,
+    "layers": 3,
+    "sigmoid": false,
+    "residual": false,
+    "batch_norm": false,
+    "layer_norm": false,
+    "device": "cuda"
+  },
+  "counts": {
+    "raw_rows": 764,
+    "after_dropna": 764,
+    "removed_heavy_metal": {},
+    "after_metal_filter": 764,
+    "invalid_smiles": 0,
+    "after_canonicalize": 764,
+    "duplicate_canonical_smiles": 0,
+    "target_min": 30.1,
+    "target_max": 420.0,
+    "target_mean": 108.62212041884817,
+    "target_std": 40.37302033722023,
+    "after_graph_featurize": 764,
+    "failed_graph_featurize": 0,
+    "n_groups_total": 564,
+    "n_groups_train": 451,
+    "n_groups_val": 54,
+    "n_groups_test": 59,
+    "group_overlap_train_val": 0,
+    "group_overlap_train_test": 0,
+    "group_overlap_val_test": 0,
+    "train_n": 611,
+    "val_n": 76,
+    "test_n": 77,
+    "scaler_mu_train": 107.8288,
+    "scaler_dev_train": 38.3841
+  },
+  "epochs_run": 289,
+  "best_epoch": 139,
+  "best_val_loss": 0.44,
+  "stop_reason": "early_stop_at_epoch_289",
+  "elapsed_sec": 22.28,
+  "metrics": {
+    "train": {
+      "loss": 0.40086,
+      "R2": 0.5991,
+      "MAE": 16.482,
+      "RMSE": 24.302,
+      "MAPE": 0.1669,
+      "MaxErr": 143.503
+    },
+    "val": {
+      "loss": 0.44,
+      "R2": 0.4569,
+      "MAE": 16.828,
+      "RMSE": 25.461,
+      "MAPE": 0.1922,
+      "MaxErr": 118.226
+    },
+    "test": {
+      "loss": 0.97471,
+      "R2": 0.559,
+      "MAE": 19.641,
+      "RMSE": 37.896,
+      "MAPE": 0.1548,
+      "MaxErr": 198.222
+    },
+    "all": {
+      "loss": 0.46259,
+      "R2": 0.5813,
+      "MAE": 16.835,
+      "RMSE": 26.107,
+      "MAPE": 0.1682,
+      "MaxErr": 198.222
+    }
+  },
+  "output_sha256": {
+    "best_strength_afp.pt": "28bcff6b49e3a165714c2a201d8e152d4aa82bd6b5f98d80e3a1bcda8bbd850d",
+    "strength_scaler.pkl": "a7d4d2c82c30b1cd090c877ab1fa439e89101104f226f2ba871755e2ddb2b90b",
+    "strength_pred_vs_true.csv": "298c5bb01818d698b1b8cb35de945e744c7e8ad9c1b5058fedd5735193d14da9",
+    "strength_history.csv": "07e4b2644261e51b1bed806a83c2693cd21f828bb2c9a12738815d849e02f09b",
+    "strength_parity_and_loss.png": "2f9d370950702b27659b8e8a9538df548fbf314e7f5e4058f2125fe57ac59a1d"
+  }
+}
+    [strength seed=2023] done in 23.9s | n=611/76/77 | test R2=0.5590, RMSE=37.896, MAE=19.641
+
+>>> [strength] Running formula_value split_seed=2024 ...
+Loading saved dgl graphs ...
+[ep    1] lr=2.00e-03 tr_loss=1.0111 va_loss=2.3724 tr_R2=-0.0111 va_R2=-0.0144 va_RMSE=56.65
+[ep  100] lr=2.00e-03 tr_loss=0.4120 va_loss=1.2600 tr_R2=0.5880 va_R2=0.4613 va_RMSE=41.28
+[ep  200] lr=1.00e-03 tr_loss=0.2949 va_loss=0.9257 tr_R2=0.7051 va_R2=0.6042 va_RMSE=35.38
+[ep  300] lr=1.00e-03 tr_loss=0.2864 va_loss=0.8581 tr_R2=0.7136 va_R2=0.6331 va_RMSE=34.07
+[ep  400] lr=5.00e-04 tr_loss=0.1753 va_loss=0.6914 tr_R2=0.8247 va_R2=0.7044 va_RMSE=30.58
+[ep  500] lr=6.25e-05 tr_loss=0.1246 va_loss=0.6448 tr_R2=0.8754 va_R2=0.7243 va_RMSE=29.53
+SUMMARY_JSON:
+{
+  "property": "strength",
+  "split_mode": "group_formula_value",
+  "input_csv": "/home/hanyi/HJF/DAPiGen-main/repro/data/strength.csv",
+  "input_sha256": "eb94b725af2b003747beee504b2fb315f4b2017bbc4c8db9f3bec98e656f6cd1",
+  "out_dir": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/strength/out_group_formula_value_5seed/seed_2024",
+  "device": "NVIDIA GeForce RTX 2070",
+  "n_params": 216007,
+  "params": {
+    "group_by": "formula_value",
+    "split_seed": 2024,
+    "model_seed": 2023,
+    "max_epoch": 1000,
+    "patience": 150,
+    "init_lr": 0.002,
+    "lr_reduce_factor": 0.5,
+    "lr_patience": 30,
+    "min_lr": 1e-06,
+    "weight_decay": 0.0,
+    "scaler_type": "Standardization",
+    "scaler_fit": "train_only"
+  },
+  "net_params": {
+    "num_atom_type": 36,
+    "num_bond_type": 12,
+    "hidden_dim": 64,
+    "dropout": 0.0,
+    "depth": 3,
+    "layers": 3,
+    "sigmoid": false,
+    "residual": false,
+    "batch_norm": false,
+    "layer_norm": false,
+    "device": "cuda"
+  },
+  "counts": {
+    "raw_rows": 764,
+    "after_dropna": 764,
+    "removed_heavy_metal": {},
+    "after_metal_filter": 764,
+    "invalid_smiles": 0,
+    "after_canonicalize": 764,
+    "duplicate_canonical_smiles": 0,
+    "target_min": 30.1,
+    "target_max": 420.0,
+    "target_mean": 108.62212041884817,
+    "target_std": 40.37302033722023,
+    "after_graph_featurize": 764,
+    "failed_graph_featurize": 0,
+    "n_groups_total": 564,
+    "n_groups_train": 443,
+    "n_groups_val": 67,
+    "n_groups_test": 54,
+    "group_overlap_train_val": 0,
+    "group_overlap_train_test": 0,
+    "group_overlap_val_test": 0,
+    "train_n": 611,
+    "val_n": 76,
+    "test_n": 77,
+    "scaler_mu_train": 107.3876,
+    "scaler_dev_train": 36.7767
+  },
+  "epochs_run": 516,
+  "best_epoch": 366,
+  "best_val_loss": 0.61866,
+  "stop_reason": "early_stop_at_epoch_516",
+  "elapsed_sec": 38.04,
+  "metrics": {
+    "train": {
+      "loss": 0.32288,
+      "R2": 0.6771,
+      "MAE": 15.536,
+      "RMSE": 20.898,
+      "MAPE": 0.1715,
+      "MaxErr": 84.064
+    },
+    "val": {
+      "loss": 0.61866,
+      "R2": 0.7355,
+      "MAE": 18.787,
+      "RMSE": 28.927,
+      "MAPE": 0.1995,
+      "MaxErr": 112.926
+    },
+    "test": {
+      "loss": 0.50288,
+      "R2": 0.6902,
+      "MAE": 18.428,
+      "RMSE": 26.08,
+      "MAPE": 0.1538,
+      "MaxErr": 120.882
+    },
+    "all": {
+      "loss": 0.37045,
+      "R2": 0.6922,
+      "MAE": 16.151,
+      "RMSE": 22.384,
+      "MAPE": 0.1725,
+      "MaxErr": 120.882
+    }
+  },
+  "output_sha256": {
+    "best_strength_afp.pt": "5c656fbcd364987300c8e60e9e8ecd99514beb98e5e61b2bff6961b6b1f89ae3",
+    "strength_scaler.pkl": "3bba9edd06d1e7212962bf325bc1306315349e09367f683126b5dc95bca5f4b8",
+    "strength_pred_vs_true.csv": "08b732a56689d5ef69b3335675fcfcdb0b947dacf95bb9ca661b139b523de410",
+    "strength_history.csv": "4c7719efbc33476d87d77862f57b8257850337ee209df8be68ab0574c9b911c2",
+    "strength_parity_and_loss.png": "d4644fd09c10329b75a2759d6cee72d93fb22b5f205f36df5259a064d0bce548"
+  }
+}
+    [strength seed=2024] done in 39.6s | n=611/76/77 | test R2=0.6902, RMSE=26.080, MAE=18.428
+
+>>> [transmittance] Running formula_value split_seed=825 ...
+Loading saved dgl graphs ...
+[ep    1] lr=2.00e-03 tr_loss=0.0997 va_loss=0.0686 tr_R2=-0.5821 va_R2=-0.5372 va_RMSE=26.19
+[ep  100] lr=2.00e-03 tr_loss=0.0227 va_loss=0.0232 tr_R2=0.6399 va_R2=0.4800 va_RMSE=15.23
+[ep  200] lr=1.25e-04 tr_loss=0.0135 va_loss=0.0230 tr_R2=0.7855 va_R2=0.4847 va_RMSE=15.17
+SUMMARY_JSON:
+{
+  "property": "transmittance(400)",
+  "split_mode": "group_formula_value",
+  "input_csv": "/home/hanyi/HJF/DAPiGen-main/repro/data/transmittance(400).csv",
+  "input_sha256": "a29f45e7ff3a6a210317180ad38d0a65d385a6c3e66bd65d1b21d22bf3da5b15",
+  "out_dir": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/transmittance/out_group_formula_value_5seed/seed_825",
+  "device": "NVIDIA GeForce RTX 2070",
+  "n_params": 216007,
+  "params": {
+    "group_by": "formula_value",
+    "split_seed": 825,
+    "model_seed": 2023,
+    "max_epoch": 1000,
+    "patience": 150,
+    "init_lr": 0.002,
+    "lr_reduce_factor": 0.5,
+    "lr_patience": 30,
+    "min_lr": 1e-06,
+    "weight_decay": 0.0,
+    "scaler_type": "zero_oneNormalization",
+    "scaler_fit": "stateless_div_100"
+  },
+  "net_params": {
+    "num_atom_type": 36,
+    "num_bond_type": 12,
+    "hidden_dim": 64,
+    "dropout": 0.0,
+    "depth": 3,
+    "layers": 3,
+    "sigmoid": true,
+    "residual": false,
+    "batch_norm": false,
+    "layer_norm": false,
+    "device": "cuda"
+  },
+  "counts": {
+    "raw_rows": 389,
+    "after_dropna": 389,
+    "removed_heavy_metal": {},
+    "after_metal_filter": 389,
+    "invalid_smiles": 0,
+    "after_canonicalize": 389,
+    "duplicate_canonical_smiles": 3,
+    "target_min": 0.6,
+    "target_max": 92.0,
+    "target_mean": 66.93254927164524,
+    "target_std": 24.645371232506914,
+    "after_graph_featurize": 389,
+    "failed_graph_featurize": 0,
+    "n_groups_total": 305,
+    "n_groups_train": 244,
+    "n_groups_val": 31,
+    "n_groups_test": 30,
+    "group_overlap_train_val": 0,
+    "group_overlap_train_test": 0,
+    "group_overlap_val_test": 0,
+    "train_n": 311,
+    "val_n": 39,
+    "test_n": 39,
+    "scaler_range": 100.0
+  },
+  "epochs_run": 225,
+  "best_epoch": 75,
+  "best_val_loss": 0.01504,
+  "stop_reason": "early_stop_at_epoch_225",
+  "elapsed_sec": 13.79,
+  "metrics": {
+    "train": {
+      "loss": 0.03261,
+      "R2": 0.4827,
+      "MAE": 12.743,
+      "RMSE": 18.058,
+      "MAPE": 1.2488,
+      "MaxErr": 55.511
+    },
+    "val": {
+      "loss": 0.01504,
+      "R2": 0.663,
+      "MAE": 9.403,
+      "RMSE": 12.264,
+      "MAPE": 0.1834,
+      "MaxErr": 37.198
+    },
+    "test": {
+      "loss": 0.03333,
+      "R2": 0.3755,
+      "MAE": 12.623,
+      "RMSE": 18.257,
+      "MAPE": 0.6463,
+      "MaxErr": 46.485
+    },
+    "all": {
+      "loss": 0.03092,
+      "R2": 0.4896,
+      "MAE": 12.396,
+      "RMSE": 17.584,
+      "MAPE": 1.0816,
+      "MaxErr": 55.511
+    }
+  },
+  "output_sha256": {
+    "best_transmittance_afp.pt": "7aab933aff506d47dc58154df5d6ad1689b3e21f76d68b3339500e22ed33bd54",
+    "transmittance_scaler.pkl": "067bafdc02fd367dd8876b5d528ba9e5924dfd21921927531a4f63b1233d4c8f",
+    "transmittance_pred_vs_true.csv": "6c003cb0a2c01ad5e6a5233219d4b11a344b62ad22affdac468b1329c14a2f6b",
+    "transmittance_history.csv": "a2691335e5f8e0ac28960c4222ad8d780d6f5a378f74e58890a4c7211448d381",
+    "transmittance_parity_and_loss.png": "419f67e70aca3bd5cb66092ae800dbeb8fda2d24f2634a7349d4660a1d9d2007"
+  }
+}
+    [transmittance seed=825] done in 15.4s | n=311/39/39 | test R2=0.3755, RMSE=18.257, MAE=12.623
+
+>>> [transmittance] Running formula_value split_seed=42 ...
+Loading saved dgl graphs ...
+[ep    1] lr=2.00e-03 tr_loss=0.1015 va_loss=0.0616 tr_R2=-0.6410 va_R2=-0.2349 va_RMSE=24.82
+[ep  100] lr=2.00e-03 tr_loss=0.0228 va_loss=0.0265 tr_R2=0.6310 va_R2=0.4696 va_RMSE=16.27
+[ep  200] lr=2.50e-04 tr_loss=0.0119 va_loss=0.0275 tr_R2=0.8081 va_R2=0.4497 va_RMSE=16.57
+SUMMARY_JSON:
+{
+  "property": "transmittance(400)",
+  "split_mode": "group_formula_value",
+  "input_csv": "/home/hanyi/HJF/DAPiGen-main/repro/data/transmittance(400).csv",
+  "input_sha256": "a29f45e7ff3a6a210317180ad38d0a65d385a6c3e66bd65d1b21d22bf3da5b15",
+  "out_dir": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/transmittance/out_group_formula_value_5seed/seed_42",
+  "device": "NVIDIA GeForce RTX 2070",
+  "n_params": 216007,
+  "params": {
+    "group_by": "formula_value",
+    "split_seed": 42,
+    "model_seed": 2023,
+    "max_epoch": 1000,
+    "patience": 150,
+    "init_lr": 0.002,
+    "lr_reduce_factor": 0.5,
+    "lr_patience": 30,
+    "min_lr": 1e-06,
+    "weight_decay": 0.0,
+    "scaler_type": "zero_oneNormalization",
+    "scaler_fit": "stateless_div_100"
+  },
+  "net_params": {
+    "num_atom_type": 36,
+    "num_bond_type": 12,
+    "hidden_dim": 64,
+    "dropout": 0.0,
+    "depth": 3,
+    "layers": 3,
+    "sigmoid": true,
+    "residual": false,
+    "batch_norm": false,
+    "layer_norm": false,
+    "device": "cuda"
+  },
+  "counts": {
+    "raw_rows": 389,
+    "after_dropna": 389,
+    "removed_heavy_metal": {},
+    "after_metal_filter": 389,
+    "invalid_smiles": 0,
+    "after_canonicalize": 389,
+    "duplicate_canonical_smiles": 3,
+    "target_min": 0.6,
+    "target_max": 92.0,
+    "target_mean": 66.93254927164524,
+    "target_std": 24.645371232506914,
+    "after_graph_featurize": 389,
+    "failed_graph_featurize": 0,
+    "n_groups_total": 305,
+    "n_groups_train": 243,
+    "n_groups_val": 31,
+    "n_groups_test": 31,
+    "group_overlap_train_val": 0,
+    "group_overlap_train_test": 0,
+    "group_overlap_val_test": 0,
+    "train_n": 311,
+    "val_n": 39,
+    "test_n": 39,
+    "scaler_range": 100.0
+  },
+  "epochs_run": 251,
+  "best_epoch": 101,
+  "best_val_loss": 0.02048,
+  "stop_reason": "early_stop_at_epoch_251",
+  "elapsed_sec": 14.79,
+  "metrics": {
+    "train": {
+      "loss": 0.02292,
+      "R2": 0.6292,
+      "MAE": 10.088,
+      "RMSE": 15.14,
+      "MAPE": 0.957,
+      "MaxErr": 53.05
+    },
+    "val": {
+      "loss": 0.02048,
+      "R2": 0.5894,
+      "MAE": 9.491,
+      "RMSE": 14.312,
+      "MAPE": 0.3104,
+      "MaxErr": 44.774
+    },
+    "test": {
+      "loss": 0.03972,
+      "R2": 0.3517,
+      "MAE": 14.097,
+      "RMSE": 19.931,
+      "MAPE": 1.0323,
+      "MaxErr": 41.093
+    },
+    "all": {
+      "loss": 0.02436,
+      "R2": 0.5979,
+      "MAE": 10.43,
+      "RMSE": 15.609,
+      "MAPE": 0.8998,
+      "MaxErr": 53.05
+    }
+  },
+  "output_sha256": {
+    "best_transmittance_afp.pt": "a9812f2f18d38d5eb66b4a2ba899a5fcfffa1582b27773fdd0a3ce8d74820310",
+    "transmittance_scaler.pkl": "067bafdc02fd367dd8876b5d528ba9e5924dfd21921927531a4f63b1233d4c8f",
+    "transmittance_pred_vs_true.csv": "495751274c0afca09faf47b97433a444f556e1fb242bc3e516dc7f94fe927648",
+    "transmittance_history.csv": "4288f276311090cab18195ebeaf7b4f9d5baba6876d77ffaf9ae6eb078a95163",
+    "transmittance_parity_and_loss.png": "b2407f9c8c39aac389ac99a691ebdd47034a73f6e176bcfd66cdaa281ecbf9bf"
+  }
+}
+    [transmittance seed=42] done in 16.4s | n=311/39/39 | test R2=0.3517, RMSE=19.931, MAE=14.097
+
+>>> [transmittance] Running formula_value split_seed=123 ...
+Loading saved dgl graphs ...
+[ep    1] lr=2.00e-03 tr_loss=0.0991 va_loss=0.0593 tr_R2=-0.7024 va_R2=-0.7909 va_RMSE=24.36
+[ep  100] lr=2.00e-03 tr_loss=0.0241 va_loss=0.0095 tr_R2=0.5865 va_R2=0.7137 va_RMSE=9.74
+[ep  200] lr=2.50e-04 tr_loss=0.0131 va_loss=0.0116 tr_R2=0.7757 va_R2=0.6500 va_RMSE=10.77
+SUMMARY_JSON:
+{
+  "property": "transmittance(400)",
+  "split_mode": "group_formula_value",
+  "input_csv": "/home/hanyi/HJF/DAPiGen-main/repro/data/transmittance(400).csv",
+  "input_sha256": "a29f45e7ff3a6a210317180ad38d0a65d385a6c3e66bd65d1b21d22bf3da5b15",
+  "out_dir": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/transmittance/out_group_formula_value_5seed/seed_123",
+  "device": "NVIDIA GeForce RTX 2070",
+  "n_params": 216007,
+  "params": {
+    "group_by": "formula_value",
+    "split_seed": 123,
+    "model_seed": 2023,
+    "max_epoch": 1000,
+    "patience": 150,
+    "init_lr": 0.002,
+    "lr_reduce_factor": 0.5,
+    "lr_patience": 30,
+    "min_lr": 1e-06,
+    "weight_decay": 0.0,
+    "scaler_type": "zero_oneNormalization",
+    "scaler_fit": "stateless_div_100"
+  },
+  "net_params": {
+    "num_atom_type": 36,
+    "num_bond_type": 12,
+    "hidden_dim": 64,
+    "dropout": 0.0,
+    "depth": 3,
+    "layers": 3,
+    "sigmoid": true,
+    "residual": false,
+    "batch_norm": false,
+    "layer_norm": false,
+    "device": "cuda"
+  },
+  "counts": {
+    "raw_rows": 389,
+    "after_dropna": 389,
+    "removed_heavy_metal": {},
+    "after_metal_filter": 389,
+    "invalid_smiles": 0,
+    "after_canonicalize": 389,
+    "duplicate_canonical_smiles": 3,
+    "target_min": 0.6,
+    "target_max": 92.0,
+    "target_mean": 66.93254927164524,
+    "target_std": 24.645371232506914,
+    "after_graph_featurize": 389,
+    "failed_graph_featurize": 0,
+    "n_groups_total": 305,
+    "n_groups_train": 246,
+    "n_groups_val": 27,
+    "n_groups_test": 32,
+    "group_overlap_train_val": 0,
+    "group_overlap_train_test": 0,
+    "group_overlap_val_test": 0,
+    "train_n": 311,
+    "val_n": 39,
+    "test_n": 39,
+    "scaler_range": 100.0
+  },
+  "epochs_run": 236,
+  "best_epoch": 86,
+  "best_val_loss": 0.00885,
+  "stop_reason": "early_stop_at_epoch_236",
+  "elapsed_sec": 13.91,
+  "metrics": {
+    "train": {
+      "loss": 0.02596,
+      "R2": 0.554,
+      "MAE": 11.44,
+      "RMSE": 16.112,
+      "MAPE": 0.9717,
+      "MaxErr": 48.974
+    },
+    "val": {
+      "loss": 0.00885,
+      "R2": 0.7329,
+      "MAE": 6.501,
+      "RMSE": 9.408,
+      "MAPE": 0.1204,
+      "MaxErr": 34.093
+    },
+    "test": {
+      "loss": 0.05163,
+      "R2": 0.4886,
+      "MAE": 16.477,
+      "RMSE": 22.722,
+      "MAPE": 1.9245,
+      "MaxErr": 43.491
+    },
+    "all": {
+      "loss": 0.02682,
+      "R2": 0.5573,
+      "MAE": 11.45,
+      "RMSE": 16.376,
+      "MAPE": 0.9818,
+      "MaxErr": 48.974
+    }
+  },
+  "output_sha256": {
+    "best_transmittance_afp.pt": "c44341582c3901a80b48ad34746d5647873d32c3ca50a6ee0a44c53d6140c99f",
+    "transmittance_scaler.pkl": "067bafdc02fd367dd8876b5d528ba9e5924dfd21921927531a4f63b1233d4c8f",
+    "transmittance_pred_vs_true.csv": "ab3fcaa6c522b7aa8e70d4f79100968610b59d0b02a77aa92383b68c22dbdb62",
+    "transmittance_history.csv": "a51ffa1e52df82244d8cb1fd05d31d623e8208dea427ec989c60041a124cf679",
+    "transmittance_parity_and_loss.png": "1a47a9ca32ce50b0e43d16f20f1cd3f3f8de1c8d411a560100671223cd6c10a8"
+  }
+}
+    [transmittance seed=123] done in 15.5s | n=311/39/39 | test R2=0.4886, RMSE=22.722, MAE=16.477
+
+>>> [transmittance] Running formula_value split_seed=2023 ...
+Loading saved dgl graphs ...
+[ep    1] lr=2.00e-03 tr_loss=0.0989 va_loss=0.0749 tr_R2=-0.5721 va_R2=-0.1502 va_RMSE=27.37
+[ep  100] lr=1.00e-03 tr_loss=0.0295 va_loss=0.0399 tr_R2=0.5305 va_R2=0.3877 va_RMSE=19.97
+[ep  200] lr=2.50e-04 tr_loss=0.0146 va_loss=0.0406 tr_R2=0.7674 va_R2=0.3768 va_RMSE=20.14
+SUMMARY_JSON:
+{
+  "property": "transmittance(400)",
+  "split_mode": "group_formula_value",
+  "input_csv": "/home/hanyi/HJF/DAPiGen-main/repro/data/transmittance(400).csv",
+  "input_sha256": "a29f45e7ff3a6a210317180ad38d0a65d385a6c3e66bd65d1b21d22bf3da5b15",
+  "out_dir": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/transmittance/out_group_formula_value_5seed/seed_2023",
+  "device": "NVIDIA GeForce RTX 2070",
+  "n_params": 216007,
+  "params": {
+    "group_by": "formula_value",
+    "split_seed": 2023,
+    "model_seed": 2023,
+    "max_epoch": 1000,
+    "patience": 150,
+    "init_lr": 0.002,
+    "lr_reduce_factor": 0.5,
+    "lr_patience": 30,
+    "min_lr": 1e-06,
+    "weight_decay": 0.0,
+    "scaler_type": "zero_oneNormalization",
+    "scaler_fit": "stateless_div_100"
+  },
+  "net_params": {
+    "num_atom_type": 36,
+    "num_bond_type": 12,
+    "hidden_dim": 64,
+    "dropout": 0.0,
+    "depth": 3,
+    "layers": 3,
+    "sigmoid": true,
+    "residual": false,
+    "batch_norm": false,
+    "layer_norm": false,
+    "device": "cuda"
+  },
+  "counts": {
+    "raw_rows": 389,
+    "after_dropna": 389,
+    "removed_heavy_metal": {},
+    "after_metal_filter": 389,
+    "invalid_smiles": 0,
+    "after_canonicalize": 389,
+    "duplicate_canonical_smiles": 3,
+    "target_min": 0.6,
+    "target_max": 92.0,
+    "target_mean": 66.93254927164524,
+    "target_std": 24.645371232506914,
+    "after_graph_featurize": 389,
+    "failed_graph_featurize": 0,
+    "n_groups_total": 305,
+    "n_groups_train": 246,
+    "n_groups_val": 31,
+    "n_groups_test": 28,
+    "group_overlap_train_val": 0,
+    "group_overlap_train_test": 0,
+    "group_overlap_val_test": 0,
+    "train_n": 311,
+    "val_n": 39,
+    "test_n": 39,
+    "scaler_range": 100.0
+  },
+  "epochs_run": 281,
+  "best_epoch": 131,
+  "best_val_loss": 0.03762,
+  "stop_reason": "early_stop_at_epoch_281",
+  "elapsed_sec": 16.28,
+  "metrics": {
+    "train": {
+      "loss": 0.01902,
+      "R2": 0.6977,
+      "MAE": 9.55,
+      "RMSE": 13.792,
+      "MAPE": 0.7102,
+      "MaxErr": 52.419
+    },
+    "val": {
+      "loss": 0.03762,
+      "R2": 0.4223,
+      "MAE": 12.517,
+      "RMSE": 19.395,
+      "MAPE": 0.4693,
+      "MaxErr": 64.0
+    },
+    "test": {
+      "loss": 0.02851,
+      "R2": -0.1212,
+      "MAE": 11.884,
+      "RMSE": 16.885,
+      "MAPE": 0.1833,
+      "MaxErr": 51.464
+    },
+    "all": {
+      "loss": 0.02184,
+      "R2": 0.6395,
+      "MAE": 10.082,
+      "RMSE": 14.778,
+      "MAPE": 0.6332,
+      "MaxErr": 64.0
+    }
+  },
+  "output_sha256": {
+    "best_transmittance_afp.pt": "3281221a9a0720cd07ee63ca1684d09be610cdd529528df69e805e4b15776608",
+    "transmittance_scaler.pkl": "067bafdc02fd367dd8876b5d528ba9e5924dfd21921927531a4f63b1233d4c8f",
+    "transmittance_pred_vs_true.csv": "27d61633f2749098a405c0096547dc21d066c31318c4c4895858fa410398e1b5",
+    "transmittance_history.csv": "cad5aa4db667ba9129ea88750087cb9bc34031c3e8577018241aa600e6b1484a",
+    "transmittance_parity_and_loss.png": "95b393b8c55ecab1ad683f3d774ab346239cbfb8433cd0fe7f134ad299df81d1"
+  }
+}
+    [transmittance seed=2023] done in 17.9s | n=311/39/39 | test R2=-0.1212, RMSE=16.885, MAE=11.884
+
+>>> [transmittance] Running formula_value split_seed=2024 ...
+Loading saved dgl graphs ...
+[ep    1] lr=2.00e-03 tr_loss=0.1032 va_loss=0.0543 tr_R2=-0.5862 va_R2=-0.4249 va_RMSE=23.30
+[ep  100] lr=2.00e-03 tr_loss=0.0251 va_loss=0.0252 tr_R2=0.6139 va_R2=0.3393 va_RMSE=15.86
+[ep  200] lr=2.00e-03 tr_loss=0.0160 va_loss=0.0176 tr_R2=0.7536 va_R2=0.5378 va_RMSE=13.27
+[ep  300] lr=2.00e-03 tr_loss=0.0101 va_loss=0.0080 tr_R2=0.8441 va_R2=0.7902 va_RMSE=8.94
+[ep  400] lr=2.50e-04 tr_loss=0.0066 va_loss=0.0094 tr_R2=0.8985 va_R2=0.7528 va_RMSE=9.70
+SUMMARY_JSON:
+{
+  "property": "transmittance(400)",
+  "split_mode": "group_formula_value",
+  "input_csv": "/home/hanyi/HJF/DAPiGen-main/repro/data/transmittance(400).csv",
+  "input_sha256": "a29f45e7ff3a6a210317180ad38d0a65d385a6c3e66bd65d1b21d22bf3da5b15",
+  "out_dir": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/transmittance/out_group_formula_value_5seed/seed_2024",
+  "device": "NVIDIA GeForce RTX 2070",
+  "n_params": 216007,
+  "params": {
+    "group_by": "formula_value",
+    "split_seed": 2024,
+    "model_seed": 2023,
+    "max_epoch": 1000,
+    "patience": 150,
+    "init_lr": 0.002,
+    "lr_reduce_factor": 0.5,
+    "lr_patience": 30,
+    "min_lr": 1e-06,
+    "weight_decay": 0.0,
+    "scaler_type": "zero_oneNormalization",
+    "scaler_fit": "stateless_div_100"
+  },
+  "net_params": {
+    "num_atom_type": 36,
+    "num_bond_type": 12,
+    "hidden_dim": 64,
+    "dropout": 0.0,
+    "depth": 3,
+    "layers": 3,
+    "sigmoid": true,
+    "residual": false,
+    "batch_norm": false,
+    "layer_norm": false,
+    "device": "cuda"
+  },
+  "counts": {
+    "raw_rows": 389,
+    "after_dropna": 389,
+    "removed_heavy_metal": {},
+    "after_metal_filter": 389,
+    "invalid_smiles": 0,
+    "after_canonicalize": 389,
+    "duplicate_canonical_smiles": 3,
+    "target_min": 0.6,
+    "target_max": 92.0,
+    "target_mean": 66.93254927164524,
+    "target_std": 24.645371232506914,
+    "after_graph_featurize": 389,
+    "failed_graph_featurize": 0,
+    "n_groups_total": 305,
+    "n_groups_train": 243,
+    "n_groups_val": 29,
+    "n_groups_test": 33,
+    "group_overlap_train_val": 0,
+    "group_overlap_train_test": 0,
+    "group_overlap_val_test": 0,
+    "train_n": 311,
+    "val_n": 39,
+    "test_n": 39,
+    "scaler_range": 100.0
+  },
+  "epochs_run": 432,
+  "best_epoch": 282,
+  "best_val_loss": 0.00662,
+  "stop_reason": "early_stop_at_epoch_432",
+  "elapsed_sec": 23.65,
+  "metrics": {
+    "train": {
+      "loss": 0.0115,
+      "R2": 0.8232,
+      "MAE": 7.019,
+      "RMSE": 10.724,
+      "MAPE": 0.4699,
+      "MaxErr": 51.66
+    },
+    "val": {
+      "loss": 0.00662,
+      "R2": 0.8262,
+      "MAE": 6.367,
+      "RMSE": 8.136,
+      "MAPE": 0.1342,
+      "MaxErr": 20.173
+    },
+    "test": {
+      "loss": 0.0189,
+      "R2": 0.5895,
+      "MAE": 9.857,
+      "RMSE": 13.748,
+      "MAPE": 0.213,
+      "MaxErr": 30.403
+    },
+    "all": {
+      "loss": 0.01175,
+      "R2": 0.806,
+      "MAE": 7.238,
+      "RMSE": 10.841,
+      "MAPE": 0.4105,
+      "MaxErr": 51.66
+    }
+  },
+  "output_sha256": {
+    "best_transmittance_afp.pt": "780759f163e185ae608280cc7b7021cc4735e3b9f860d56786c0ffd971f916f1",
+    "transmittance_scaler.pkl": "067bafdc02fd367dd8876b5d528ba9e5924dfd21921927531a4f63b1233d4c8f",
+    "transmittance_pred_vs_true.csv": "317438bfabe05e0d7eeebb876684e47306eec272c847911df2dadfc38d537481",
+    "transmittance_history.csv": "a7d112d37fb13a0e4ba8b96c8549a481c4bc6414ae00584d4c763245883b3617",
+    "transmittance_parity_and_loss.png": "acc088b47715ff148063dd820fa1db9a6de358f5f445a61683e6c277073fc0ac"
+  }
+}
+    [transmittance seed=2024] done in 25.2s | n=311/39/39 | test R2=0.5895, RMSE=13.748, MAE=9.857
+
+=== ALL DONE in 579.0s ===
+Summary JSON: /home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/summary_group_formula_value_5seed/afp_5seed_summary.json
+Summary CSV : /home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/summary_group_formula_value_5seed/afp_5seed_table.csv
+Summary PNG : /home/hanyi/HJF/DAPiGen-main/repro/outputs/AFP/summary_group_formula_value_5seed/afp_5seed_r2_comparison.png

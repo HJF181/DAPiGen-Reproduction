@@ -1,0 +1,156 @@
+{
+  "model": "Descriptors",
+  "property": "strength",
+  "label": "Strength",
+  "group_by": "formula_value",
+  "model_seed": 2023,
+  "split_seeds": [
+    331,
+    42,
+    123,
+    2023,
+    2024
+  ],
+  "std_ddof": 1,
+  "n_rows": 764,
+  "n_groups_total": 564,
+  "input_sha256": "6d2f5a6ecfc2a5fe42de6770d69061529507f20ba4580dbe882e7e8a2cfe8e12",
+  "all_zero_overlap": true,
+  "train_R2": {
+    "mean": 0.7215,
+    "std": 0.107,
+    "min": 0.615,
+    "max": 0.8316
+  },
+  "val_R2": {
+    "mean": 0.5661,
+    "std": 0.1246,
+    "min": 0.4107,
+    "max": 0.7384
+  },
+  "test_R2": {
+    "mean": 0.6878,
+    "std": 0.0533,
+    "min": 0.6297,
+    "max": 0.7529
+  },
+  "test_RMSE": {
+    "mean": 27.184,
+    "std": 5.1403,
+    "min": 23.293,
+    "max": 34.445
+  },
+  "test_MAE": {
+    "mean": 18.159,
+    "std": 1.3994,
+    "min": 17.155,
+    "max": 20.518
+  },
+  "per_seed": [
+    {
+      "split_seed": 331,
+      "train_n": 611,
+      "val_n": 76,
+      "test_n": 77,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 26,
+      "epochs_run": 176,
+      "elapsed_sec": 2.86,
+      "train_R2": 0.615,
+      "val_R2": 0.4864,
+      "test_R2": 0.6297,
+      "test_RMSE": 30.804,
+      "test_MAE": 20.518,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/Descriptors/strength/out_group_formula_value_5seed/seed_331/strength_metrics.json",
+      "metrics_sha256": "f743f2a4bae422963e9254836d9175fdb0d0084e58d1b51df922ed27b3549b22"
+    },
+    {
+      "split_seed": 42,
+      "train_n": 611,
+      "val_n": 76,
+      "test_n": 77,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 25,
+      "epochs_run": 175,
+      "elapsed_sec": 2.83,
+      "train_R2": 0.6175,
+      "val_R2": 0.4107,
+      "test_R2": 0.7107,
+      "test_RMSE": 23.305,
+      "test_MAE": 17.155,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/Descriptors/strength/out_group_formula_value_5seed/seed_42/strength_metrics.json",
+      "metrics_sha256": "43002df2ff9aba4636bea68bc91c9c3a1617985bf310e69bc0e5468dad6deb91"
+    },
+    {
+      "split_seed": 123,
+      "train_n": 611,
+      "val_n": 76,
+      "test_n": 77,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 67,
+      "epochs_run": 217,
+      "elapsed_sec": 3.05,
+      "train_R2": 0.8316,
+      "val_R2": 0.7384,
+      "test_R2": 0.7101,
+      "test_RMSE": 24.073,
+      "test_MAE": 17.471,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/Descriptors/strength/out_group_formula_value_5seed/seed_123/strength_metrics.json",
+      "metrics_sha256": "9295d50d60fbb952cff11e3a4e4e482283ee4ab274af6638e237d90ca1176ff7"
+    },
+    {
+      "split_seed": 2023,
+      "train_n": 611,
+      "val_n": 76,
+      "test_n": 77,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 35,
+      "epochs_run": 185,
+      "elapsed_sec": 2.91,
+      "train_R2": 0.715,
+      "val_R2": 0.5972,
+      "test_R2": 0.6357,
+      "test_RMSE": 34.445,
+      "test_MAE": 18.357,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/Descriptors/strength/out_group_formula_value_5seed/seed_2023/strength_metrics.json",
+      "metrics_sha256": "97ae575353b944361d2b0024f3cc16bb88d3adbab26bec5bdfc8a897e6dfa924"
+    },
+    {
+      "split_seed": 2024,
+      "train_n": 611,
+      "val_n": 76,
+      "test_n": 77,
+      "group_overlap": [
+        0,
+        0,
+        0
+      ],
+      "best_epoch": 65,
+      "epochs_run": 215,
+      "elapsed_sec": 3.03,
+      "train_R2": 0.8286,
+      "val_R2": 0.5976,
+      "test_R2": 0.7529,
+      "test_RMSE": 23.293,
+      "test_MAE": 17.294,
+      "metrics_json": "/home/hanyi/HJF/DAPiGen-main/repro/outputs/Descriptors/strength/out_group_formula_value_5seed/seed_2024/strength_metrics.json",
+      "metrics_sha256": "7ff5713c5fd9f26fe2bd6410a51389b149fd26f94e044d01e5c6e2fd8cab3517"
+    }
+  ]
+}

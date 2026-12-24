@@ -1,0 +1,5 @@
+property,n_rows,n_groups,split_seeds,random_test_R2,random_test_RMSE,group_test_R2_mean,group_test_R2_std,group_test_R2_min,group_test_R2_max,group_test_RMSE_mean,group_test_RMSE_std,group_test_MAE_mean,group_test_MAE_std,all_zero_overlap
+tg,936,685,525;42;123;2023;2024,0.9207,16.75,0.8354,0.0626,0.752,0.9086,25.1308,3.4989,17.877,1.9641,True
+cte,454,355,854;42;123;2023;2024,0.8092,9.313,0.6339,0.1775,0.3274,0.7693,11.3404,1.5124,8.585,1.5877,True
+strength,764,564,331;42;123;2023;2024,0.7467,28.142,0.6336,0.0607,0.559,0.6902,29.481,5.7057,18.8746,1.3459,True
+transmittance,389,305,825;42;123;2023;2024,0.883,7.288,0.3368,0.2731,-0.1212,0.5895,18.3086,3.3518,12.9876,2.4778,True
